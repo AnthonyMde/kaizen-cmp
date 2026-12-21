@@ -1,0 +1,157 @@
+# CLAUDE.md
+
+## Language
+
+- **English**: everything committed to the repo — code, comments, KDoc, commit messages, **PR
+  titles** (they reuse the conventional commit and serve as the merge commit message), and `docs/`.
+- **French**: everything meant for humans on GitHub that isn't committed — **PR descriptions**,
+  reviews, inline comments, issue comments.
+- **Chat**: match the user's language.
+
+## Before changing code
+
+Before any code change, ask whether the request leaves a question whose answer would change what
+you write — an unclear scope, an unspecified UX state, a trade-off the user should own, an open
+point. If it does, ask the user and settle it before writing code, one question at a time, each
+with your recommended answer; if not, proceed. Never ask what the code, these guides, or a
+sensible default already answer.
+
+## Project status
+
+Kaizen: one-year daily challenges shared with friends. Compose Multiplatform app (Android, iOS)
+in `composeApp/`, Firebase backend (Auth, Firestore, Cloud Functions in TypeScript in
+`functions/`).
+
+- **The front is being rewritten in one go.** These guides describe the target, not the current
+  code: today's code (`Resource`, `*Service` classes, Navigation 2, layer-first packages, logic in
+  screens) is legacy and **never a model** — new code follows the guides even when the file next
+  to it does not. The rewrite starts with a toolchain-only PR (`docs/decisions.md`).
+- **No users yet**: no backward compatibility, no data migration. An app↔backend contract change
+  (a callable, a Firestore field — `ChallengeFieldName.kt` ↔ `functions/src/dto/`) lands on both
+  sides in the same PR. Delete this bullet at the first public release.
+- **The backend is an open point**: don't invest in `functions/` beyond what the front needs.
+
+## Guides and docs
+
+`.claude/rules/feature.md` holds the feature, screen and ViewModel rules. `docs/decisions.md`
+says why the structure is what it is and lists the open points — read the matching entry before
+changing a package boundary, a layer edge or a library, and **never settle an open point in
+passing; flag it**. Code cites one as `TODO(open decision: <name>)`.
+
+Every edit of these files follows these rules:
+
+- **A guide holds only what an agent can't read from the code and would get wrong**: traps,
+  workarounds, platform quirks, deliberate deviations, the "why" that stops a well-meaning
+  simplification. Never what the code or another guide already says (layouts, class lists).
+- **Specific goes in a comment, global in a guide**: a trap tied to one code site is a "why"
+  comment there; one spanning several sites goes in the guide of the area.
+- **A committed guide never requires a tool missing from the repo** (a local skill, a personal
+  config): it describes the expected behavior.
+- **Rationalize the whole guide, not just the added line** — a guide never only grows. One trap =
+  one bullet, bold-led.
+- **`docs/` never holds plans, reviews or specs**: they live in the PR or the chat.
+- **A decision entry is one bold-led bullet, about four lines**: the choice, why, and what reopens
+  it when an identified alternative would then win. A settled open point becomes a decision entry
+  in the same PR.
+
+## Commands
+
+Valid until the toolchain PR, which updates them.
+
+```bash
+./gradlew :composeApp:assembleDebug
+./gradlew :composeApp:compileKotlinIosSimulatorArm64
+xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' build
+npm --prefix functions run build
+npm --prefix functions test
+```
+
+- **Never run two Gradle builds at once on one machine** (lock contention).
+- **The build needs files git ignores**: `composeApp/google-services.json`,
+  `iosApp/iosApp/GoogleService-Info.plist`, and `keystore.properties` — without the latter even a
+  debug build fails at configuration (`signingConfigs` casts its values to `String`).
+- **One Firebase project (`kaizen-cmp`)**: `firebase deploy` goes straight to the only
+  environment.
+- **Every version and plugin goes through `gradle/libs.versions.toml`**, with the reason of any pin
+  in a comment there.
+
+## Verifying a change
+
+There is no test suite. Before calling a change done:
+
+1. **Before editing, inventory every use of what changes** — the symbol, its implementations, its
+   Koin bindings, string resources, and for a backend contract the field names on both sides.
+   The inventory is the checklist of the change.
+2. **Compile both platforms**: Android and the iOS framework. A green Android build says nothing
+   about `iosMain`.
+3. **Have the diff reviewed by an agent that did not write it**, against the inventory: a missed
+   site, a changed signature, a business rule moved, a field renamed on one side only.
+4. **When the diff touches UI or navigation, run the affected screens** on a simulator or
+   emulator: main path, loading and error states.
+
+**A test exists only to pin a trap**: an edge case hard to understand that would otherwise need
+the same comment at every site. Test doubles are hand-written fakes, never a mocking library.
+
+## Architecture (cross-cutting)
+
+### Packages
+
+One Gradle module; boundaries are packages, enforced by nobody — respect them by hand.
+
+- **`feature/<name>/`** holds `domain/` (repository interfaces, models, use cases), `data/`
+  (implementations, DTOs, error mapping — never sees `ui`), `ui/` (never sees `data`), `di/` (the
+  only one seeing all three). Its root is the public facade: navigation entries and routes.
+- **`core/<area>/`** holds what features share: `common` (`KResult`, `KError`, `UiText`),
+  `designsystem` (theme, components used by two features or more), `database` (the Room
+  `@Database`; entities and DAOs stay in their feature).
+- **`app/`** assembles: `App()`, the back stack, `initKoin`.
+- **`core` never imports `feature`; a feature imports another only to compose it.**
+
+### Errors and data
+
+- **Failures travel as `KResult`/`KError`**: no exception crosses a layer, no implicit
+  `runCatching`. A data source catches GitLive/Firebase exceptions and maps them to `KError`.
+  Loading is never a result: it is ViewModel state.
+- **`null` signals a failure only when it has a single cause, and the name ends in `OrNull`**.
+  Several possible failures take `KResult` or a sealed type.
+- **No personal data in logs or Crashlytics** — email, username, challenge content.
+- **A data source wraps one backend or SDK (Firestore, Functions, Auth, Room, DataStore); only
+  repositories consume it**, since one operation often keeps several sources in step (remote and
+  Room cache). A repository answers questions with `KResult`, independent of the UI.
+- **A use case is a verb phrase + `UseCase` with a single `operator fun invoke`**; it lives in the
+  consuming feature's `domain/`. No `*Service` class grouping several operations.
+- **Main-safety belongs to the callee**: whatever blocks switches dispatcher inside itself;
+  callers never wrap a call in `withContext`. `Dispatchers.IO` in common code needs
+  `import kotlinx.coroutines.IO`, or Native fails on it.
+
+### Theme
+
+- **Material 3 is used directly, no facade** — but every color, shape and typography value must
+  come from the Kaizen charter (open point until the design refresh; dark theme included).
+- **No `Color(0x…)` outside `core/designsystem`.**
+
+### Conventions
+
+- **UX completeness beats diff size**: a missing loading/error/empty state or abrupt navigation is
+  a bug. Simplicity means fewer abstractions, never fewer states handled.
+- **Names read plainly for a non-native English reader**: explicit, short, common words; each verb
+  names its effect (`save` locally, `update` on the backend). A collaborator is named after its
+  type (`challengesRepository: ChallengesRepository`), never a role.
+- **A function that computes a value starts with a verb, usually `get`**, and takes its inputs as
+  parameters. Kotlin idioms stay: a parameterless value is a property, a conversion `toX()`, a
+  boolean `is…`/`has…`/`should…`.
+- **No function wrapping a one-liner for a single caller; one `if` per product reason**, never
+  two reasons `||`-joined.
+- **Two or more chained calls after the receiver go one per line**; a blank line separates a run
+  of declarations from the action that follows.
+- No `!!`, no `lateinit` outside tests. `expect`/`actual` pairs stay in the same package.
+- **DI lives in a `di` subpackage**, wiring only. No `createdAtStart`, no I/O-backed `get()` before
+  the first frame.
+- **A constant serving a type goes in its `companion object`**; one serving a file stays
+  top-level and `private`.
+- **`Text` sets `maxLines` and `overflow = TextOverflow.Ellipsis`** unless deliberately
+  unconstrained.
+- **Code self-explains; a comment is the exception**: only a genuine edge case or "why", written
+  right above the line it justifies, saying what breaks if the code goes. No section banners, no
+  commented-out code, never a comment restating the code.

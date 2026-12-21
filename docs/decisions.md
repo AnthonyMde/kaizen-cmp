@@ -1,0 +1,47 @@
+# Decisions
+
+The structural choices in force — what was chosen, why, and sometimes what would reopen it — then
+the points still open. The rules themselves live in `CLAUDE.md` and `.claude/rules/`; this file
+only says why they hold. **Never settle an open point in passing: raise it.**
+
+## Rewrite
+
+- **The front is rewritten in one go, not migrated feature by feature**: the app is small and has
+  no users, so a long branch blocks nobody, and a single target spares every change from
+  reconciling two architectures. Today's code is legacy, never a model.
+- **The rewrite starts with a toolchain-only PR** (Kotlin, Compose Multiplatform, AGP 9, Koin,
+  Room, GitLive to current versions; Android entry point split out of `composeApp`, since AGP 9
+  forbids `com.android.application` on a multiplatform module). Navigation 3 needs it, and
+  mixing upgrades with the rewrite would hide which one caused a bug.
+- **The front rules come from whitelabel-kmp**, adapted to one module and one brand: same screen,
+  ViewModel and data layer shape, so the same habits apply across both projects.
+
+## Structure
+
+- **One Gradle module, boundaries as packages**: the app is small, and each module compiles a
+  klib per target. Reopen when a boundary must be enforced by the compiler: the feature becomes a
+  module.
+- **Use cases only, no `*Service` classes**: services grouped several operations and held UI state
+  (`isRefreshFriendsLoading`), blurring domain and presentation. A use case does one thing; state
+  belongs to the ViewModel or a store.
+- **`KResult`/`KError` replace `Resource` and `DomainException`**: an exception crossing layers
+  hides which failures a caller must handle, and `Resource.Loading` put a UI state in the domain.
+- **Navigation 3**: chosen during the rewrite since the migration cost is paid anyway; each feature
+  exposes its entries and exit lambdas, which keeps features independent.
+- **A multi-screen flow shares its draft through a feature store, not a shared ViewModel**:
+  Navigation 3 has no API for it, only a recipe (a custom `NavEntryDecorator`) whose multiplatform
+  support is unverified. Reopen with a second multi-screen flow, or a draft that must survive
+  process death.
+- **No design-system facade over Material 3**: one brand, so a facade would have no second
+  consumer. Material 3 is themed with the Kaizen charter instead.
+- **No test suite**: the app is small and changes are verified by the procedure in `CLAUDE.md`. A
+  test only pins a trap.
+- **Kept libraries**: Koin, GitLive Firebase, Room (offline-first cache), DataStore.
+
+## Open points
+
+- **Backend**: Firebase (Auth, Firestore, Functions) is in place; whether it stays is open. Until
+  settled, `functions/` changes only for what the front needs.
+- **Kaizen charter**: every Material 3 color, shape and typography value, and the dark theme,
+  must come from the charter. Blocked by the design refresh; until then the current palette stays,
+  light only.
