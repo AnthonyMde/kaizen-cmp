@@ -1,31 +1,55 @@
 [versions]
-agp = "8.7.3"
-android-compileSdk = "35"
+# AGP 9 forbids `com.android.application` on a multiplatform module: `composeApp` is a KMP library,
+# `androidApp` the Android entry point.
+agp = "9.4.1"
+# Floor set by Compose 1.12 and navigation-compose 2.10 (their AAR metadata).
+android-compileSdk = "37"
 android-minSdk = "26"
+# Not 36 yet: it turns on Android 16 behaviors (portrait lock ignored on large screens,
+# predictive back), out of a toolchain-only change. Play requires 36 for updates.
 android-targetSdk = "35"
-androidx-activityCompose = "1.10.1"
-androidx-lifecycle = "2.9.0-beta01"
-compose-multiplatform = "1.8.0"
+androidx-activityCompose = "1.13.0"
+androidx-lifecycle = "2.11.0"
+compose-multiplatform = "1.12.2"
+# The version the CMP Gradle plugin pairs with this CMP: the newer lines are alpha only.
+compose-material3 = "1.9.0"
+# Last release of the Material icons for CMP: the artifact is no longer developed.
 compose-icons = "1.7.3"
-navigation-compose = "2.9.0-beta01"
-kotlin = "2.1.21"
-kotlinx-serialization = "1.7.3"
-kotlinx-date = "0.6.0"
-kotlin-atomicfu = "0.26.1"
-google-play-services = "4.4.2"
-gitlive = "2.1.0"
-core-splascreen = "1.0.1"
-koin = "4.1.0-Beta10"
-datastore = "1.1.4"
-ktor = "3.0.3"
-room = "2.7.0-rc03"
-ksp = "2.1.20-2.0.0"
-sqlite = "2.5.0-rc03"
-craslytics-plugin = "3.0.3"
+# Legacy Navigation 2, until the rewrite moves to Navigation 3.
+navigation-compose = "2.10.0"
+kotlin = "2.4.21"
+kotlinx-serialization = "1.12.0"
+# Forced to 0.7+ by Compose material3 anyway: `Clock`/`Instant` now come from `kotlin.time`.
+kotlinx-date = "0.8.0"
+kotlin-atomicfu = "0.33.0"
+# Floor 4.4.0: `missingGoogleServicesStrategy`, which lets a build run without google-services.json.
+google-play-services = "4.5.0"
+# Not 2.8+/3.x: 2.7.0 is the line known to work against the Firebase iOS SDK below.
+gitlive = "2.7.0"
+# The Firebase iOS SDK GitLive 2.7.0 is cinteroped against, EXACTLY: a 12.x throws at runtime
+# (GitLive issue #835). The Xcode project pins the same version over SPM: bump the two together.
+firebase-ios = "11.8.0"
+core-splascreen = "1.2.0"
+koin = "4.2.2"
+datastore = "1.3.0"
+ktor = "3.5.1"
+room = "2.8.5"
+# KSP2 versions no longer follow Kotlin's.
+ksp = "2.3.16"
+# The version Room 2.8.5 depends on.
+sqlite = "2.6.2"
+craslytics-plugin = "3.0.8"
 
 [libraries]
 activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidx-activityCompose" }
 
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
+compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-multiplatform" }
 compose-icons = { group = "org.jetbrains.compose.material", name = "material-icons-core", version.ref = "compose-icons" }
 
 compose-navigation = { group = "org.jetbrains.androidx.navigation", name = "navigation-compose", version.ref = "navigation-compose" }
@@ -43,6 +67,7 @@ room-compiler = { group = "androidx.room", name = "room-compiler", version.ref =
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 sqlite = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqlite" }
 
+gitlive-firebase-app = { group = "dev.gitlive", name = "firebase-app", version.ref = "gitlive" }
 gitlive-firebase-firestore = { group = "dev.gitlive", name = "firebase-firestore", version.ref = "gitlive" }
 gitlive-firebase-auth = { group = "dev.gitlive", name = "firebase-auth", version.ref = "gitlive" }
 gitlive-firebase-functions = { group = "dev.gitlive", name = "firebase-functions", version.ref = "gitlive" }
@@ -51,7 +76,6 @@ gitlive-firebase-crashlytics = { group = "dev.gitlive", name = "firebase-crashly
 koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
 koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
 koin-compose = { group = "io.insert-koin", name = "koin-compose", version.ref = "koin" }
-koin-androidx-compose = { group = "io.insert-koin", name = "koin-androidx-compose", version.ref = "koin" }
 koin-compose-viewmodel = { group = "io.insert-koin", name = "koin-compose-viewmodel", version.ref = "koin" }
 
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
@@ -62,7 +86,7 @@ atomicfu = { group = "org.jetbrains.kotlinx", name = "atomicfu", version.ref = "
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-android-library = { id = "com.android.library", version.ref = "agp" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

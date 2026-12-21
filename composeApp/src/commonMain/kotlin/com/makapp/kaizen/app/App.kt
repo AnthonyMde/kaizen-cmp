@@ -9,7 +9,7 @@ import com.makapp.kaizen.app.feedback.GenericFeedbackDisplayer
 import com.makapp.kaizen.app.navigation.AppNavHost
 import com.makapp.kaizen.domain.models.user.UserSession
 import com.makapp.kaizen.ui.theme.AppTheme
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 @Preview

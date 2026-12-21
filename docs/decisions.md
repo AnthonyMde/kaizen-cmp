@@ -9,16 +9,17 @@ only says why they hold. **Never settle an open point in passing: raise it.**
 - **The front is rewritten in one go, not migrated feature by feature**: the app is small and has
   no users, so a long branch blocks nobody, and a single target spares every change from
   reconciling two architectures. Today's code is legacy, never a model.
-- **The rewrite starts with a toolchain-only PR** (Kotlin, Compose Multiplatform, AGP 9, Koin,
-  Room, GitLive to current versions; Android entry point split out of `composeApp`, since AGP 9
-  forbids `com.android.application` on a multiplatform module). Navigation 3 needs it, and
-  mixing upgrades with the rewrite would hide which one caused a bug.
+- **The toolchain moved before the rewrite, in its own PR**: Navigation 3 needed it, and mixing
+  upgrades with the rewrite would hide which one caused a bug.
+- **`androidApp` holds only the Android entry point**: AGP 9 forbids `com.android.application` on
+  a multiplatform module, so `composeApp` became a KMP library. No convention plugins: with one
+  shared module there is no configuration to share.
 - **The front rules come from whitelabel-kmp**, adapted to one module and one brand: same screen,
   ViewModel and data layer shape, so the same habits apply across both projects.
 
 ## Structure
 
-- **One Gradle module, boundaries as packages**: the app is small, and each module compiles a
+- **One shared module, boundaries as packages**: the app is small, and each module compiles a
   klib per target. Reopen when a boundary must be enforced by the compiler: the feature becomes a
   module.
 - **Use cases only, no `*Service` classes**: services grouped several operations and held UI state

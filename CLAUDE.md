@@ -18,14 +18,15 @@ sensible default already answer.
 
 ## Project status
 
-Kaizen: one-year daily challenges shared with friends. Compose Multiplatform app (Android, iOS)
-in `composeApp/`, Firebase backend (Auth, Firestore, Cloud Functions in TypeScript in
+Kaizen: one-year daily challenges shared with friends. Compose Multiplatform app (Android, iOS):
+shared code in `composeApp/` (a KMP library), Android entry point in `androidApp/`, iOS entry
+point in `iosApp/`. Firebase backend (Auth, Firestore, Cloud Functions in TypeScript in
 `functions/`).
 
 - **The front is being rewritten in one go.** These guides describe the target, not the current
   code: today's code (`Resource`, `*Service` classes, Navigation 2, layer-first packages, logic in
   screens) is legacy and **never a model** — new code follows the guides even when the file next
-  to it does not. The rewrite starts with a toolchain-only PR (`docs/decisions.md`).
+  to it does not.
 - **No users yet**: no backward compatibility, no data migration. An app↔backend contract change
   (a callable, a Firestore field — `ChallengeFieldName.kt` ↔ `functions/src/dto/`) lands on both
   sides in the same PR. Delete this bullet at the first public release.
@@ -56,21 +57,29 @@ Every edit of these files follows these rules:
 
 ## Commands
 
-Valid until the toolchain PR, which updates them.
-
 ```bash
-./gradlew :composeApp:assembleDebug
-./gradlew :composeApp:compileKotlinIosSimulatorArm64
+./gradlew :androidApp:assembleDebug
+./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
+# The only check of the Swift side; its pre-build phase rebuilds the Kotlin framework. ARCHS:
+# there is no iosX64 target, and the generic destination also builds x86_64.
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator \
-  -destination 'generic/platform=iOS Simulator' build
+  -destination 'generic/platform=iOS Simulator' ARCHS=arm64 build
 npm --prefix functions run build
 npm --prefix functions test
 ```
 
 - **Never run two Gradle builds at once on one machine** (lock contention).
-- **The build needs files git ignores**: `composeApp/google-services.json`,
-  `iosApp/iosApp/GoogleService-Info.plist`, and `keystore.properties` — without the latter even a
-  debug build fails at configuration (`signingConfigs` casts its values to `String`).
+- **Firebase configs are git-ignored**: without `androidApp/google-services.json` a debug build
+  only warns, then crashes at launch, and a release build refuses to start;
+  `iosApp/iosApp/GoogleService-Info.plist` is copied by the Xcode project's resources phase. `keystore.properties` (root, `storeFile` relative to the root) is needed for
+  release only.
+- **AGP 9 forbids `com.android.application` on a multiplatform module**: `composeApp` declares
+  Android through `kotlin { android { … } }`, never `androidTarget {}`; anything needing the app
+  (manifest, launcher resources, `Application`, signing) goes in `androidApp`. A KMP library has
+  no `BuildConfig`.
+- **A green iOS build is not enough after a Compose or Kotlin bump**: Kotlin/Native only warns on a
+  symbol a library expects and a newer version removed, then throws at runtime — read the link logs
+  for partial-linkage warnings.
 - **One Firebase project (`kaizen-cmp`)**: `firebase deploy` goes straight to the only
   environment.
 - **Every version and plugin goes through `gradle/libs.versions.toml`**, with the reason of any pin
@@ -97,7 +106,8 @@ the same comment at every site. Test doubles are hand-written fakes, never a moc
 
 ### Packages
 
-One Gradle module; boundaries are packages, enforced by nobody — respect them by hand.
+One shared module (`composeApp`); boundaries are packages, enforced by nobody — respect them by
+hand.
 
 - **`feature/<name>/`** holds `domain/` (repository interfaces, models, use cases), `data/`
   (implementations, DTOs, error mapping — never sees `ui`), `ui/` (never sees `data`), `di/` (the
