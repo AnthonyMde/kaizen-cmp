@@ -3,7 +3,7 @@
     <string name="feature_createchallenge_infos_name_label">Título</string>
     <string name="feature_createchallenge_infos_name_placeholder">Lectura</string>
     <string name="feature_createchallenge_infos_name_empty_error">Debes darle un nombre a tu kaizen.</string>
-    <string name="feature_createchallenge_true_kaizen_title">Verdadero kaizen</string>
+    <string name="feature_createchallenge_true_kaizen_title">Kaizen de verdad</string>
     <string name="feature_createchallenge_true_kaizen_text">365 días, sin saltarte ni uno. Es el espíritu del kaizen.</string>
     <string name="feature_createchallenge_kaizen_with_lives_title">Kaizen con vidas</string>
     <string name="feature_createchallenge_kaizen_with_lives_text">Una vida te rescata si te saltas un día. También es un gran reto.</string>
@@ -25,7 +25,7 @@
     <string name="feature_createchallenge_leave_subtitle">Lo que has escrito se perderá.</string>
     <string name="feature_createchallenge_leave_button">Salir</string>
     <string name="feature_createchallenge_first_life_title">¿Añadir vidas?</string>
-    <string name="feature_createchallenge_first_life_subtitle">Tu reto dejará de ser un verdadero kaizen, y no podrás volver atrás.</string>
+    <string name="feature_createchallenge_first_life_subtitle">Tu reto dejará de ser un kaizen de verdad, y no podrás volver atrás.</string>
     <string name="feature_createchallenge_first_life_button">Añadir vidas</string>
     <string name="feature_createchallenge_not_found_error">Este kaizen ya no existe.</string>
     <string name="feature_createchallenge_ended_error">Este kaizen ha terminado: ya no puedes modificarlo.</string>

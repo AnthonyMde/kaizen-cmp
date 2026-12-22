@@ -181,7 +181,7 @@ internal class EditInfosViewModel(
     }
 
     private fun leave() {
-        // The user would never know whether it was saved.
+        // A failure would be lost with the screen.
         if (viewModelState.value.isSubmitting) return
 
         _events.trySend(EditInfosEvent.StepLeft)
