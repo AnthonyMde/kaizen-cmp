@@ -43,7 +43,6 @@ import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.core_designsystem_challenge_completed_message
 import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_button
 import kaizen.composeapp.generated.resources.feature_home_archive_button
-import kaizen.composeapp.generated.resources.feature_home_life_lost
 import kaizen.composeapp.generated.resources.feature_home_mine_empty_subtitle
 import kaizen.composeapp.generated.resources.feature_home_mine_empty_title
 import kaizen.composeapp.generated.resources.feature_home_mine_ended_subtitle
@@ -283,9 +282,9 @@ private fun LostLifeSection(
             .padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // No `maxLines`: it says what the button does.
+        // No `maxLines`: it says what the button does, and until when.
         Text(
-            text = stringResource(Res.string.feature_home_life_lost),
+            text = state.message.asString(),
             color = color,
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium,
@@ -414,7 +413,6 @@ private fun getQuietButtonColors() = ButtonDefaults.buttonColors(
     contentColor = MaterialTheme.colorScheme.primary,
 )
 
-/** The shape every challenge of home has, mine or a friend's: a tap opens its details. */
 @Composable
 internal fun ChallengeBox(
     color: Color,
@@ -480,6 +478,11 @@ internal fun ChallengeDay(label: UiText, color: Color) {
     )
 }
 
+private val PreviewLostLife = LostLifeState(
+    message = UiText.Raw("You lost a life yesterday. You have 5 h left to get it back."),
+    isForgetting = false,
+)
+
 @Preview
 @Composable
 private fun OngoingRowPreview() {
@@ -495,7 +498,7 @@ private fun OngoingRowPreview() {
                 isLastDay = false,
                 timeLeft = UiText.Raw("2 h left"),
                 pauseNotice = UiText.Raw("Paused from tomorrow."),
-                lostLife = LostLifeState(isForgetting = false),
+                lostLife = PreviewLostLife,
             ),
             onAction = {},
         )
@@ -512,7 +515,7 @@ private fun PausedRowPreview() {
                 name = "Learn Spanish",
                 isTrueKaizen = false,
                 dayLabel = UiText.Raw("Day 90"),
-                lostLife = null,
+                lostLife = PreviewLostLife,
             ),
             onAction = {},
         )

@@ -219,19 +219,17 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         challenge: Challenge,
         status: ChallengeStatus.Ongoing,
         isSaving: Boolean,
-    ): TodayState {
-        return TodayState(
-            day = status.today,
-            isDone = status.isDoneToday,
-            isLastDay = challenge.dayNumber == Challenge.LAST_DAY,
-            isSaving = isSaving,
-            timeLeft = if (status.isDoneToday) {
-                null
-            } else {
-                getDeadlineText(status.todayEndsAt - clock.now())
-            },
-        )
-    }
+    ): TodayState = TodayState(
+        day = status.today,
+        isDone = status.isDoneToday,
+        isLastDay = challenge.dayNumber == Challenge.LAST_DAY,
+        isSaving = isSaving,
+        timeLeft = if (status.isDoneToday) {
+            null
+        } else {
+            getDeadlineText(status.todayEndsAt - clock.now())
+        },
+    )
 
     private fun toForget(
         status: ChallengeStatus,

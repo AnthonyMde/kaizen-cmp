@@ -33,6 +33,7 @@ import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_home_favorites_empty
 import kaizen.composeapp.generated.resources.feature_home_favorites_empty_button
+import kaizen.composeapp.generated.resources.feature_home_friend_unavailable
 import kaizen.composeapp.generated.resources.feature_home_friends_empty
 import kaizen.composeapp.generated.resources.feature_home_friends_empty_button
 import kaizen.composeapp.generated.resources.feature_home_friends_unavailable
@@ -86,6 +87,9 @@ internal fun LazyListScope.friendItems(
             when (friend.challenges) {
                 FriendChallengesState.Loading -> item(key = "friend-loading-${friend.id}") {
                     HomeRowPlaceholder()
+                }
+                FriendChallengesState.Unavailable -> item(key = "friend-unavailable-${friend.id}") {
+                    HomeMessage(text = stringResource(Res.string.feature_home_friend_unavailable))
                 }
                 is FriendChallengesState.Empty -> item(key = "friend-empty-${friend.id}") {
                     HomeMessage(

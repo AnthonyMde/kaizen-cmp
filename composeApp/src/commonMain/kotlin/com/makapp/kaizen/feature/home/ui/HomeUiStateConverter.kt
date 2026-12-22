@@ -43,6 +43,7 @@ import kaizen.composeapp.generated.resources.feature_home_friend_ended
 import kaizen.composeapp.generated.resources.feature_home_friend_failed
 import kaizen.composeapp.generated.resources.feature_home_friend_never_started
 import kaizen.composeapp.generated.resources.feature_home_friend_not_done_description
+import kaizen.composeapp.generated.resources.feature_home_life_lost
 import kaizen.composeapp.generated.resources.feature_home_paused
 import kotlin.time.Clock
 import kotlin.time.Instant
@@ -156,11 +157,12 @@ internal class HomeUiStateConverter(private val clock: Clock) {
         challenge: Challenge,
         viewModelState: HomeViewModelState,
     ): MyChallengeState? {
-        val forgettableUntil = challenge.forgettableUntil
-        val lostLife = if (forgettableUntil == null) {
-            null
-        } else {
-            LostLifeState(isForgetting = challenge.id in viewModelState.forgettingIds)
+        val timeLeftToForget = challenge.forgettableUntil?.let { getTimeLeftText(it - clock.now()) }
+        val lostLife = timeLeftToForget?.let {
+            LostLifeState(
+                message = toText(Res.string.feature_home_life_lost, it),
+                isForgetting = challenge.id in viewModelState.forgettingIds,
+            )
         }
 
         return when (val status = challenge.status) {
@@ -208,15 +210,9 @@ internal class HomeUiStateConverter(private val clock: Clock) {
                 id = challenge.id,
                 name = challenge.name,
                 isTrueKaizen = challenge.isTrueKaizen,
-                message = UiText.Resource(
-                    res = Res.string.feature_home_failed,
-                    args = persistentListOf(challenge.dayNumber),
-                ),
-                undoHint = forgettableUntil?.let {
-                    UiText.Resource(
-                        res = Res.string.feature_home_failed_forgettable,
-                        args = persistentListOf(getTimeLeftText(it - clock.now())),
-                    )
+                message = toText(Res.string.feature_home_failed, challenge.dayNumber),
+                undoHint = timeLeftToForget?.let {
+                    toText(Res.string.feature_home_failed_forgettable, it)
                 },
                 isLastDay = challenge.dayNumber == Challenge.LAST_DAY,
             )
@@ -228,15 +224,17 @@ internal class HomeUiStateConverter(private val clock: Clock) {
     private fun toFriends(friends: HomeFriends): HomeFriendsState {
         val list = friends.list.value
         val favorites = list.orEmpty().filter { it.isFavorite }
-        val challenges = friends.challenges.value?.associateBy { it.friendId }
+        val challenges = friends.challenges.value
+            ?.associateBy { it.friendId }
+            .orEmpty()
+        val hasChallengesAnswer = friends.challenges.value != null || friends.challenges.error != null
         val content = when {
             list == null && friends.list.error == null -> HomeFriendsContentState.Loading
             list == null -> HomeFriendsContentState.Unavailable
             list.isEmpty() -> HomeFriendsContentState.NoFriend
             favorites.isEmpty() -> HomeFriendsContentState.NoFavorite
             // Together, not friend by friend: their order depends on the challenges.
-            challenges == null && friends.challenges.error == null -> HomeFriendsContentState.Loading
-            challenges == null -> HomeFriendsContentState.Unavailable
+            !hasChallengesAnswer -> HomeFriendsContentState.Loading
             else -> HomeFriendsContentState.Loaded(
                 friends = favorites
                     .sortedWith(
@@ -245,7 +243,7 @@ internal class HomeUiStateConverter(private val clock: Clock) {
                             { getShareOfDone(challenges[it.profile.id]?.challenges.orEmpty()) },
                         ),
                     )
-                    .map { toFriend(it, challenges[it.profile.id]) }
+                    .map { toFriend(it, challenges[it.profile.id], friends.challenges.error) }
                     .toImmutableList(),
             )
         }
@@ -270,7 +268,11 @@ internal class HomeUiStateConverter(private val clock: Clock) {
         return nothingLeftCount.toFloat() / challenges.size
     }
 
-    private fun toFriend(friend: Friend, friendChallenges: FriendChallenges?): HomeFriendState {
+    private fun toFriend(
+        friend: Friend,
+        friendChallenges: FriendChallenges?,
+        challengesError: KError?,
+    ): HomeFriendState {
         val name = friend.profile.displayName ?: friend.profile.username
 
         return HomeFriendState(
@@ -278,6 +280,8 @@ internal class HomeUiStateConverter(private val clock: Clock) {
             name = name,
             avatarIndex = friend.profile.avatarIndex,
             challenges = when {
+                friendChallenges == null && challengesError != null ->
+                    FriendChallengesState.Unavailable
                 // A friend starred since the last answer.
                 friendChallenges == null -> FriendChallengesState.Loading
                 friendChallenges.challenges.isNotEmpty() -> FriendChallengesState.Loaded(

@@ -301,7 +301,6 @@ internal data class HomeViewModelState(
 
 internal enum class VerificationEmail { Ready, Sending, JustSent }
 
-/** What the last tap asked for, shown before the backend answers. */
 internal data class DayCheck(val day: LocalDate, val isDone: Boolean)
 
 internal data class HomeConfirmation(
@@ -425,7 +424,10 @@ internal sealed interface MyChallengeState {
 }
 
 @Immutable
-internal data class LostLifeState(val isForgetting: Boolean)
+internal data class LostLifeState(
+    val message: UiText,
+    val isForgetting: Boolean,
+)
 
 @Immutable
 internal data class HomeFriendsState(
@@ -453,6 +455,7 @@ internal data class HomeFriendState(
 @Immutable
 internal sealed interface FriendChallengesState {
     data object Loading : FriendChallengesState
+    data object Unavailable : FriendChallengesState
     data class Empty(val message: UiText) : FriendChallengesState
     data class Loaded(val rows: ImmutableList<FriendChallengeState>) : FriendChallengesState
 }

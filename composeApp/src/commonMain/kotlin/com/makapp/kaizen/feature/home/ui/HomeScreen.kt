@@ -164,6 +164,16 @@ private fun HomeHeader(
     onAction: (HomeAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val date = state.date?.let {
+        stringResource(
+            Res.string.feature_home_date,
+            it.dayOfWeek.asString(),
+            it.dayOfMonth,
+            it.month.asString(),
+            it.year,
+        )
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -172,7 +182,7 @@ private fun HomeHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = state.date?.asString().orEmpty(),
+            text = date.orEmpty(),
             modifier = Modifier.weight(1f),
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
@@ -187,15 +197,6 @@ private fun HomeHeader(
         )
     }
 }
-
-@Composable
-private fun HomeDateState.asString(): String = stringResource(
-    Res.string.feature_home_date,
-    dayOfWeek.asString(),
-    dayOfMonth,
-    month.asString(),
-    year,
-)
 
 @Composable
 private fun AccountButton(
@@ -261,7 +262,6 @@ private fun EmailBanner(
     }
 }
 
-/** The light box of a row not loaded yet. */
 @Composable
 internal fun HomeRowPlaceholder(modifier: Modifier = Modifier) {
     Box(
@@ -272,7 +272,6 @@ internal fun HomeRowPlaceholder(modifier: Modifier = Modifier) {
     )
 }
 
-/** What a section says when it has no row to show. */
 @Composable
 internal fun HomeMessage(
     text: String,
@@ -356,7 +355,18 @@ private fun HomeContentPreview() {
                 ),
                 friends = HomeFriendsState(
                     loadError = null,
-                    content = HomeFriendsContentState.NoFavorite,
+                    content = HomeFriendsContentState.Loaded(
+                        persistentListOf(
+                            HomeFriendState(
+                                id = "2",
+                                name = "Tom",
+                                avatarIndex = 7,
+                                challenges = FriendChallengesState.Empty(
+                                    UiText.Raw("Tom has no ongoing kaizen any more"),
+                                ),
+                            ),
+                        ),
+                    ),
                 ),
                 dialog = null,
             ),

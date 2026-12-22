@@ -32,11 +32,12 @@
     <string name="feature_home_mine_ended_subtitle">Los anteriores están en los archivos, desde tu cuenta.</string>
     <string name="feature_home_day">Día %1$d</string>
     <string name="feature_home_paused">En pausa</string>
-    <string name="feature_home_life_lost">Ayer perdiste una vida. La recuperarás si solo olvidaste marcar.</string>
+    <string name="feature_home_life_lost">Ayer perdiste una vida. ¿Solo olvidaste marcar? Tiempo restante para recuperarla: %1$s.</string>
     <string name="feature_home_failed">Tu kaizen se detuvo en el día %1$d.</string>
     <string name="feature_home_failed_forgettable">¿Solo olvidaste marcar? Tiempo restante para salvarlo: %1$s.</string>
     <string name="feature_home_archive_button">Guardar en los archivos</string>
     <string name="feature_home_friend_never_started">%1$s aún no tiene kaizen</string>
+    <string name="feature_home_friend_unavailable">No se han podido cargar sus kaizen.</string>
     <string name="feature_home_friend_ended">%1$s ya no tiene ningún kaizen en curso</string>
     <string name="feature_home_friend_completed">¡%1$s ha terminado su kaizen!</string>
     <string name="feature_home_friend_failed">El desafío de %1$s se detuvo en el día %2$d</string>
