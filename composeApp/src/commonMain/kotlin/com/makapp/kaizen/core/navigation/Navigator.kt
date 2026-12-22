@@ -1,8 +1,5 @@
 package com.makapp.kaizen.core.navigation
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 
 /** What a feature's entries receive to move between the feature's own screens, back included. */
@@ -30,7 +27,6 @@ class BackStackNavigator(private val backStack: MutableList<NavKey>) : Navigator
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 
-    /** Replaces the whole stack with [root]. */
     fun resetTo(root: NavKey) {
         // Added before the others are removed, by position: the stack is never empty, and an equal
         // key already in it is not taken for the new root.
@@ -38,7 +34,3 @@ class BackStackNavigator(private val backStack: MutableList<NavKey>) : Navigator
         while (backStack.size > 1) backStack.removeAt(0)
     }
 }
-
-@Composable
-fun rememberNavigator(backStack: NavBackStack<NavKey>): BackStackNavigator =
-    remember(backStack) { BackStackNavigator(backStack) }

@@ -27,6 +27,7 @@ import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.loadString
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 enum class MessageType { Success, Error }
@@ -39,14 +40,13 @@ val LocalMessageHostState = staticCompositionLocalOf<MessageHostState> {
 @Stable
 class MessageHostState(private val scope: CoroutineScope) {
     internal val snackbarHostState = SnackbarHostState()
+    private var currentMessage: Job? = null
 
-    /** Replaces the message on screen, if any. */
     fun show(message: UiText, type: MessageType) {
-        scope.launch {
-            val visuals = MessageVisuals(message.loadString(), type)
-
-            snackbarHostState.currentSnackbarData?.dismiss()
-            snackbarHostState.showSnackbar(visuals)
+        // `SnackbarHostState` queues: without this, an old message delays the latest one.
+        currentMessage?.cancel()
+        currentMessage = scope.launch {
+            snackbarHostState.showSnackbar(MessageVisuals(message.loadString(), type))
         }
     }
 }

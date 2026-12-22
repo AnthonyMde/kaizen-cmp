@@ -32,7 +32,8 @@ enum class FakeLatency(val duration: Duration) {
 
 /**
  * Stands for the backend until the next one exists: every `InMemoryXRepository` answers through it,
- * so the conditions the debug menu sets apply the same way everywhere.
+ * so the conditions the debug menu sets apply the same way everywhere. "Empty lists" empties an
+ * answer that is itself a list, never a list held by a model: a repository answers each separately.
  */
 class FakeBackend {
     private val _conditions = MutableStateFlow(FakeBackendConditions())

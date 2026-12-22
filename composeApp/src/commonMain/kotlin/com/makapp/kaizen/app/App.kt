@@ -5,6 +5,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -12,7 +13,7 @@ import com.makapp.kaizen.app.debug.DebugMenuOverlay
 import com.makapp.kaizen.core.designsystem.component.MessageHost
 import com.makapp.kaizen.core.designsystem.limitContentWidth
 import com.makapp.kaizen.core.designsystem.theme.KaizenTheme
-import com.makapp.kaizen.core.navigation.rememberNavigator
+import com.makapp.kaizen.core.navigation.BackStackNavigator
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -29,7 +30,7 @@ fun App(
         val viewModel = koinViewModel<AppViewModel>()
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         val backStack = rememberNavBackStack(appNavConfig)
-        val navigator = rememberNavigator(backStack)
+        val navigator = remember(backStack) { BackStackNavigator(backStack) }
         val root = uiState.root
 
         LaunchedEffect(root) {

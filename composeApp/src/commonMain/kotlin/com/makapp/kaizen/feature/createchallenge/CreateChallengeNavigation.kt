@@ -33,25 +33,37 @@ fun EntryProviderScope<NavKey>.createChallengeEntries(
     navigator: Navigator,
     onChallengeCreated: () -> Unit,
 ) {
-    entry<CreateChallengeRoute.Infos> {
-        PlaceholderScreen(
-            "Infos",
-            "Next" to { navigator.navigateTo(CreateChallengeRoute.Expectations()) },
-            "Back" to { navigator.popBack() },
-        )
+    entry<CreateChallengeRoute.Infos> { route ->
+        if (route.editedChallengeId == null) {
+            PlaceholderScreen(
+                "Infos",
+                "Next" to { navigator.navigateTo(CreateChallengeRoute.Expectations()) },
+                "Back" to { navigator.popBack() },
+            )
+        } else {
+            PlaceholderScreen("Edit infos", "Back" to { navigator.popBack() })
+        }
     }
-    entry<CreateChallengeRoute.Expectations> {
-        PlaceholderScreen(
-            "Expectations",
-            "Next" to { navigator.navigateTo(CreateChallengeRoute.Commitment()) },
-            "Back" to { navigator.popBack() },
-        )
+    entry<CreateChallengeRoute.Expectations> { route ->
+        if (route.editedChallengeId == null) {
+            PlaceholderScreen(
+                "Expectations",
+                "Next" to { navigator.navigateTo(CreateChallengeRoute.Commitment()) },
+                "Back" to { navigator.popBack() },
+            )
+        } else {
+            PlaceholderScreen("Edit expectations", "Back" to { navigator.popBack() })
+        }
     }
-    entry<CreateChallengeRoute.Commitment> {
-        PlaceholderScreen(
-            "Commitment",
-            "Create" to onChallengeCreated,
-            "Back" to { navigator.popBack() },
-        )
+    entry<CreateChallengeRoute.Commitment> { route ->
+        if (route.editedChallengeId == null) {
+            PlaceholderScreen(
+                "Commitment",
+                "Create" to onChallengeCreated,
+                "Back" to { navigator.popBack() },
+            )
+        } else {
+            PlaceholderScreen("Edit commitment", "Back" to { navigator.popBack() })
+        }
     }
 }

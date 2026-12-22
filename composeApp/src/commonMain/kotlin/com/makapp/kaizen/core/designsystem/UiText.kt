@@ -41,7 +41,6 @@ fun UiText.asString(): String = when (this) {
     is UiText.Raw -> value
 }
 
-/** [asString] outside composition. */
 suspend fun UiText.loadString(): String = when (this) {
     is UiText.Resource -> getString(res, *args.toTypedArray())
     is UiText.Plural -> getPluralString(res, quantity, *args.toTypedArray())

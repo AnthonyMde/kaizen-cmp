@@ -74,7 +74,7 @@ npm --prefix functions test
 
 - **Never run two Gradle builds at once on one machine** (lock contention).
 - **Firebase configs are git-ignored**, and still needed to build although the app no longer
-  initializes Firebase: without `androidApp/google-services.json` a debug build only warns but a
+  needs Firebase to launch: without `androidApp/google-services.json` a debug build only warns but a
   release build refuses to start, and Xcode's resources phase copies
   `iosApp/iosApp/GoogleService-Info.plist`. `keystore.properties` (root, `storeFile` relative to
   the root) is needed for release only.
