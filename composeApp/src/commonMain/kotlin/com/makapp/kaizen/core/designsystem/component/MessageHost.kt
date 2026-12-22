@@ -1,5 +1,6 @@
 package com.makapp.kaizen.core.designsystem.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,7 +12,9 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarVisuals
+import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -57,7 +60,7 @@ private class MessageVisuals(
 ) : SnackbarVisuals {
     override val actionLabel: String? = null
     override val withDismissAction: Boolean = false
-    override val duration: SnackbarDuration = SnackbarDuration.Long
+    override val duration: SnackbarDuration = SnackbarDuration.Short
 }
 
 /** Mounted once, around the whole app: a message outlives the screen that showed it. */
@@ -82,15 +85,31 @@ fun MessageHost(
             ) { data ->
                 val visuals = data.visuals as MessageVisuals
 
-                MessageSnackbar(message = visuals.message, type = visuals.type)
+                // It covers the top bar: a tap or a swipe frees the back arrow at once.
+                SwipeToDismissBox(
+                    state = rememberSwipeToDismissBoxState(),
+                    backgroundContent = {},
+                    onDismiss = { data.dismiss() },
+                ) {
+                    MessageSnackbar(
+                        message = visuals.message,
+                        type = visuals.type,
+                        modifier = Modifier.clickable(onClick = data::dismiss),
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun MessageSnackbar(message: String, type: MessageType) {
+private fun MessageSnackbar(
+    message: String,
+    type: MessageType,
+    modifier: Modifier = Modifier,
+) {
     Snackbar(
+        modifier = modifier,
         containerColor = when (type) {
             MessageType.Success -> MaterialTheme.colorScheme.tertiaryContainer
             MessageType.Error -> MaterialTheme.colorScheme.errorContainer
