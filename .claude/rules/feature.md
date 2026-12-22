@@ -59,7 +59,7 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
 ## Loading and errors
 
 - **A screen always shows what it has.** A failure or a refresh in progress is a local signal —
-  an offline banner, an inline row with retry, the pull-to-refresh indicator, a placeholder in the
+  `OfflineBanner`, an inline error row, the pull-to-refresh indicator, a placeholder in the
   missing part only — never a replacement of the screen.
 - **State splits by independently loaded part, not for the whole screen**: a section with its own
   source has its own sealed type.
@@ -69,6 +69,8 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
 - **A lasting signal is state** (the banner stays while the cause lasts); **a submitted action's
   failure is a one-shot `XEvent.ShowError(UiText)`** the wrapper shows through
   `LocalMessageHostState`; a field's validation error is inline state under its field.
+- **An action whose success leaves the screen keeps its loading state on**: a dialog stays
+  clickable during the transition, and a second tap would submit again.
 - **An observed `Flow<KResult<T>>` can fail after a success** (the network goes away): the
   ViewModel turns it into a `Flow<Observed<T>>` with `toObserved()`, once, in a property, and the
   converter receives the `Observed`. Without it the screen empties itself.

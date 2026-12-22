@@ -15,8 +15,8 @@ interface Navigator {
 class BackStackNavigator(private val backStack: MutableList<NavKey>) : Navigator {
 
     override fun navigateTo(key: NavKey) {
-        // The screen being left stays clickable during the transition: without this check, a fast
-        // double tap opens the next screen twice.
+        // Two clicks can come before the leaving screen stops receiving them, and a screen reader's
+        // are never blocked: without this check, they open the next screen twice.
         if (backStack.lastOrNull() == key) return
 
         backStack.add(key)

@@ -5,8 +5,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,12 +43,18 @@ fun App(
         // Not saved: after a process death, the restored stack may belong to a session that is over,
         // and its screens would start loading before the check.
         var isRootChecked by remember { mutableStateOf(false) }
+        // A restored stack dropped by the check was never shown, so `NavDisplay` never clears the
+        // saved state of its screens: under the same key, the next session would find it again.
+        var navDisplayKey by rememberSaveable { mutableIntStateOf(0) }
 
         LaunchedEffect(root) {
             if (root == null) return@LaunchedEffect
 
             // Only when the root changes: a stack restored for the same session keeps its screens.
-            if (backStack.firstOrNull() != root) navigator.resetTo(root)
+            if (backStack.firstOrNull() != root) {
+                navigator.resetTo(root)
+                if (!isRootChecked) navDisplayKey++
+            }
             isRootChecked = true
         }
 
@@ -59,11 +68,13 @@ fun App(
                     }
                 }
                 if (isRootChecked) {
-                    AppNavDisplay(
-                        backStack = backStack,
-                        navigator = navigator,
-                        modifier = Modifier.limitContentWidth(),
-                    )
+                    key(navDisplayKey) {
+                        AppNavDisplay(
+                            backStack = backStack,
+                            navigator = navigator,
+                            modifier = Modifier.limitContentWidth(),
+                        )
+                    }
                     LaunchedEffect(Unit) { onFirstScreenShown() }
                 } else {
                     LaunchSplash()

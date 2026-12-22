@@ -11,6 +11,7 @@ import com.makapp.kaizen.feature.auth.domain.SessionRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
@@ -30,11 +31,15 @@ internal class AppViewModel(
     init {
         // Said here: the screen that deleted the account is already gone.
         viewModelScope.launch {
-            sessionRepository.session.collect { session ->
-                if (session is Session.SignedOut && session.isAccountDeleted) {
-                    _events.send(AppEvent.ShowSuccess(uiStateConverter.accountDeletedMessage))
+            sessionRepository.session
+                // The state at launch, not a change: a new ViewModel in the same process would
+                // repeat the message.
+                .drop(1)
+                .collect { session ->
+                    if (session is Session.SignedOut && session.isAccountDeleted) {
+                        _events.send(AppEvent.ShowSuccess(uiStateConverter.accountDeletedMessage))
+                    }
                 }
-            }
         }
     }
 }

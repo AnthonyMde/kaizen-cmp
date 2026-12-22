@@ -55,15 +55,13 @@ class FakeBackend {
         override fun now() = Clock.System.now() + conditions.value.clockOffset
     }
 
-    val timeZone: TimeZone
-        get() = TimeZone.currentSystemDefault()
-
     fun updateConditions(transform: (FakeBackendConditions) -> FakeBackendConditions) {
         _conditions.update(transform)
     }
 
     fun moveToNextDay() {
         val now = clock.now()
+        val timeZone = TimeZone.currentSystemDefault()
         val localNow = now.toLocalDateTime(timeZone)
         val nextDate = if (localNow.time < DayStart) localNow.date else localNow.date.plus(1, DateTimeUnit.DAY)
         val nextDay = nextDate.atTime(DayStart).toInstant(timeZone)

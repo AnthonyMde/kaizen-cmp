@@ -46,6 +46,7 @@ internal class DebugMenuViewModel(
                 inMemorySessionRepository.updateSession(
                     when (action.session) {
                         DebugSession.SignedOut -> Session.SignedOut()
+                        DebugSession.AccountDeleted -> Session.SignedOut(isAccountDeleted = true)
                         DebugSession.WithoutProfile ->
                             Session.SignedInWithoutProfile(SampleAccounts.ID_WITHOUT_PROFILE)
                         DebugSession.SignedIn -> Session.SignedIn(SampleAccounts.main.id)
@@ -84,7 +85,7 @@ internal data class DebugMenuSettingsState(
     val clockOffset: Duration,
 )
 
-internal enum class DebugSession { SignedOut, WithoutProfile, SignedIn }
+internal enum class DebugSession { SignedOut, AccountDeleted, WithoutProfile, SignedIn }
 
 internal sealed interface DebugMenuAction {
     data object OpenClicked : DebugMenuAction

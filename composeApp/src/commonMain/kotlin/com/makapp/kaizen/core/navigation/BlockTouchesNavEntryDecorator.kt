@@ -12,7 +12,7 @@ import androidx.navigation3.runtime.NavKey
 /**
  * `NavDisplay` keeps a leaving screen clickable until its transition ends: a double tap on Back
  * would pop two screens, and a tap on a signed-out Home would push a screen over sign-in. A screen
- * is RESUMED only when settled.
+ * is RESUMED only when settled. A dialog or a sheet has its own window, out of reach from here.
  */
 val blockTouchesNavEntryDecorator = NavEntryDecorator<NavKey> { entry ->
     val lifecycle = LocalLifecycleOwner.current.lifecycle

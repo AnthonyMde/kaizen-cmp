@@ -82,6 +82,9 @@ internal fun AppNavDisplay(
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
+        // The default empties the stack when two system backs come in the same frame, and
+        // `NavDisplay` throws on an empty one.
+        onBack = navigator::popBack,
         // Setting the list replaces the default one: without the first, a screen forgets its scroll
         // position; without the second, `koinViewModel()` is shared by every screen of the app.
         entryDecorators = listOf(

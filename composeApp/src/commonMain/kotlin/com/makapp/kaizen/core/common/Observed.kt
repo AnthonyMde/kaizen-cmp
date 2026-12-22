@@ -27,7 +27,11 @@ fun <T : Any> Flow<KResult<T>>.toObserved(): Flow<Observed<T>> {
         collect { result ->
             last = when (result) {
                 is KResult.Success -> Observed(value = result.value)
-                is KResult.Failure -> last.copy(error = result.error)
+                is KResult.Failure -> when (result.error) {
+                    // `App()` already leads to sign-in: the leaving screen would flash an error.
+                    CommonError.SessionMissing -> last
+                    else -> last.copy(error = result.error)
+                }
             }
             emit(last)
         }

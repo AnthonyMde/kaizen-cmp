@@ -14,7 +14,8 @@ internal class DebugMenuUiStateConverter {
         isOpen = viewModelState.isOpen,
         settings = DebugMenuSettingsState(
             session = when (session) {
-                is Session.SignedOut -> DebugSession.SignedOut
+                is Session.SignedOut ->
+                    if (session.isAccountDeleted) DebugSession.AccountDeleted else DebugSession.SignedOut
                 is Session.SignedInWithoutProfile -> DebugSession.WithoutProfile
                 is Session.SignedIn -> DebugSession.SignedIn
             },

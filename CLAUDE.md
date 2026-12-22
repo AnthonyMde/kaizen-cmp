@@ -136,9 +136,10 @@ hand.
   `sessionRepository.session.flatMapLatest { … }`, answering `CommonError.SessionMissing` when
   `accountId` is `null`: nothing to clear at sign-out, and no account sees another's data.
 - **An observed flow never ends on a failure**: the data layer reconnects by itself and emits
-  again. A screen never restarts a collection.
-- **The time comes from the injected `Clock` and `TimeZone`**, never `Clock.System`: the debug menu
-  can skip to the next day.
+  again. A screen never restarts a collection, so a retry button only repeats a `request`.
+- **The time comes from the injected `Clock`**, never `Clock.System`: the debug menu can skip to the
+  next day. The time zone is read at each use (`TimeZone.currentSystemDefault()`), never kept: the
+  user can travel while the app is alive.
 - **`null` signals a failure only when it has a single cause, and the name ends in `OrNull`**.
   Several possible failures take `KResult` or a sealed type.
 - **No personal data in logs or Crashlytics** — email, username, challenge content.
