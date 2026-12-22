@@ -23,6 +23,7 @@ kotlin {
         androidResources {
             enable = true
         }
+        withHostTest { }
     }
 
     listOf(
@@ -78,6 +79,9 @@ kotlin {
             implementation(libs.ktor.client.core)
 
             implementation(libs.atomicfu)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)

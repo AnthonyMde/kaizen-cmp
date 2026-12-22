@@ -49,8 +49,9 @@ only says why they hold. **Never settle an open point in passing: raise it.**
   process death.
 - **No design-system facade over Material 3**: one brand, so a facade would have no second
   consumer. Material 3 is themed with the Kaizen charter instead.
-- **No test suite**: the app is small and changes are verified by the procedure in `CLAUDE.md`. A
-  test only pins a trap.
+- **Tests only pin a trap**: the app is small and changes are verified by the procedure in
+  `CLAUDE.md`. The challenge rules qualify, since a mistake there costs a user their year without
+  anything showing on screen.
 - **Kept libraries**: Koin, and DataStore once something needs storing. GitLive Firebase leaves
   with the legacy code.
 

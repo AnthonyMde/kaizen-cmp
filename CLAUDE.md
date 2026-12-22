@@ -64,6 +64,7 @@ Every edit of these files follows these rules:
 ```bash
 ./gradlew :androidApp:assembleDebug
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
+./gradlew :composeApp:testAndroidHostTest
 # The only check of the Swift side; its pre-build phase rebuilds the Kotlin framework. ARCHS:
 # there is no iosX64 target, and the generic destination also builds x86_64.
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator \
@@ -92,7 +93,7 @@ npm --prefix functions test
 
 ## Verifying a change
 
-There is no test suite. Before calling a change done:
+Few tests, on purpose: a green run says nothing about a screen. Before calling a change done:
 
 1. **Before editing, inventory every use of what changes** — the symbol, its implementations, its
    Koin bindings, string resources, and for a backend contract the field names on both sides.
@@ -105,7 +106,8 @@ There is no test suite. Before calling a change done:
    emulator: main path, loading and error states.
 
 **A test exists only to pin a trap**: an edge case hard to understand that would otherwise need
-the same comment at every site. Test doubles are hand-written fakes, never a mocking library.
+the same comment at every site. Run them after any change to the challenge rules
+(`ChallengeRulesTest`), and never edit one to make it pass: ask first. Test doubles are hand-written fakes, never a mocking library.
 
 ## Architecture (cross-cutting)
 
