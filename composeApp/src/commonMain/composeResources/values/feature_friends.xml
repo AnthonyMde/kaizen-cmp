@@ -21,7 +21,7 @@
     <string name="feature_friends_list_star_explanation">The star shows a friend and their kaizen on your home screen.</string>
     <string name="feature_friends_list_empty">You do not have any friends yet.</string>
     <string name="feature_friends_list_unavailable">Your friends could not be loaded.</string>
-    <string name="feature_friends_favorite_description">Favorite</string>
+    <string name="feature_friends_favorite_description">Show %1$s on the home screen</string>
     <string name="feature_friends_options_description">Show the options</string>
     <string name="feature_friends_remove_button">Remove from my friends</string>
     <string name="feature_friends_remove_dialog_title">Remove this friend?</string>

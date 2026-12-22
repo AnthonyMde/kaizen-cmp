@@ -15,6 +15,7 @@ import kaizen.composeapp.generated.resources.feature_friends_already_friends_err
 import kaizen.composeapp.generated.resources.feature_friends_became_friends_message
 import kaizen.composeapp.generated.resources.feature_friends_cancel_error
 import kaizen.composeapp.generated.resources.feature_friends_decline_error
+import kaizen.composeapp.generated.resources.feature_friends_favorite_description
 import kaizen.composeapp.generated.resources.feature_friends_favorite_error
 import kaizen.composeapp.generated.resources.feature_friends_not_friends_error
 import kaizen.composeapp.generated.resources.feature_friends_remove_dialog_subtitle
@@ -176,13 +177,19 @@ internal class FriendsUiStateConverter {
             friends.isNotEmpty() -> FriendListState.Loaded(
                 rows = friends
                     .map { friend ->
+                        val name = friend.profile.getShownName()
+
                         FriendRow(
                             accountId = friend.profile.id,
-                            name = friend.profile.getShownName(),
+                            name = name,
                             avatarIndex = friend.profile.avatarIndex,
                             isFavorite = friend.isFavorite,
                             isFavoriteChanging =
                                 changes[friend.profile.id] == FriendChange.SetFavorite,
+                            favoriteDescription = UiText.Resource(
+                                res = Res.string.feature_friends_favorite_description,
+                                args = persistentListOf(name),
+                            ),
                         )
                     }
                     .toImmutableList(),

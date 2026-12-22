@@ -4,7 +4,8 @@
     <string name="feature_challenge_details_menu_rename">Renommer</string>
     <string name="feature_challenge_details_menu_delete">Supprimer</string>
     <string name="feature_challenge_details_start_date_description">Date de début</string>
-    <string name="feature_challenge_details_lives_description">Vies restantes</string>
+    <string name="feature_challenge_details_lives_description">Vies restantes : %1$d sur %2$d</string>
+    <string name="feature_challenge_details_lives_raisable_description">Vies restantes : %1$d sur %2$d. Des vies peuvent être ajoutées.</string>
     <string name="feature_challenge_details_status_ongoing">En cours</string>
     <string name="feature_challenge_details_status_paused">En pause</string>
     <string name="feature_challenge_details_status_completed">Terminé</string>
@@ -31,13 +32,13 @@
     <string name="feature_challenge_details_resume_message">Ta progression reprendra dès maintenant.\nIl te reste %1$s pour ton kaizen d’aujourd’hui.</string>
     <string name="feature_challenge_details_resume_button">Reprendre</string>
     <string name="feature_challenge_details_give_up_title">Abandonner ce kaizen</string>
-    <string name="feature_challenge_details_give_up_message">Ce kaizen ne pourra pas être récupéré une fois abandonné.\n\nCependant, tu pourras toujours le consulter depuis ton compte, dans les kaizens archivés.</string>
+    <string name="feature_challenge_details_give_up_message">Ce kaizen ne pourra pas être récupéré une fois abandonné.\n\nCependant, tu pourras toujours le consulter depuis ton compte, dans les kaizen archivés.</string>
     <string name="feature_challenge_details_give_up_button">Abandonner</string>
     <string name="feature_challenge_details_delete_title">Supprimer ce kaizen</string>
-    <string name="feature_challenge_details_delete_message">Ce kaizen sera définitivement supprimé et ne pourra pas être repris.\n\nTu ne pourras pas le retrouver dans tes kaizens archivés.</string>
+    <string name="feature_challenge_details_delete_message">Ce kaizen sera définitivement supprimé et ne pourra pas être repris.\n\nTu ne pourras pas le retrouver dans tes kaizen archivés.</string>
     <string name="feature_challenge_details_delete_button">Supprimer définitivement</string>
     <string name="feature_challenge_details_pause_day_closed_error">La journée est terminée. Ferme cette fenêtre et demande ta pause à nouveau.</string>
-    <string name="feature_challenge_archives_title">Mes kaizens archivés</string>
+    <string name="feature_challenge_archives_title">Mes kaizen archivés</string>
     <string name="feature_challenge_archives_completed_section_title">Terminés</string>
     <string name="feature_challenge_archives_given_up_section_title">Abandonnés</string>
     <string name="feature_challenge_archives_failed_section_title">Échoués</string>
@@ -46,7 +47,7 @@
     <string name="feature_challenge_archives_given_up_mark">Abandonné</string>
     <string name="feature_challenge_archives_failed_mark">ÉCHOUÉ</string>
     <string name="feature_challenge_archives_empty_title">Aucun kaizen archivé</string>
-    <string name="feature_challenge_archives_empty_subtitle">Retrouve ici tes kaizens terminés, abandonnés ou échoués.</string>
+    <string name="feature_challenge_archives_empty_subtitle">Retrouve ici tes kaizen terminés, abandonnés ou échoués.</string>
     <plurals name="feature_challenge_details_day_unit">
         <item quantity="one">jour</item>
         <item quantity="other">jours</item>

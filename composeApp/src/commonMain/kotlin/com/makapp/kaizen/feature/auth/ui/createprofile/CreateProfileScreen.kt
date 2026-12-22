@@ -6,12 +6,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -98,15 +105,23 @@ internal fun CreateProfileContent(
     modifier: Modifier = Modifier,
     scrollState: ScrollState = rememberScrollState(),
 ) {
+    val isKeyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+
     Box(
         modifier = modifier
             .fillMaxSize()
             .clearFocusOnTap()
-            .safeDrawingPadding(),
+            // The bottom is left to each child: the button's gradient goes down to the screen edge.
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+            )
+            // Consumed here, so that the gradient is not stretched behind the keyboard.
+            .imePadding(),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
                 .verticalScroll(scrollState)
                 // The bottom leaves room for the button over the content.
                 .padding(start = 24.dp, end = 24.dp, bottom = 96.dp),
@@ -171,11 +186,14 @@ internal fun CreateProfileContent(
                 isEnabled = !state.isSubmitting,
             )
         }
-        SubmitButton(
-            isSubmitting = state.isSubmitting,
-            onAction = onAction,
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
+        // Above the keyboard of a small phone, it would cover the field being typed in.
+        if (!isKeyboardOpen) {
+            SubmitButton(
+                isSubmitting = state.isSubmitting,
+                onAction = onAction,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
     }
 }
 
@@ -221,6 +239,7 @@ private fun SubmitButton(
                     ),
                 ),
             )
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
             .padding(start = 24.dp, top = 16.dp, end = 24.dp, bottom = 24.dp),
     ) {
         LoadingButton(

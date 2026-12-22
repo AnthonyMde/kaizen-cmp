@@ -44,6 +44,8 @@ import kaizen.composeapp.generated.resources.feature_challenge_details_forget_li
 import kaizen.composeapp.generated.resources.feature_challenge_details_give_up_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_give_up_message
 import kaizen.composeapp.generated.resources.feature_challenge_details_give_up_title
+import kaizen.composeapp.generated.resources.feature_challenge_details_lives_description
+import kaizen.composeapp.generated.resources.feature_challenge_details_lives_raisable_description
 import kaizen.composeapp.generated.resources.feature_challenge_details_motivation_invitation
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_day_closed_error
@@ -199,6 +201,11 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
     private fun toLives(challenge: Challenge, isEditable: Boolean): LivesState {
         val isFailed = challenge.status == ChallengeStatus.Failed
         val canAddLives = isEditable && challenge.maxLives < Challenge.MAX_LIVES
+        val description = if (canAddLives) {
+            Res.string.feature_challenge_details_lives_raisable_description
+        } else {
+            Res.string.feature_challenge_details_lives_description
+        }
 
         return LivesState(
             icon = when {
@@ -207,6 +214,10 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 else -> LivesIcon.Heart
             },
             count = if (isFailed) null else "${challenge.remainingLives}/${challenge.maxLives}",
+            description = UiText.Resource(
+                res = description,
+                args = persistentListOf(challenge.remainingLives, challenge.maxLives),
+            ),
             isClickable = canAddLives,
         )
     }

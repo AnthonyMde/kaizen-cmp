@@ -1,5 +1,6 @@
 <resources>
     <string name="core_designsystem_offline">You are offline. Check your connection.</string>
+    <string name="core_designsystem_offline_action">You can’t do this offline.</string>
     <string name="core_designsystem_unknown_error">Oops, a technical issue occurred.</string>
     <string name="core_designsystem_confirmation_modal_cancel_button">Cancel</string>
     <string name="core_designsystem_back_top_bar_back_description">Go back</string>

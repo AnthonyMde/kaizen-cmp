@@ -45,6 +45,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -65,7 +68,6 @@ import com.makapp.kaizen.core.designsystem.component.SectionMessage
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.cancel_icon
-import kaizen.composeapp.generated.resources.feature_friends_favorite_description
 import kaizen.composeapp.generated.resources.feature_friends_list_empty
 import kaizen.composeapp.generated.resources.feature_friends_list_star_explanation
 import kaizen.composeapp.generated.resources.feature_friends_list_title
@@ -350,6 +352,7 @@ private fun FriendItem(
                 .clip(PersonRowShape)
                 .clickable(
                     onClickLabel = stringResource(Res.string.feature_friends_options_description),
+                    role = Role.Button,
                     onClick = {
                         focusManager.clearFocus()
                         isMenuOpen = true
@@ -378,9 +381,13 @@ private fun FriendItem(
 
 @Composable
 private fun FavoriteButton(row: FriendRow, onAction: (FriendsAction) -> Unit) {
+    val description = row.favoriteDescription.asString()
+
     IconToggleButton(
         checked = row.isFavorite,
         onCheckedChange = { onAction(FriendsAction.FavoriteToggled(row.accountId, it)) },
+        // On the button: the spinner takes the icon's place while the change is sent.
+        modifier = Modifier.semantics { contentDescription = description },
         enabled = !row.isFavoriteChanging,
         colors = IconButtonDefaults.iconToggleButtonColors(
             contentColor = MaterialTheme.colorScheme.primary,
@@ -398,7 +405,7 @@ private fun FavoriteButton(row: FriendRow, onAction: (FriendsAction) -> Unit) {
                         Res.drawable.outlined_star_icon
                     },
                 ),
-                contentDescription = stringResource(Res.string.feature_friends_favorite_description),
+                contentDescription = null,
             )
         }
     }
@@ -455,6 +462,7 @@ private fun FriendsContentPreview() {
                             avatarIndex = 3,
                             isFavorite = true,
                             isFavoriteChanging = false,
+                            favoriteDescription = UiText.Raw("Show Inès Bernard on the home screen"),
                         ),
                         FriendRow(
                             accountId = "leo",
@@ -462,6 +470,7 @@ private fun FriendsContentPreview() {
                             avatarIndex = 5,
                             isFavorite = false,
                             isFavoriteChanging = true,
+                            favoriteDescription = UiText.Raw("Show Léo on the home screen"),
                         ),
                     ),
                 ),

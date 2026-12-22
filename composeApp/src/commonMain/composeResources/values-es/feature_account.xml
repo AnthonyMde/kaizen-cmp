@@ -4,7 +4,7 @@
     <string name="feature_account_edit_profile_description">Editar mi perfil</string>
     <string name="feature_account_create_challenge_row">Crear un kaizen</string>
     <string name="feature_account_friends_row">Mis amigos</string>
-    <string name="feature_account_archives_row">Mis kaizens archivados</string>
+    <string name="feature_account_archives_row">Mis kaizen archivados</string>
     <string name="feature_account_terms_row">Condiciones de uso</string>
     <string name="feature_account_privacy_policy_row">Política de privacidad</string>
     <string name="feature_account_contact_row">Contáctanos</string>
@@ -15,7 +15,7 @@
     <string name="feature_account_sign_out_dialog_subtitle">¿Seguro que quieres cerrar sesión?</string>
     <string name="feature_account_sign_out_dialog_button">Cerrar sesión</string>
     <string name="feature_account_delete_dialog_title">Atención</string>
-    <string name="feature_account_delete_dialog_subtitle">Estás a punto de eliminar tu cuenta. Esta acción es irreversible.\n\nTus kaizens, amigos, favoritos y solicitudes de amistad se borrarán, y tu nombre de usuario quedará libre.</string>
+    <string name="feature_account_delete_dialog_subtitle">Estás a punto de eliminar tu cuenta. Esta acción es irreversible.\n\nTus kaizen, amigos, favoritos y solicitudes de amistad se borrarán, y tu nombre de usuario quedará libre.</string>
     <string name="feature_account_delete_dialog_password_label">Contraseña</string>
     <string name="feature_account_delete_dialog_password_placeholder">Tu contraseña</string>
     <string name="feature_account_delete_dialog_password_empty_error">El campo de contraseña no puede estar vacío.</string>

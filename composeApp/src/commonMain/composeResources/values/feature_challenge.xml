@@ -4,7 +4,8 @@
     <string name="feature_challenge_details_menu_rename">Rename</string>
     <string name="feature_challenge_details_menu_delete">Delete</string>
     <string name="feature_challenge_details_start_date_description">Start date</string>
-    <string name="feature_challenge_details_lives_description">Remaining lives</string>
+    <string name="feature_challenge_details_lives_description">Remaining lives: %1$d of %2$d</string>
+    <string name="feature_challenge_details_lives_raisable_description">Remaining lives: %1$d of %2$d. Lives can be added.</string>
     <string name="feature_challenge_details_status_ongoing">Ongoing</string>
     <string name="feature_challenge_details_status_paused">Paused</string>
     <string name="feature_challenge_details_status_completed">Done</string>
@@ -31,13 +32,13 @@
     <string name="feature_challenge_details_resume_message">Your progress resumes right away.\nYou have %1$s left for today’s kaizen.</string>
     <string name="feature_challenge_details_resume_button">Resume</string>
     <string name="feature_challenge_details_give_up_title">Give up on this kaizen</string>
-    <string name="feature_challenge_details_give_up_message">This kaizen cannot be recovered once abandoned.\n\nHowever, you can still view it from your account, in the archived kaizens.</string>
+    <string name="feature_challenge_details_give_up_message">This kaizen cannot be recovered once abandoned.\n\nHowever, you can still view it from your account, in the archived kaizen.</string>
     <string name="feature_challenge_details_give_up_button">Give up</string>
     <string name="feature_challenge_details_delete_title">Delete this kaizen</string>
-    <string name="feature_challenge_details_delete_message">This kaizen will be permanently deleted and cannot be resumed.\n\nIt will also be removed from your archived kaizens.</string>
+    <string name="feature_challenge_details_delete_message">This kaizen will be permanently deleted and cannot be resumed.\n\nIt will also be removed from your archived kaizen.</string>
     <string name="feature_challenge_details_delete_button">Delete permanently</string>
     <string name="feature_challenge_details_pause_day_closed_error">The day is over. Close this window and ask for the pause again.</string>
-    <string name="feature_challenge_archives_title">My archived kaizens</string>
+    <string name="feature_challenge_archives_title">My archived kaizen</string>
     <string name="feature_challenge_archives_completed_section_title">Completed</string>
     <string name="feature_challenge_archives_given_up_section_title">Abandoned</string>
     <string name="feature_challenge_archives_failed_section_title">Failed</string>
@@ -45,8 +46,8 @@
     <string name="feature_challenge_archives_completed_mark">Done</string>
     <string name="feature_challenge_archives_given_up_mark">Abandoned</string>
     <string name="feature_challenge_archives_failed_mark">FAILED</string>
-    <string name="feature_challenge_archives_empty_title">No archived kaizens</string>
-    <string name="feature_challenge_archives_empty_subtitle">Find here your completed, abandoned and failed kaizens.</string>
+    <string name="feature_challenge_archives_empty_title">No archived kaizen</string>
+    <string name="feature_challenge_archives_empty_subtitle">Find here your completed, abandoned and failed kaizen.</string>
     <plurals name="feature_challenge_details_day_unit">
         <item quantity="one">day</item>
         <item quantity="other">days</item>

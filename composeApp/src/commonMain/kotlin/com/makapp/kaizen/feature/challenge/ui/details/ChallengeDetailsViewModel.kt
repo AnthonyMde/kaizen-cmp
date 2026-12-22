@@ -269,6 +269,7 @@ internal data class DashboardState(
 internal data class LivesState(
     val icon: LivesIcon,
     val count: String?,
+    val description: UiText,
     val isClickable: Boolean,
 )
 

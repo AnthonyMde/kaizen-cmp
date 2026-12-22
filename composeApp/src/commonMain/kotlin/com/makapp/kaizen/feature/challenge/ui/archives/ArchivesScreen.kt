@@ -211,11 +211,14 @@ private fun ArchivedChallengeRow(
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(
+        // The mark sits beside the name, and goes under one which needs the whole width.
+        FlowRow(
             modifier = Modifier
                 .weight(1f)
                 .widthIn(min = nameMinWidth),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = state.name,
