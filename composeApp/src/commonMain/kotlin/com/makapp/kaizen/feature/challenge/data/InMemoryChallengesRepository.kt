@@ -9,6 +9,7 @@ import com.makapp.kaizen.feature.challenge.domain.ChallengeError
 import com.makapp.kaizen.feature.challenge.domain.ChallengesRepository
 import com.makapp.kaizen.feature.challenge.domain.FriendChallenges
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Instant
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,6 +49,9 @@ internal class InMemoryChallengesRepository(
             .flatMapLatest { everyMinute }
             .map { getChallengeDay(fakeBackend.clock.now(), TimeZone.currentSystemDefault()) }
             .distinctUntilChanged()
+
+    override fun observeTodayEndsAt(): Flow<Instant> =
+        observeToday().map { getChallengeDayEnd(it, TimeZone.currentSystemDefault()) }
 
     override fun observeMyChallenges(): Flow<KResult<List<Challenge>>> = observe { accountId, challenges ->
         KResult.Success(
