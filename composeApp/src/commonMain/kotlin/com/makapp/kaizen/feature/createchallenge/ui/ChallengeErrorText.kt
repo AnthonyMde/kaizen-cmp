@@ -11,7 +11,6 @@ import kaizen.composeapp.generated.resources.feature_createchallenge_lives_error
 import kaizen.composeapp.generated.resources.feature_createchallenge_not_found_error
 import kotlinx.collections.immutable.persistentListOf
 
-/** What an edit can fail with. */
 internal fun KError.toEditErrorText(): UiText = when (this) {
     ChallengeError.NotFound ->
         UiText.Resource(Res.string.feature_createchallenge_not_found_error)

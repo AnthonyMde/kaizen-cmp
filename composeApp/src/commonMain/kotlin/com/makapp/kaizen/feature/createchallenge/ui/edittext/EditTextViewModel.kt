@@ -79,7 +79,7 @@ internal class EditTextViewModel(
     fun onAction(action: EditTextAction) {
         when (action) {
             EditTextAction.SaveClicked -> save()
-            EditTextAction.BackClicked -> Unit
+            EditTextAction.BackClicked -> leave()
         }
     }
 
@@ -95,7 +95,8 @@ internal class EditTextViewModel(
     }
 
     private fun save() {
-        if (!isFormFilled.value || viewModelState.value.isSubmitting) return
+        if (!isFormFilled.value) return
+        if (viewModelState.value.isSubmitting) return
 
         viewModelState.update { it.copy(isSubmitting = true) }
         viewModelScope.launch {
@@ -115,6 +116,13 @@ internal class EditTextViewModel(
             }
         }
     }
+
+    private fun leave() {
+        // The user would never know whether it was saved.
+        if (viewModelState.value.isSubmitting) return
+
+        _events.trySend(EditTextEvent.StepLeft)
+    }
 }
 
 internal enum class EditedText { Motivation, Commitment }
@@ -132,6 +140,7 @@ internal data class EditTextUiState(
     val placeholder: UiText,
     val status: EditFormStatus,
     val notice: EditNotice?,
+    val isFormEnabled: Boolean,
     val isSubmitting: Boolean,
 )
 
@@ -142,6 +151,7 @@ internal sealed interface EditTextAction {
 
 internal sealed interface EditTextEvent {
     data object Saved : EditTextEvent
+    data object StepLeft : EditTextEvent
     data class ShowError(val message: UiText) : EditTextEvent
 }
 

@@ -73,7 +73,7 @@ fun EntryProviderScope<NavKey>.createChallengeEntries(
             CommitmentScreen(
                 onChallengeCreated = onChallengeCreated,
                 onBack = navigator::popBack,
-                // Two steps at once, to the first one.
+                // One at a time, the motivation would flash on the way to the first step.
                 onDraftLost = { repeat(2) { navigator.popBack() } },
             )
         } else {

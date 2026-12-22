@@ -51,7 +51,8 @@ internal class CommitmentViewModel(
     }
 
     private fun createChallenge() {
-        if (draft == null || viewModelState.value.isSubmitting) return
+        if (draft == null) return
+        if (viewModelState.value.isSubmitting) return
 
         viewModelState.update { it.copy(isSubmitting = true) }
         viewModelScope.launch {

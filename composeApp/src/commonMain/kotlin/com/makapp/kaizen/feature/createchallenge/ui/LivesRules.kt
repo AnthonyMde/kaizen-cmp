@@ -6,6 +6,7 @@ import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_createchallenge_lives_new_info
 import kaizen.composeapp.generated.resources.feature_createchallenge_lives_raise_info
 import kotlinx.collections.immutable.persistentListOf
+import org.jetbrains.compose.resources.StringResource
 
 internal sealed interface LivesAction {
     data object TrueKaizenClicked : LivesAction
@@ -15,7 +16,11 @@ internal sealed interface LivesAction {
 }
 
 /** @param minLives what the challenge already has: `0` for a new one or a true kaizen. */
-internal fun getUpdatedMaxLives(maxLives: Int, minLives: Int, action: LivesAction): Int = when (action) {
+internal fun getUpdatedMaxLives(
+    maxLives: Int,
+    minLives: Int,
+    livesAction: LivesAction,
+): Int = when (livesAction) {
     LivesAction.TrueKaizenClicked -> minLives
     // The card may be tapped again once chosen: the lives picked stay.
     LivesAction.KaizenWithLivesClicked -> maxLives.coerceAtLeast(1)
@@ -23,25 +28,21 @@ internal fun getUpdatedMaxLives(maxLives: Int, minLives: Int, action: LivesActio
     LivesAction.RemoveClicked -> (maxLives - 1).coerceAtLeast(getLowestStep(minLives))
 }
 
-internal fun getLivesState(maxLives: Int, minLives: Int) = LivesState(
-    areCardsShown = minLives == 0,
-    stepper = if (maxLives == 0) {
-        null
-    } else {
-        LivesStepperState(
-            lives = maxLives,
-            canAdd = maxLives < Challenge.MAX_LIVES,
-            canRemove = maxLives > getLowestStep(minLives),
-            info = UiText.Resource(
-                res = if (minLives == 0) {
-                    Res.string.feature_createchallenge_lives_new_info
-                } else {
-                    Res.string.feature_createchallenge_lives_raise_info
-                },
-                args = persistentListOf(Challenge.MAX_LIVES),
-            ),
-        )
-    },
+internal fun getLivesState(maxLives: Int, minLives: Int): LivesState = when {
+    minLives > 0 -> LivesState.LivesToAdd(
+        getStepperState(maxLives, minLives, Res.string.feature_createchallenge_lives_raise_info),
+    )
+    maxLives > 0 -> LivesState.KaizenWithLives(
+        getStepperState(maxLives, minLives, Res.string.feature_createchallenge_lives_new_info),
+    )
+    else -> LivesState.TrueKaizen
+}
+
+private fun getStepperState(maxLives: Int, minLives: Int, info: StringResource) = LivesStepperState(
+    lives = maxLives,
+    canAdd = maxLives < Challenge.MAX_LIVES,
+    canRemove = maxLives > getLowestStep(minLives),
+    info = UiText.Resource(res = info, args = persistentListOf(Challenge.MAX_LIVES)),
 )
 
 // Going down to 0 is a choice of its own, made on the true kaizen card.

@@ -14,6 +14,7 @@ import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import com.makapp.kaizen.feature.createchallenge.ui.EditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.EditLayout
+import com.makapp.kaizen.feature.createchallenge.ui.StepBackHandler
 import com.makapp.kaizen.feature.createchallenge.ui.StepTextForm
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -34,19 +35,19 @@ internal fun EditTextScreen(
     viewModel.events.CollectAsEventWithLifecycle { event ->
         when (event) {
             EditTextEvent.Saved -> onSaved()
+            EditTextEvent.StepLeft -> onBack()
             is EditTextEvent.ShowError -> messageHostState.show(event.message, MessageType.Error)
         }
     }
+    StepBackHandler(
+        isEnabled = state.isSubmitting,
+        onBack = { viewModel.onAction(EditTextAction.BackClicked) },
+    )
 
     EditTextContent(
         state = state,
         textField = viewModel.textField,
-        onAction = { action ->
-            when (action) {
-                EditTextAction.BackClicked -> onBack()
-                else -> viewModel.onAction(action)
-            }
-        },
+        onAction = viewModel::onAction,
         modifier = modifier,
     )
 }
@@ -71,7 +72,7 @@ internal fun EditTextContent(
             info = state.info.asString(),
             placeholder = state.placeholder.asString(),
             field = textField,
-            isEnabled = !state.isSubmitting,
+            isEnabled = state.isFormEnabled,
         )
     }
 }
@@ -85,8 +86,9 @@ private fun EditTextContentPreview() {
                 title = UiText.Raw("Commitment"),
                 info = UiText.Raw("Kaizen is a 365-day adventure."),
                 placeholder = UiText.Raw("I must read at least one page each day."),
-                status = EditFormStatus.Ready,
+                status = EditFormStatus.Editable,
                 notice = null,
+                isFormEnabled = true,
                 isSubmitting = false,
             ),
             textField = TextFieldState("I read at least one page."),

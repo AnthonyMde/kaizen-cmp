@@ -20,7 +20,6 @@ import com.makapp.kaizen.core.designsystem.component.LimitedTextField
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import com.makapp.kaizen.feature.challenge.domain.Challenge
 
-/** The motivation or the commitment, with what helps to write it. */
 @Composable
 internal fun StepTextForm(
     info: String,

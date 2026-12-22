@@ -8,7 +8,7 @@
     <string name="feature_createchallenge_kaizen_with_lives_title">Kaizen avec vies</string>
     <string name="feature_createchallenge_kaizen_with_lives_text">Une vie te rattrape si tu manques un jour. Un beau défi aussi.</string>
     <string name="feature_createchallenge_lives_label">Nombre de vies</string>
-    <string name="feature_createchallenge_lives_new_info">Le nombre de jours que tu peux manquer dans tout le kaizen (max. %1$d). Tu pourras en ajouter, jamais en retirer.</string>
+    <string name="feature_createchallenge_lives_new_info">Le nombre de jours que tu peux manquer dans tout le kaizen (max. %1$d). Tu pourras ajouter des vies, jamais en retirer.</string>
     <string name="feature_createchallenge_lives_raise_info">Tu peux seulement augmenter ton nombre de vies (max. %1$d).</string>
     <string name="feature_createchallenge_lives_add_description">Ajouter une vie</string>
     <string name="feature_createchallenge_lives_remove_description">Retirer une vie</string>
@@ -21,7 +21,7 @@
     <string name="feature_createchallenge_next_button">Suivant</string>
     <string name="feature_createchallenge_create_button">Terminer</string>
     <string name="feature_createchallenge_save_button">Mettre à jour</string>
-    <string name="feature_createchallenge_leave_title">Quitter sans le créer ?</string>
+    <string name="feature_createchallenge_leave_title">Quitter sans créer ton kaizen ?</string>
     <string name="feature_createchallenge_leave_subtitle">Ce que tu as écrit sera perdu.</string>
     <string name="feature_createchallenge_leave_button">Quitter</string>
     <string name="feature_createchallenge_first_life_title">Ajouter des vies ?</string>

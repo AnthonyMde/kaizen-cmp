@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.makapp.kaizen.core.common.CommonError
-import com.makapp.kaizen.core.common.KError
 import com.makapp.kaizen.core.common.Observed
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.asString
@@ -21,11 +20,12 @@ import com.makapp.kaizen.core.designsystem.component.OfflineBanner
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import com.makapp.kaizen.feature.challenge.domain.Challenge
 import com.makapp.kaizen.feature.challenge.domain.ChallengeError
+import com.makapp.kaizen.feature.challenge.domain.ChallengeStatus
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_createchallenge_save_button
 import org.jetbrains.compose.resources.stringResource
 
-internal enum class EditFormStatus { Loading, Ready, Unavailable }
+internal enum class EditFormStatus { Loading, Editable, Ended, Deleted }
 
 @Immutable
 internal sealed interface EditNotice {
@@ -38,16 +38,25 @@ internal fun getEditFormStatus(
     challenge: Observed<Challenge>,
     isFormFilled: Boolean,
 ): EditFormStatus = when {
-    // `challenge` still holds its last value, but there is nothing left to save it to.
-    challenge.error == ChallengeError.NotFound -> EditFormStatus.Unavailable
-    challenge.value != null && isFormFilled -> EditFormStatus.Ready
-    challenge.error != null -> EditFormStatus.Unavailable
-    else -> EditFormStatus.Loading
+    // `challenge.value` is still the last one known, but there is nothing left to save the form to.
+    challenge.error == ChallengeError.NotFound -> EditFormStatus.Deleted
+    !isFormFilled -> EditFormStatus.Loading
+    challenge.value?.status.hasEnded() -> EditFormStatus.Ended
+    // Also before the challenge is back after a process death: what was typed shows at once.
+    else -> EditFormStatus.Editable
 }
 
-internal fun KError.toEditNotice(): EditNotice = when (this) {
-    CommonError.NetworkUnreachable -> EditNotice.Offline
-    else -> EditNotice.Failed(toEditErrorText())
+internal fun getEditNotice(challenge: Observed<Challenge>): EditNotice? = when {
+    challenge.error == CommonError.NetworkUnreachable -> EditNotice.Offline
+    challenge.error != null -> EditNotice.Failed(challenge.error.toEditErrorText())
+    challenge.value?.status.hasEnded() ->
+        EditNotice.Failed(ChallengeError.WrongStatus.toEditErrorText())
+    else -> null
+}
+
+private fun ChallengeStatus?.hasEnded(): Boolean = when (this) {
+    null, is ChallengeStatus.Ongoing, ChallengeStatus.Paused -> false
+    ChallengeStatus.Failed, ChallengeStatus.Completed, ChallengeStatus.GivenUp -> true
 }
 
 /** One step of the creation, on a challenge that exists: [form] shows once it is loaded. */
@@ -69,7 +78,7 @@ internal fun EditLayout(
         onButtonClick = onSaveClick,
         onBackClick = onBackClick,
         modifier = modifier,
-        isButtonEnabled = status == EditFormStatus.Ready,
+        isButtonEnabled = status == EditFormStatus.Editable,
         isSubmitting = isSubmitting,
         scrollState = scrollState,
         banner = {
@@ -89,8 +98,9 @@ internal fun EditLayout(
                     .align(Alignment.CenterHorizontally)
                     .padding(32.dp),
             )
-            EditFormStatus.Ready -> form()
-            EditFormStatus.Unavailable -> Unit
+            EditFormStatus.Editable, EditFormStatus.Ended -> form()
+            // Nothing to show nor to do any more: the notice says why.
+            EditFormStatus.Deleted -> Unit
         }
     }
 }
@@ -113,11 +123,11 @@ private fun EditLayoutLoadingPreview() {
 
 @Preview
 @Composable
-private fun EditLayoutUnavailablePreview() {
+private fun EditLayoutDeletedPreview() {
     PreviewTheme {
         EditLayout(
             title = "Commitment",
-            status = EditFormStatus.Unavailable,
+            status = EditFormStatus.Deleted,
             notice = EditNotice.Failed(UiText.Raw("This kaizen no longer exists.")),
             isSubmitting = false,
             onSaveClick = {},

@@ -101,7 +101,7 @@ private fun InfosContentPreview() {
         InfosContent(
             state = InfosUiState(
                 nameError = null,
-                lives = LivesState(areCardsShown = true, stepper = null),
+                lives = LivesState.TrueKaizen,
                 shouldConfirmLeaving = false,
                 isLeaveConfirmationShown = false,
             ),
@@ -118,8 +118,7 @@ private fun InfosContentErrorPreview() {
         InfosContent(
             state = InfosUiState(
                 nameError = UiText.Raw("You must give your kaizen a name."),
-                lives = LivesState(
-                    areCardsShown = true,
+                lives = LivesState.KaizenWithLives(
                     stepper = LivesStepperState(
                         lives = 2,
                         canAdd = true,

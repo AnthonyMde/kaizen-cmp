@@ -62,7 +62,7 @@ private fun InfosFormPreview() {
         InfosForm(
             nameField = TextFieldState("Reading"),
             nameError = null,
-            lives = LivesState(areCardsShown = true, stepper = null),
+            lives = LivesState.TrueKaizen,
             onLivesAction = {},
         )
     }

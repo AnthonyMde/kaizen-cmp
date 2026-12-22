@@ -21,6 +21,7 @@ import com.makapp.kaizen.feature.createchallenge.ui.EditLayout
 import com.makapp.kaizen.feature.createchallenge.ui.InfosForm
 import com.makapp.kaizen.feature.createchallenge.ui.LivesState
 import com.makapp.kaizen.feature.createchallenge.ui.LivesStepperState
+import com.makapp.kaizen.feature.createchallenge.ui.StepBackHandler
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_createchallenge_first_life_button
 import kaizen.composeapp.generated.resources.feature_createchallenge_first_life_subtitle
@@ -47,20 +48,20 @@ internal fun EditInfosScreen(
     viewModel.events.CollectAsEventWithLifecycle { event ->
         when (event) {
             EditInfosEvent.Saved -> onSaved()
+            EditInfosEvent.StepLeft -> onBack()
             EditInfosEvent.FormRefused -> scope.launch { scrollState.animateScrollTo(0) }
             is EditInfosEvent.ShowError -> messageHostState.show(event.message, MessageType.Error)
         }
     }
+    StepBackHandler(
+        isEnabled = state.isSubmitting,
+        onBack = { viewModel.onAction(EditInfosAction.BackClicked) },
+    )
 
     EditInfosContent(
         state = state,
         nameField = viewModel.nameField,
-        onAction = { action ->
-            when (action) {
-                EditInfosAction.BackClicked -> onBack()
-                else -> viewModel.onAction(action)
-            }
-        },
+        onAction = viewModel::onAction,
         modifier = modifier,
         scrollState = scrollState,
     )
@@ -100,7 +101,7 @@ internal fun EditInfosContent(
             nameError = state.nameError,
             lives = state.lives,
             onLivesAction = { onAction(EditInfosAction.LivesChanged(it)) },
-            isEnabled = !state.isSubmitting,
+            isEnabled = state.isFormEnabled,
         )
     }
 }
@@ -111,10 +112,11 @@ private fun EditInfosContentTrueKaizenPreview() {
     PreviewTheme {
         EditInfosContent(
             state = EditInfosUiState(
-                status = EditFormStatus.Ready,
+                status = EditFormStatus.Editable,
                 notice = null,
                 nameError = null,
-                lives = LivesState(areCardsShown = true, stepper = null),
+                lives = LivesState.TrueKaizen,
+                isFormEnabled = true,
                 isSubmitting = false,
                 firstLifeConfirmation = null,
             ),
@@ -130,11 +132,10 @@ private fun EditInfosContentWithLivesPreview() {
     PreviewTheme {
         EditInfosContent(
             state = EditInfosUiState(
-                status = EditFormStatus.Ready,
+                status = EditFormStatus.Editable,
                 notice = null,
                 nameError = null,
-                lives = LivesState(
-                    areCardsShown = false,
+                lives = LivesState.LivesToAdd(
                     stepper = LivesStepperState(
                         lives = 3,
                         canAdd = true,
@@ -142,6 +143,7 @@ private fun EditInfosContentWithLivesPreview() {
                         info = UiText.Raw("You can only increase your number of lives (max. 12)."),
                     ),
                 ),
+                isFormEnabled = true,
                 isSubmitting = false,
                 firstLifeConfirmation = null,
             ),

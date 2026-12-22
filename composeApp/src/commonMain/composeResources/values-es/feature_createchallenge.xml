@@ -21,7 +21,7 @@
     <string name="feature_createchallenge_next_button">Siguiente</string>
     <string name="feature_createchallenge_create_button">Finalizar</string>
     <string name="feature_createchallenge_save_button">Actualizar</string>
-    <string name="feature_createchallenge_leave_title">¿Salir sin crearlo?</string>
+    <string name="feature_createchallenge_leave_title">¿Salir sin crear tu kaizen?</string>
     <string name="feature_createchallenge_leave_subtitle">Lo que has escrito se perderá.</string>
     <string name="feature_createchallenge_leave_button">Salir</string>
     <string name="feature_createchallenge_first_life_title">¿Añadir vidas?</string>

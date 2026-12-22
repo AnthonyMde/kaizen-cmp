@@ -10,6 +10,7 @@ import com.makapp.kaizen.feature.createchallenge.ui.ChallengeDraftStore
 import com.makapp.kaizen.feature.createchallenge.ui.LivesAction
 import com.makapp.kaizen.feature.createchallenge.ui.LivesState
 import com.makapp.kaizen.feature.createchallenge.ui.getUpdatedMaxLives
+import com.makapp.kaizen.feature.createchallenge.ui.isNameMissing
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -57,7 +58,11 @@ internal class InfosViewModel(
     fun onAction(action: InfosAction) {
         when (action) {
             is InfosAction.LivesChanged ->
-                draft.maxLives = getUpdatedMaxLives(draft.maxLives, minLives = 0, action.action)
+                draft.maxLives = getUpdatedMaxLives(
+                    maxLives = draft.maxLives,
+                    minLives = 0,
+                    livesAction = action.livesAction,
+                )
             InfosAction.NextClicked -> validate()
             InfosAction.BackClicked -> leave()
             InfosAction.LeaveConfirmed -> {
@@ -72,7 +77,7 @@ internal class InfosViewModel(
     private fun validate() {
         viewModelState.update { it.copy(isNameErrorShown = true) }
         _events.trySend(
-            if (nameField.text.isBlank()) InfosEvent.FormRefused else InfosEvent.FormAccepted,
+            if (isNameMissing(nameField.text)) InfosEvent.FormRefused else InfosEvent.FormAccepted,
         )
     }
 
@@ -101,7 +106,7 @@ internal data class InfosUiState(
 )
 
 internal sealed interface InfosAction {
-    data class LivesChanged(val action: LivesAction) : InfosAction
+    data class LivesChanged(val livesAction: LivesAction) : InfosAction
     data object NextClicked : InfosAction
     data object BackClicked : InfosAction
     data object LeaveConfirmed : InfosAction

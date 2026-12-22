@@ -43,12 +43,13 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Immutable
-internal data class LivesState(
-    /** `false` once a life was granted: there is no choice left, only lives to add. */
-    val areCardsShown: Boolean,
-    /** `null` for a true kaizen. */
-    val stepper: LivesStepperState?,
-)
+internal sealed interface LivesState {
+    data object TrueKaizen : LivesState
+    data class KaizenWithLives(val stepper: LivesStepperState) : LivesState
+
+    /** The challenge already has lives: it can't be a true kaizen again, so there is no card. */
+    data class LivesToAdd(val stepper: LivesStepperState) : LivesState
+}
 
 @Immutable
 internal data class LivesStepperState(
@@ -65,42 +66,60 @@ internal fun LivesSection(
     modifier: Modifier = Modifier,
     isEnabled: Boolean = true,
 ) {
-    if (state.areCardsShown) {
-        Column(
-            modifier = modifier.selectableGroup(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            KaizenCard(
-                title = stringResource(Res.string.feature_createchallenge_true_kaizen_title),
-                text = stringResource(Res.string.feature_createchallenge_true_kaizen_text),
-                isSelected = state.stepper == null,
-                isEnabled = isEnabled,
-                onClick = { onAction(LivesAction.TrueKaizenClicked) },
-            )
-            KaizenCard(
-                title = stringResource(Res.string.feature_createchallenge_kaizen_with_lives_title),
-                text = stringResource(Res.string.feature_createchallenge_kaizen_with_lives_text),
-                isSelected = state.stepper != null,
-                isEnabled = isEnabled,
-                onClick = { onAction(LivesAction.KaizenWithLivesClicked) },
-            ) {
-                if (state.stepper != null) {
-                    LivesStepper(
-                        state = state.stepper,
-                        onAction = onAction,
-                        isEnabled = isEnabled,
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                    )
-                }
-            }
-        }
-    } else if (state.stepper != null) {
+    if (state is LivesState.LivesToAdd) {
         LivesStepper(
             state = state.stepper,
             onAction = onAction,
             isEnabled = isEnabled,
             modifier = modifier,
         )
+    } else {
+        // One call for the two choices: with one each, the cards would be replaced at each tap, and
+        // the stepper would appear without its animation.
+        KaizenCards(
+            stepper = (state as? LivesState.KaizenWithLives)?.stepper,
+            onAction = onAction,
+            isEnabled = isEnabled,
+            modifier = modifier,
+        )
+    }
+}
+
+/** @param stepper `null` while the true kaizen is the one chosen. */
+@Composable
+private fun KaizenCards(
+    stepper: LivesStepperState?,
+    onAction: (LivesAction) -> Unit,
+    isEnabled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.selectableGroup(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        KaizenCard(
+            title = stringResource(Res.string.feature_createchallenge_true_kaizen_title),
+            text = stringResource(Res.string.feature_createchallenge_true_kaizen_text),
+            isSelected = stepper == null,
+            isEnabled = isEnabled,
+            onClick = { onAction(LivesAction.TrueKaizenClicked) },
+        )
+        KaizenCard(
+            title = stringResource(Res.string.feature_createchallenge_kaizen_with_lives_title),
+            text = stringResource(Res.string.feature_createchallenge_kaizen_with_lives_text),
+            isSelected = stepper != null,
+            isEnabled = isEnabled,
+            onClick = { onAction(LivesAction.KaizenWithLivesClicked) },
+        ) {
+            if (stepper != null) {
+                LivesStepper(
+                    state = stepper,
+                    onAction = onAction,
+                    isEnabled = isEnabled,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                )
+            }
+        }
     }
 }
 
@@ -233,7 +252,7 @@ private fun LivesStepper(
 private fun LivesSectionTrueKaizenPreview() {
     PreviewTheme {
         LivesSection(
-            state = LivesState(areCardsShown = true, stepper = null),
+            state = LivesState.TrueKaizen,
             onAction = {},
         )
     }
@@ -244,8 +263,7 @@ private fun LivesSectionTrueKaizenPreview() {
 private fun LivesSectionWithLivesPreview() {
     PreviewTheme {
         LivesSection(
-            state = LivesState(
-                areCardsShown = true,
+            state = LivesState.KaizenWithLives(
                 stepper = LivesStepperState(
                     lives = 1,
                     canAdd = true,
@@ -263,8 +281,7 @@ private fun LivesSectionWithLivesPreview() {
 private fun LivesSectionStepperOnlyPreview() {
     PreviewTheme {
         LivesSection(
-            state = LivesState(
-                areCardsShown = false,
+            state = LivesState.LivesToAdd(
                 stepper = LivesStepperState(
                     lives = 3,
                     canAdd = true,
