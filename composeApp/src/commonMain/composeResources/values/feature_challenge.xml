@@ -20,7 +20,7 @@
     <string name="feature_challenge_details_motivation_invitation">Describe what do you expect from this 365-days adventure.</string>
     <string name="feature_challenge_details_forget_button">Forgot to check</string>
     <string name="feature_challenge_details_forget_life_message">Yesterday will count as done and your life will be given back. Possible for %1$s more.</string>
-    <string name="feature_challenge_details_forget_failure_message">Yesterday will count as done and your kaizen will go on. Possible for %1$s more.</string>
+    <string name="feature_challenge_details_forget_failure_message">Yesterday will count as done and your kaizen will be saved. Possible for %1$s more.</string>
     <string name="feature_challenge_details_forget_done">Noted: yesterday counts as done.</string>
     <string name="feature_challenge_details_forget_revived">Noted: your kaizen goes on!</string>
     <string name="feature_challenge_details_forget_paused">Noted: yesterday counts as done. Your kaizen is paused.</string>

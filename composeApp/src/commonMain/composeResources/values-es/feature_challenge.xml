@@ -20,7 +20,7 @@
     <string name="feature_challenge_details_motivation_invitation">Describe aquí lo que esperas obtener de esta aventura de 365 días.</string>
     <string name="feature_challenge_details_forget_button">Olvidé marcar</string>
     <string name="feature_challenge_details_forget_life_message">Ayer contará como hecho y recuperarás tu vida. Posible durante %1$s más.</string>
-    <string name="feature_challenge_details_forget_failure_message">Ayer contará como hecho y tu kaizen continuará. Posible durante %1$s más.</string>
+    <string name="feature_challenge_details_forget_failure_message">Ayer contará como hecho y tu kaizen se salvará. Posible durante %1$s más.</string>
     <string name="feature_challenge_details_forget_done">Anotado: ayer cuenta como hecho.</string>
     <string name="feature_challenge_details_forget_revived">¡Anotado: tu kaizen continúa!</string>
     <string name="feature_challenge_details_forget_paused">Anotado: ayer cuenta como hecho. Tu kaizen está en pausa.</string>

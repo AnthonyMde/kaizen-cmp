@@ -102,8 +102,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
             isOffline = error == CommonError.NetworkUnreachable,
             loadError = error
                 ?.takeUnless { it == CommonError.NetworkUnreachable }
-                ?.takeUnless { it == ChallengeError.NotFound }
-                ?.toUiText(),
+                ?.toChallengeUiText(),
             content = content,
         )
     }
@@ -137,7 +136,9 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         isOwner: Boolean,
     ): ChallengeDetailsContentState.Loaded {
         val status = challenge.status
-        val isEditable = isOwner && (status is ChallengeStatus.Ongoing || status == ChallengeStatus.Paused)
+        val isOngoingOrPaused = status is ChallengeStatus.Ongoing || status == ChallengeStatus.Paused
+        val isEditable = isOwner && isOngoingOrPaused
+        val isStatusSheetOpen = viewModelState.overlay == ChallengeDetailsOverlay.StatusSheet
         val confirmation = viewModelState.overlay as? ChallengeDetailsOverlay.Confirmation
 
         return ChallengeDetailsContentState.Loaded(
@@ -161,7 +162,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 invitation = Res.string.feature_challenge_details_motivation_invitation,
                 isEditable = isEditable,
             ),
-            statusSheet = if (viewModelState.overlay == ChallengeDetailsOverlay.StatusSheet && isEditable) {
+            statusSheet = if (isStatusSheetOpen && isEditable) {
                 StatusSheetState(change = toStatusChange(challenge))
             } else {
                 null

@@ -20,7 +20,7 @@
     <string name="feature_challenge_details_motivation_invitation">Décris ici ce que tu espères retirer de cette aventure de 365 jours.</string>
     <string name="feature_challenge_details_forget_button">J’ai oublié de cocher</string>
     <string name="feature_challenge_details_forget_life_message">Hier comptera comme fait et ta vie te sera rendue. Possible encore %1$s.</string>
-    <string name="feature_challenge_details_forget_failure_message">Hier comptera comme fait et ton kaizen reprendra. Possible encore %1$s.</string>
+    <string name="feature_challenge_details_forget_failure_message">Hier comptera comme fait et ton kaizen sera sauvé. Possible encore %1$s.</string>
     <string name="feature_challenge_details_forget_done">C’est noté : hier compte comme fait.</string>
     <string name="feature_challenge_details_forget_revived">C’est noté : ton kaizen reprend !</string>
     <string name="feature_challenge_details_forget_paused">C’est noté : hier compte comme fait. Ton kaizen est en pause.</string>
