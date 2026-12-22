@@ -1,6 +1,7 @@
 package com.makapp.kaizen.feature.challenge.domain
 
 import com.makapp.kaizen.core.common.KResult
+import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
 
@@ -22,6 +23,12 @@ interface ChallengesRepository {
      * while offline and ahead after a trip west.
      */
     fun observeToday(): Flow<LocalDate>
+
+    /**
+     * When the current day of the signed-in user ends, for a challenge that carries no deadline of its
+     * own: a paused one has no [ChallengeStatus.Ongoing.todayEndsAt] to say how long resuming leaves.
+     */
+    fun observeTodayEndsAt(): Flow<Instant>
 
     /** Every challenge of the signed-in user, oldest first, archived ones included. */
     fun observeMyChallenges(): Flow<KResult<List<Challenge>>>

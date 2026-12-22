@@ -2,8 +2,9 @@ package com.makapp.kaizen.feature.challenge
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.makapp.kaizen.core.designsystem.component.PlaceholderScreen
 import com.makapp.kaizen.core.navigation.Navigator
+import com.makapp.kaizen.feature.challenge.ui.archives.ArchivesScreen
+import com.makapp.kaizen.feature.challenge.ui.details.ChallengeDetailsScreen
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
@@ -30,21 +31,21 @@ fun EntryProviderScope<NavKey>.challengeEntries(
     onEditCommitment: (challengeId: String) -> Unit,
 ) {
     entry<ChallengeRoute.Details> { route ->
-        PlaceholderScreen(
-            "Challenge ${route.challengeId}",
-            "Edit infos" to { onEditInfos(route.challengeId) },
-            "Edit expectations" to { onEditExpectations(route.challengeId) },
-            "Edit commitment" to { onEditCommitment(route.challengeId) },
-            "Back" to { navigator.popBack() },
+        ChallengeDetailsScreen(
+            challengeId = route.challengeId,
+            isOwner = route.isOwner,
+            onBack = navigator::popBack,
+            onEditInfos = { onEditInfos(route.challengeId) },
+            onEditMotivation = { onEditExpectations(route.challengeId) },
+            onEditCommitment = { onEditCommitment(route.challengeId) },
         )
     }
     entry<ChallengeRoute.Archives> {
-        PlaceholderScreen(
-            "Archives",
-            "Archived challenge" to {
-                navigator.navigateTo(ChallengeRoute.Details(challengeId = "3", isOwner = true))
+        ArchivesScreen(
+            onOpenChallenge = { challengeId ->
+                navigator.navigateTo(ChallengeRoute.Details(challengeId, isOwner = true))
             },
-            "Back" to { navigator.popBack() },
+            onBack = navigator::popBack,
         )
     }
 }
