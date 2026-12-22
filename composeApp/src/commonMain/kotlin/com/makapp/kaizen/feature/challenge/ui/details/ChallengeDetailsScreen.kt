@@ -64,14 +64,14 @@ import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kaizen.composeapp.generated.resources.Res
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_button
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_not_found
 import kaizen.composeapp.generated.resources.feature_challenge_details_back_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_commitment_title
-import kaizen.composeapp.generated.resources.feature_challenge_details_forget_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_menu_delete
 import kaizen.composeapp.generated.resources.feature_challenge_details_menu_description
 import kaizen.composeapp.generated.resources.feature_challenge_details_menu_rename
 import kaizen.composeapp.generated.resources.feature_challenge_details_motivation_title
-import kaizen.composeapp.generated.resources.feature_challenge_details_not_found
 import kaizen.composeapp.generated.resources.feature_challenge_details_sheet_give_up_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_today_label
 import kaizen.composeapp.generated.resources.ic_bin_outlined
@@ -403,7 +403,7 @@ private fun ForgetSection(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         LoadingButton(
-            label = stringResource(Res.string.feature_challenge_details_forget_button),
+            label = stringResource(Res.string.core_designsystem_challenge_forget_button),
             onClick = { onAction(ChallengeDetailsAction.ForgetClicked(state.isUndoingFailure)) },
             isLoading = state.isSubmitting,
             colors = ButtonDefaults.buttonColors(
@@ -471,7 +471,7 @@ private fun NotFoundMessage(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = stringResource(Res.string.feature_challenge_details_not_found),
+            text = stringResource(Res.string.core_designsystem_challenge_not_found),
             textAlign = TextAlign.Center,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,

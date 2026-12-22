@@ -5,20 +5,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.makapp.kaizen.core.common.KError
 import com.makapp.kaizen.core.common.KResult
+import com.makapp.kaizen.core.common.clockTicks
 import com.makapp.kaizen.core.common.stateInWhileSubscribed
 import com.makapp.kaizen.core.common.toObserved
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.component.ConfirmationModalType
 import com.makapp.kaizen.feature.challenge.domain.ChallengesRepository
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -34,13 +32,6 @@ internal class ChallengeDetailsViewModel(
     private val challenge = challengesRepository.observeChallenge(challengeId).toObserved()
 
     private val viewModelState = MutableStateFlow(ChallengeDetailsViewModelState())
-
-    private val clockTicks: Flow<Unit> = flow {
-        while (true) {
-            emit(Unit)
-            delay(1.seconds)
-        }
-    }
 
     val uiState: StateFlow<ChallengeDetailsUiState> = combine(
         viewModelState,
