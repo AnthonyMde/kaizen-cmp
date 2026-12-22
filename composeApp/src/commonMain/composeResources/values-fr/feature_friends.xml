@@ -21,7 +21,7 @@
     <string name="feature_friends_list_star_explanation">L’étoile affiche un ami et ses kaizen sur ton accueil.</string>
     <string name="feature_friends_list_empty">Tu n’as pas encore d’amis.</string>
     <string name="feature_friends_list_unavailable">Tes amis n’ont pas pu être chargés.</string>
-    <string name="feature_friends_favorite_description">Favori</string>
+    <string name="feature_friends_favorite_description">Afficher %1$s sur l’accueil</string>
     <string name="feature_friends_options_description">Afficher les options</string>
     <string name="feature_friends_remove_button">Retirer de mes amis</string>
     <string name="feature_friends_remove_dialog_title">Retirer cet ami ?</string>

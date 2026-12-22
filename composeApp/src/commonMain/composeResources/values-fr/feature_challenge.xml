@@ -4,7 +4,8 @@
     <string name="feature_challenge_details_menu_rename">Renommer</string>
     <string name="feature_challenge_details_menu_delete">Supprimer</string>
     <string name="feature_challenge_details_start_date_description">Date de début</string>
-    <string name="feature_challenge_details_lives_description">Vies restantes</string>
+    <string name="feature_challenge_details_lives_description">Vies restantes : %1$d sur %2$d</string>
+    <string name="feature_challenge_details_lives_raisable_description">Vies restantes : %1$d sur %2$d. Des vies peuvent être ajoutées.</string>
     <string name="feature_challenge_details_status_ongoing">En cours</string>
     <string name="feature_challenge_details_status_paused">En pause</string>
     <string name="feature_challenge_details_status_completed">Terminé</string>

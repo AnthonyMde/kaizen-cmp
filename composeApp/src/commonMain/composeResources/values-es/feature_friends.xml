@@ -21,7 +21,7 @@
     <string name="feature_friends_list_star_explanation">La estrella muestra a un amigo y sus kaizen en tu inicio.</string>
     <string name="feature_friends_list_empty">Aún no tienes amigos.</string>
     <string name="feature_friends_list_unavailable">No se pudieron cargar tus amigos.</string>
-    <string name="feature_friends_favorite_description">Favorito</string>
+    <string name="feature_friends_favorite_description">Mostrar a %1$s en el inicio</string>
     <string name="feature_friends_options_description">Mostrar las opciones</string>
     <string name="feature_friends_remove_button">Eliminar de mis amigos</string>
     <string name="feature_friends_remove_dialog_title">¿Eliminar a este amigo?</string>

@@ -524,7 +524,12 @@ private fun ChallengeDetailsContentPreview() {
                         dayNumber = 45,
                         dayUnit = UiText.Raw("days"),
                         yearProgress = 0.12f,
-                        lives = LivesState(icon = LivesIcon.HeartPlus, count = "2/3", isClickable = true),
+                        lives = LivesState(
+                            icon = LivesIcon.HeartPlus,
+                            count = "2/3",
+                            description = UiText.Raw("Remaining lives: 2 of 3. Lives can be added."),
+                            isClickable = true,
+                        ),
                         statusLabel = UiText.Raw("Ongoing"),
                         isStatusMuted = false,
                         isStatusClickable = true,

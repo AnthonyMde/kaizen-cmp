@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,7 +48,6 @@ import com.makapp.kaizen.core.designsystem.asString
 import com.makapp.kaizen.core.designsystem.component.TrueKaizenMark
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kaizen.composeapp.generated.resources.Res
-import kaizen.composeapp.generated.resources.feature_challenge_details_lives_description
 import kaizen.composeapp.generated.resources.feature_challenge_details_start_date_description
 import kaizen.composeapp.generated.resources.ic_broken_heart
 import kaizen.composeapp.generated.resources.ic_heart
@@ -178,7 +178,7 @@ private fun LivesCounter(
                         LivesIcon.BrokenHeart -> Res.drawable.ic_broken_heart
                     },
                 ),
-                contentDescription = stringResource(Res.string.feature_challenge_details_lives_description),
+                contentDescription = state.description.asString(),
                 modifier = Modifier.fillMaxSize(),
                 // Not the button's content color: a disabled button would gray the heart.
                 tint = MaterialTheme.colorScheme.error,
@@ -187,6 +187,8 @@ private fun LivesCounter(
         if (state.count != null) {
             Text(
                 text = state.count,
+                // Already said, with its meaning, by the heart above.
+                modifier = Modifier.clearAndSetSemantics {},
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -269,7 +271,12 @@ private fun ChallengeDashboardCardPreview() {
                 dayNumber = 45,
                 dayUnit = UiText.Raw("days"),
                 yearProgress = 0.12f,
-                lives = LivesState(icon = LivesIcon.HeartPlus, count = "2/3", isClickable = true),
+                lives = LivesState(
+                    icon = LivesIcon.HeartPlus,
+                    count = "2/3",
+                    description = UiText.Raw("Remaining lives: 2 of 3. Lives can be added."),
+                    isClickable = true,
+                ),
                 statusLabel = UiText.Raw("Ongoing"),
                 isStatusMuted = false,
                 isStatusClickable = true,

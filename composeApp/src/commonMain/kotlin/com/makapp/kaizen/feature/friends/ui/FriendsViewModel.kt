@@ -297,6 +297,7 @@ internal data class FriendRow(
     val avatarIndex: Int,
     val isFavorite: Boolean,
     val isFavoriteChanging: Boolean,
+    val favoriteDescription: UiText,
 )
 
 @Immutable

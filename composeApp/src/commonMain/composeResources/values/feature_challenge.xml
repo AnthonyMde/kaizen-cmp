@@ -4,7 +4,8 @@
     <string name="feature_challenge_details_menu_rename">Rename</string>
     <string name="feature_challenge_details_menu_delete">Delete</string>
     <string name="feature_challenge_details_start_date_description">Start date</string>
-    <string name="feature_challenge_details_lives_description">Remaining lives</string>
+    <string name="feature_challenge_details_lives_description">Remaining lives: %1$d of %2$d</string>
+    <string name="feature_challenge_details_lives_raisable_description">Remaining lives: %1$d of %2$d. Lives can be added.</string>
     <string name="feature_challenge_details_status_ongoing">Ongoing</string>
     <string name="feature_challenge_details_status_paused">Paused</string>
     <string name="feature_challenge_details_status_completed">Done</string>
