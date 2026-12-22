@@ -75,7 +75,8 @@ fun MessageHost(
             SnackbarHost(
                 hostState = messageHostState.snackbarHostState,
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
+                    // At the bottom, it would cover a form's submit button: no retry until it leaves.
+                    .align(Alignment.TopCenter)
                     .safeDrawingPadding()
                     .padding(horizontal = 8.dp, vertical = 16.dp),
             ) { data ->

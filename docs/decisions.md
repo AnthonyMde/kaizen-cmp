@@ -45,8 +45,8 @@ only says why they hold. **Never settle an open point in passing: raise it.**
   leads to sign-in with no code in the screen.
 - **A multi-screen flow shares its draft through a feature store, not a shared ViewModel**:
   Navigation 3 has no API for it, only a recipe (a custom `NavEntryDecorator`) whose multiplatform
-  support is unverified. Reopen with a second multi-screen flow, or a draft that must survive
-  process death.
+  support is unverified. Sign-in and sign-up share their email the same way. Reopen for a draft that
+  must survive process death.
 - **No design-system facade over Material 3**: one brand, so a facade would have no second
   consumer. Material 3 is themed with the Kaizen charter instead.
 - **No test suite**: the app is small and changes are verified by the procedure in `CLAUDE.md`. A
