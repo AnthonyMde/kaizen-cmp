@@ -4,7 +4,7 @@
     <string name="feature_createchallenge_infos_name_placeholder">Lectura</string>
     <string name="feature_createchallenge_infos_name_empty_error">Debes darle un nombre a tu kaizen.</string>
     <string name="feature_createchallenge_true_kaizen_title">Kaizen</string>
-    <string name="feature_createchallenge_true_kaizen_text">365 días. Cero excepciones.\nUn compromiso sin concesiones.</string>
+    <string name="feature_createchallenge_true_kaizen_text">365 días. Cero excepciones.</string>
     <string name="feature_createchallenge_kaizen_with_lives_title">Reto con vidas</string>
     <string name="feature_createchallenge_kaizen_with_lives_text">También 365 días, pero una vida te rescata si te saltas uno.</string>
     <string name="feature_createchallenge_lives_label">Número de vidas</string>
@@ -25,7 +25,7 @@
     <string name="feature_createchallenge_leave_subtitle">Lo que has escrito se perderá.</string>
     <string name="feature_createchallenge_leave_button">Salir</string>
     <string name="feature_createchallenge_first_life_title">¿Añadir vidas?</string>
-    <string name="feature_createchallenge_first_life_subtitle">Tu compromiso era sin concesiones. Las vidas que añadas se quedarán hasta el final.</string>
+    <string name="feature_createchallenge_first_life_subtitle">Tu objetivo era cero excepciones. Las vidas que añadas se quedarán hasta el final.</string>
     <string name="feature_createchallenge_first_life_button">Añadir vidas</string>
     <string name="feature_createchallenge_not_found_error">Este kaizen ya no existe.</string>
     <string name="feature_createchallenge_ended_error">Este kaizen ha terminado: ya no puedes modificarlo.</string>

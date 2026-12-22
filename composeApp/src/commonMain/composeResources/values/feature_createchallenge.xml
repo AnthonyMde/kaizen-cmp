@@ -4,7 +4,7 @@
     <string name="feature_createchallenge_infos_name_placeholder">Reading</string>
     <string name="feature_createchallenge_infos_name_empty_error">You must give your kaizen a name.</string>
     <string name="feature_createchallenge_true_kaizen_title">Kaizen</string>
-    <string name="feature_createchallenge_true_kaizen_text">365 days. Zero exceptions.\nA commitment without compromise.</string>
+    <string name="feature_createchallenge_true_kaizen_text">365 days. Zero exceptions.</string>
     <string name="feature_createchallenge_kaizen_with_lives_title">Challenge with lives</string>
     <string name="feature_createchallenge_kaizen_with_lives_text">365 days too, but a life catches you if you miss one.</string>
     <string name="feature_createchallenge_lives_label">Number of lives</string>
@@ -25,7 +25,7 @@
     <string name="feature_createchallenge_leave_subtitle">What you wrote will be lost.</string>
     <string name="feature_createchallenge_leave_button">Leave</string>
     <string name="feature_createchallenge_first_life_title">Add lives?</string>
-    <string name="feature_createchallenge_first_life_subtitle">Your commitment was without compromise. The lives you add will stay until the end.</string>
+    <string name="feature_createchallenge_first_life_subtitle">You were aiming for zero exceptions. The lives you add will stay until the end.</string>
     <string name="feature_createchallenge_first_life_button">Add lives</string>
     <string name="feature_createchallenge_not_found_error">This kaizen no longer exists.</string>
     <string name="feature_createchallenge_ended_error">This kaizen has ended: you can no longer edit it.</string>
