@@ -53,6 +53,7 @@ data class CustomColors(
     val challengeCardContainerDone: Color,
     val onChallengeCardContainerDone: Color,
     val failedChallengeText: Color,
+    val failedStamp: Color,
 )
 
 private val LightCustomColors = CustomColors(
@@ -61,6 +62,7 @@ private val LightCustomColors = CustomColors(
     challengeCardContainerDone = Color(0xFFDCE8B4),
     onChallengeCardContainerDone = Color(0xFF161E01),
     failedChallengeText = Color(0xFF888888),
+    failedStamp = Color(0xFFFF8000),
 )
 
 @Suppress("UnusedReceiverParameter")

@@ -65,7 +65,7 @@
     <string name="feature_challenge_archives_day_reached">Day %1$d</string>
     <string name="feature_challenge_archives_completed_mark">Done</string>
     <string name="feature_challenge_archives_given_up_mark">Abandoned</string>
-    <string name="feature_challenge_archives_failed_mark_description">Failed</string>
+    <string name="feature_challenge_archives_failed_mark">FAILED</string>
     <string name="feature_challenge_archives_empty_title">No archived kaizens</string>
     <string name="feature_challenge_archives_empty_subtitle">Find here your completed, abandoned and failed kaizens.</string>
     <plurals name="feature_challenge_details_day_unit">

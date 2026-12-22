@@ -10,7 +10,7 @@ import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_challenge_archives_completed_mark
 import kaizen.composeapp.generated.resources.feature_challenge_archives_completed_section_title
 import kaizen.composeapp.generated.resources.feature_challenge_archives_day_reached
-import kaizen.composeapp.generated.resources.feature_challenge_archives_failed_mark_description
+import kaizen.composeapp.generated.resources.feature_challenge_archives_failed_mark
 import kaizen.composeapp.generated.resources.feature_challenge_archives_failed_section_title
 import kaizen.composeapp.generated.resources.feature_challenge_archives_given_up_mark
 import kaizen.composeapp.generated.resources.feature_challenge_archives_given_up_section_title
@@ -57,7 +57,7 @@ internal class ArchivesUiStateConverter {
                 challenges = archived.filter { it.status == ChallengeStatus.Failed },
                 title = Res.string.feature_challenge_archives_failed_section_title,
                 end = ArchivedEnd.Failed,
-                endLabel = Res.string.feature_challenge_archives_failed_mark_description,
+                endLabel = Res.string.feature_challenge_archives_failed_mark,
             ),
         )
     }

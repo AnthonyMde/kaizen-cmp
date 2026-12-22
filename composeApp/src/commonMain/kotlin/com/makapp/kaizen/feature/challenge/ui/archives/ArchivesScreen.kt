@@ -1,6 +1,5 @@
 package com.makapp.kaizen.feature.challenge.ui.archives
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,13 +33,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.asString
@@ -50,13 +53,12 @@ import com.makapp.kaizen.core.designsystem.component.FormErrorText
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
 import com.makapp.kaizen.core.designsystem.component.TrueKaizenMark
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
+import com.makapp.kaizen.core.designsystem.theme.customColors
 import kaizen.composeapp.generated.resources.Res
-import kaizen.composeapp.generated.resources.challenge_failed_stamp
 import kaizen.composeapp.generated.resources.feature_challenge_archives_empty_subtitle
 import kaizen.composeapp.generated.resources.feature_challenge_archives_empty_title
 import kaizen.composeapp.generated.resources.feature_challenge_archives_title
 import kotlinx.collections.immutable.persistentListOf
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -240,13 +242,7 @@ private fun ArchivedChallengeRow(
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (isFailed) {
-                Image(
-                    painter = painterResource(Res.drawable.challenge_failed_stamp),
-                    contentDescription = state.endLabel.asString(),
-                    modifier = Modifier
-                        .width(72.dp)
-                        .height(22.dp),
-                )
+                FailedStamp(label = state.endLabel.asString())
             } else {
                 Text(
                     text = state.endLabel.asString(),
@@ -258,6 +254,30 @@ private fun ArchivedChallengeRow(
             }
         }
     }
+}
+
+@Composable
+private fun FailedStamp(label: String, modifier: Modifier = Modifier) {
+    val color = MaterialTheme.customColors.failedStamp
+
+    Text(
+        text = label,
+        modifier = modifier
+            .drawBehind {
+                val rule = Size(width = size.width, height = 1.5.dp.toPx())
+
+                drawRect(color = color, size = rule)
+                drawRect(color = color, topLeft = Offset(0f, size.height - rule.height), size = rule)
+            }
+            .padding(horizontal = 2.dp, vertical = 2.dp),
+        color = color,
+        fontFamily = FontFamily.Serif,
+        fontWeight = FontWeight.Black,
+        letterSpacing = 1.sp,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        style = MaterialTheme.typography.titleMedium,
+    )
 }
 
 @Composable
@@ -336,7 +356,7 @@ private fun ArchivesContentPreview() {
                                     dayReached = UiText.Raw("Day 12"),
                                     isTrueKaizen = true,
                                     end = ArchivedEnd.Failed,
-                                    endLabel = UiText.Raw("Failed"),
+                                    endLabel = UiText.Raw("FAILED"),
                                 ),
                             ),
                         ),
