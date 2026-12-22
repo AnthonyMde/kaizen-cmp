@@ -1,10 +1,12 @@
 package com.makapp.kaizen.feature.friends.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -58,25 +61,37 @@ internal fun PersonRow(
             contentDescription = null,
             modifier = Modifier.size(44.dp),
         )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = label,
-                color = contentColor,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            if (detail != null) {
+        FlowRow(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            // Weighted in a `FlowRow`, the name is owed its longest word: the buttons go under it
+            // rather than break that word, as at a large font scale.
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = detail,
+                    text = label,
                     color = contentColor,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                 )
+                if (detail != null) {
+                    Text(
+                        text = detail,
+                        color = contentColor,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                content = end,
+            )
         }
-        end()
     }
 }
 
@@ -91,6 +106,18 @@ internal fun AcceptButton(
         onClick = onClick,
         modifier = modifier,
         enabled = isEnabled,
+        // Material's own label and border are too pale on a row: the button reads as disabled.
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = MaterialTheme.colorScheme.primary,
+        ),
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (isEnabled) {
+                MaterialTheme.colorScheme.outline
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            },
+        ),
     ) {
         Box(contentAlignment = Alignment.Center) {
             // Kept under the spinner: without its width, the other button would move under the finger.

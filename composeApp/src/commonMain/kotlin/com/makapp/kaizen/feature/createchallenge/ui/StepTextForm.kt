@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -48,6 +49,9 @@ internal fun StepTextForm(
             maxLength = Challenge.MAX_TEXT_LENGTH,
             placeholder = placeholder,
             isEnabled = isEnabled,
+            // Taller, the field and its counter no longer fit between the offline banner and the
+            // keyboard of a small screen at a large font scale. Past that, the text scrolls inside.
+            lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 4),
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
             ),

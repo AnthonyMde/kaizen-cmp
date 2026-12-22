@@ -65,11 +65,13 @@
     <string name="feature_challenge_archives_day_reached">Día %1$d</string>
     <string name="feature_challenge_archives_completed_mark">Terminado</string>
     <string name="feature_challenge_archives_given_up_mark">Abandonado</string>
-    <string name="feature_challenge_archives_failed_mark_description">Fallido</string>
+    <string name="feature_challenge_archives_failed_mark">FALLIDO</string>
     <string name="feature_challenge_archives_empty_title">Ningún kaizen archivado</string>
     <string name="feature_challenge_archives_empty_subtitle">Aquí encontrarás tus kaizen terminados, abandonados o fallidos.</string>
     <plurals name="feature_challenge_details_day_unit">
         <item quantity="one">día</item>
         <item quantity="other">días</item>
     </plurals>
+    <string name="feature_challenge_details_unavailable">No se pudo cargar este kaizen.</string>
+    <string name="feature_challenge_archives_unavailable">No se pudieron cargar tus archivos.</string>
 </resources>

@@ -30,4 +30,7 @@
     <string name="feature_createchallenge_not_found_error">Este kaizen ya no existe.</string>
     <string name="feature_createchallenge_ended_error">Este kaizen ha terminado: ya no puedes modificarlo.</string>
     <string name="feature_createchallenge_lives_error">No puedes reducir el número de vidas ni superar las %1$d vidas.</string>
+    <string name="feature_createchallenge_discard_title">¿Salir sin guardar?</string>
+    <string name="feature_createchallenge_discard_subtitle">Se perderán tus cambios.</string>
+    <string name="feature_createchallenge_discard_button">Salir sin guardar</string>
 </resources>

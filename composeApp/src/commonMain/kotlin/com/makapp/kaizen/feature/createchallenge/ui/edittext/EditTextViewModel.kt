@@ -3,6 +3,7 @@ package com.makapp.kaizen.feature.createchallenge.ui.edittext
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -17,6 +18,9 @@ import com.makapp.kaizen.feature.challenge.domain.Challenge
 import com.makapp.kaizen.feature.challenge.domain.ChallengesRepository
 import com.makapp.kaizen.feature.createchallenge.ui.EditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.EditNotice
+import com.makapp.kaizen.feature.createchallenge.ui.LeaveStep
+import com.makapp.kaizen.feature.createchallenge.ui.getEditFormStatus
+import com.makapp.kaizen.feature.createchallenge.ui.hasUnsavedText
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,6 +47,7 @@ internal class EditTextViewModel(
         init = { TextFieldState() },
     )
 
+    private val initialText = savedStateHandle.getMutableStateFlow("initialText", "")
     private val isFormFilled = savedStateHandle.getMutableStateFlow("isFormFilled", false)
 
     private val challenge: StateFlow<Observed<Challenge>> = challengesRepository
@@ -52,12 +57,28 @@ internal class EditTextViewModel(
 
     private val viewModelState = MutableStateFlow(EditTextViewModelState())
 
+    private val hasChanges: Boolean
+        get() = hasUnsavedText(
+            status = getEditFormStatus(challenge.value, isFormFilled.value),
+            text = textField.text,
+            initialText = initialText.value,
+        )
+
     val uiState: StateFlow<EditTextUiState> = combine(
         viewModelState,
         challenge,
         isFormFilled,
-    ) { viewModelState, challenge, isFormFilled ->
-        uiStateConverter.toUiState(editedText, viewModelState, challenge, isFormFilled)
+        snapshotFlow { textField.text.toString() },
+        initialText,
+    ) { viewModelState, challenge, isFormFilled, text, initialText ->
+        uiStateConverter.toUiState(
+            editedText = editedText,
+            viewModelState = viewModelState,
+            challenge = challenge,
+            isFormFilled = isFormFilled,
+            text = text,
+            initialText = initialText,
+        )
     }.stateInWhileSubscribed(
         scope = viewModelScope,
         initialValue = uiStateConverter.toUiState(
@@ -65,6 +86,8 @@ internal class EditTextViewModel(
             viewModelState = viewModelState.value,
             challenge = challenge.value,
             isFormFilled = isFormFilled.value,
+            text = textField.text.toString(),
+            initialText = initialText.value,
         ),
     )
 
@@ -80,6 +103,9 @@ internal class EditTextViewModel(
         when (action) {
             EditTextAction.SaveClicked -> save()
             EditTextAction.BackClicked -> leave()
+            EditTextAction.DiscardConfirmed -> discardChanges()
+            EditTextAction.DiscardDismissed ->
+                viewModelState.update { it.copy(leaveStep = LeaveStep.Editing) }
         }
     }
 
@@ -91,6 +117,7 @@ internal class EditTextViewModel(
         }
 
         textField.setTextAndPlaceCursorAtEnd(text.orEmpty())
+        initialText.value = text.orEmpty()
         isFormFilled.value = true
     }
 
@@ -120,7 +147,21 @@ internal class EditTextViewModel(
     private fun leave() {
         // A failure would be lost with the screen.
         if (viewModelState.value.isSubmitting) return
+        // Changes just discarded are still in the fields: asking again would pop a second screen.
+        if (viewModelState.value.leaveStep == LeaveStep.Leaving) return
 
+        if (hasChanges) {
+            viewModelState.update { it.copy(leaveStep = LeaveStep.ConfirmationAsked) }
+        } else {
+            _events.trySend(EditTextEvent.StepLeft)
+        }
+    }
+
+    private fun discardChanges() {
+        // A second tap on the dialog would close the screen below too.
+        if (viewModelState.value.leaveStep != LeaveStep.ConfirmationAsked) return
+
+        viewModelState.update { it.copy(leaveStep = LeaveStep.Leaving) }
         _events.trySend(EditTextEvent.StepLeft)
     }
 }
@@ -129,6 +170,7 @@ internal enum class EditedText { Motivation, Commitment }
 
 internal data class EditTextViewModelState(
     val isSubmitting: Boolean = false,
+    val leaveStep: LeaveStep = LeaveStep.Editing,
 )
 
 // region UiState, Action, Event
@@ -142,11 +184,15 @@ internal data class EditTextUiState(
     val notice: EditNotice?,
     val isFormEnabled: Boolean,
     val isSubmitting: Boolean,
+    val shouldHandleBack: Boolean,
+    val isDiscardDialogShown: Boolean,
 )
 
 internal sealed interface EditTextAction {
     data object SaveClicked : EditTextAction
     data object BackClicked : EditTextAction
+    data object DiscardConfirmed : EditTextAction
+    data object DiscardDismissed : EditTextAction
 }
 
 internal sealed interface EditTextEvent {
