@@ -10,6 +10,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
@@ -70,14 +72,16 @@ class FakeBackend {
     }
 
     /** One question or one change. [answer] does not run when the conditions make it fail. */
-    suspend fun <T> request(answer: suspend () -> KResult<T>): KResult<T> {
-        delay(conditions.value.latency.duration)
+    suspend fun <T> request(answer: suspend () -> KResult<T>): KResult<T> =
+        // Leaving a screen cancels its ViewModel: a day checked just before would be lost.
+        withContext(NonCancellable) {
+            delay(conditions.value.latency.duration)
 
-        val currentConditions = conditions.value
-        val error = getErrorOrNull(currentConditions)
+            val currentConditions = conditions.value
+            val error = getErrorOrNull(currentConditions)
 
-        return if (error == null) applyEmptyLists(answer(), currentConditions) else KResult.Failure(error)
-    }
+            if (error == null) applyEmptyLists(answer(), currentConditions) else KResult.Failure(error)
+        }
 
     /**
      * Data followed over time. It never ends on a failure: a change of conditions, a skipped day

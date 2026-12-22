@@ -137,6 +137,8 @@ hand.
 - **An `InMemoryXRepository` stores its data by account id** and observes it through
   `sessionRepository.session.flatMapLatest { … }`, answering `CommonError.SessionMissing` when
   `accountId` is `null`: nothing to clear at sign-out, and no account sees another's data.
+- **A change sent always completes, even if its screen leaves**: the data layer guarantees it, since
+  a ViewModel's scope is cancelled on back and a day just checked would be lost in silence.
 - **An observed flow never ends on a failure**: the data layer reconnects by itself and emits
   again. A screen never restarts a collection, so a retry button only repeats a `request`.
 - **The time comes from the injected `Clock`**, never `Clock.System`: the debug menu can skip to the

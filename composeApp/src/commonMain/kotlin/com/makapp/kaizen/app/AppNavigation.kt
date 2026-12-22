@@ -53,7 +53,7 @@ internal fun AppNavDisplay(
             authEntries(navigator)
             homeEntries(
                 onOpenAccount = { navigator.navigateTo(AccountRoute.Account) },
-                onOpenFriends = { navigator.navigateTo(FriendsRoute.Friends) },
+                onOpenFriends = { navigator.navigateTo(FriendsRoute.Friends()) },
                 onCreateChallenge = { navigator.navigateTo(CreateChallengeRoute.Infos()) },
                 onOpenChallenge = { challengeId, isOwner ->
                     navigator.navigateTo(ChallengeRoute.Details(challengeId, isOwner))
@@ -72,7 +72,7 @@ internal fun AppNavDisplay(
             friendsEntries(navigator)
             accountEntries(
                 navigator = navigator,
-                onOpenFriends = { navigator.navigateTo(FriendsRoute.Friends) },
+                onOpenFriends = { navigator.navigateTo(FriendsRoute.Friends()) },
                 onOpenArchives = { navigator.navigateTo(ChallengeRoute.Archives) },
                 onCreateChallenge = { navigator.navigateTo(CreateChallengeRoute.Infos()) },
             )
