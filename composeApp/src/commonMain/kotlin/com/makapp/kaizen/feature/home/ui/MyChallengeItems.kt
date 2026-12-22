@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -80,7 +81,7 @@ internal fun LazyListScope.myChallengeItems(
                 subtitle = stringResource(Res.string.feature_home_mine_empty_subtitle),
                 modifier = Modifier
                     .clip(HomeRowShape)
-                    .clickable { onAction(HomeAction.CreateChallengeClicked) },
+                    .clickable(role = Role.Button) { onAction(HomeAction.CreateChallengeClicked) },
             )
         }
         MyChallengesContentState.AllEnded -> item(key = "mine-all-ended") {
