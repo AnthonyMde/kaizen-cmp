@@ -56,3 +56,5 @@ only says why they hold. **Never settle an open point in passing: raise it.**
 - **Kaizen charter**: every Material 3 color, shape and typography value, and the dark theme,
   must come from the charter. Blocked by the design refresh; until then the current palette stays,
   light only.
+- **Push notifications**: friend requests received and an evening reminder are wanted, and come with
+  the next backend. What sends them and when the permission is asked are open.
