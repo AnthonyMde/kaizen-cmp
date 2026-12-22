@@ -98,7 +98,8 @@ internal class ProfileViewModel(
             ProfileAction.SaveClicked -> save()
             ProfileAction.BackClicked -> leave()
             ProfileAction.DiscardConfirmed -> discardChanges()
-            ProfileAction.DiscardDismissed -> closeDiscardDialog()
+            ProfileAction.DiscardDismissed ->
+                viewModelState.update { it.copy(leaveStep = LeaveStep.Editing) }
         }
     }
 
@@ -160,12 +161,6 @@ internal class ProfileViewModel(
 
         viewModelState.update { it.copy(leaveStep = LeaveStep.Leaving) }
         close()
-    }
-
-    private fun closeDiscardDialog() {
-        if (viewModelState.value.leaveStep != LeaveStep.ConfirmationAsked) return
-
-        viewModelState.update { it.copy(leaveStep = LeaveStep.Editing) }
     }
 
     private fun close() {
