@@ -268,6 +268,8 @@ internal data class DashboardState(
     val startDate: String,
     val dayNumber: Int,
     val dayUnit: UiText,
+    /** Share of the 365 days reached, from 0 to 1. */
+    val progress: Float,
     /** `null` for a true kaizen, which shows its mark instead. */
     val lives: LivesState?,
     val statusLabel: UiText,

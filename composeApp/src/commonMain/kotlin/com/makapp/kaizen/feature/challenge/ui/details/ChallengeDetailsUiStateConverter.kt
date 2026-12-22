@@ -181,6 +181,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 res = Res.plurals.feature_challenge_details_day_unit,
                 quantity = challenge.dayNumber,
             ),
+            progress = challenge.dayNumber.toFloat() / Challenge.LAST_DAY,
             lives = if (challenge.isTrueKaizen) null else toLives(challenge, isEditable),
             statusLabel = UiText.Resource(getStatusLabel(status)),
             isStatusMuted = status == ChallengeStatus.Paused || status == ChallengeStatus.GivenUp,
