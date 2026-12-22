@@ -2,8 +2,9 @@ package com.makapp.kaizen.feature.account
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.makapp.kaizen.core.designsystem.component.PlaceholderScreen
 import com.makapp.kaizen.core.navigation.Navigator
+import com.makapp.kaizen.feature.account.ui.account.AccountScreen
+import com.makapp.kaizen.feature.account.ui.profile.ProfileScreen
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
@@ -30,16 +31,15 @@ fun EntryProviderScope<NavKey>.accountEntries(
     onCreateChallenge: () -> Unit,
 ) {
     entry<AccountRoute.Account> {
-        PlaceholderScreen(
-            "Account",
-            "Profile" to { navigator.navigateTo(AccountRoute.Profile) },
-            "Friends" to onOpenFriends,
-            "Archives" to onOpenArchives,
-            "Create challenge" to onCreateChallenge,
-            "Back" to { navigator.popBack() },
+        AccountScreen(
+            onBack = navigator::popBack,
+            onOpenProfile = { navigator.navigateTo(AccountRoute.Profile) },
+            onOpenFriends = onOpenFriends,
+            onOpenArchives = onOpenArchives,
+            onCreateChallenge = onCreateChallenge,
         )
     }
     entry<AccountRoute.Profile> {
-        PlaceholderScreen("Profile", "Back" to { navigator.popBack() })
+        ProfileScreen(onBack = navigator::popBack)
     }
 }
