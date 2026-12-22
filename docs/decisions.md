@@ -14,6 +14,10 @@ only says why they hold. **Never settle an open point in passing: raise it.**
 - **`androidApp` holds only the Android entry point**: AGP 9 forbids `com.android.application` on
   a multiplatform module, so `composeApp` became a KMP library. No convention plugins: with one
   shared module there is no configuration to share.
+- **The new front runs on an in-memory backend, with no Firebase code**: Firebase goes away once
+  the front is done, so its data layer would be written to be thrown away. The fakes also let a
+  debug menu force offline, errors, latency and empty lists. Accepted: `develop` can't be published
+  until the next backend exists; `main` keeps the Firebase app.
 - **The front rules come from whitelabel-kmp**, adapted to one module and one brand: same screen,
   ViewModel and data layer shape, so the same habits apply across both projects.
 
@@ -37,12 +41,15 @@ only says why they hold. **Never settle an open point in passing: raise it.**
   consumer. Material 3 is themed with the Kaizen charter instead.
 - **No test suite**: the app is small and changes are verified by the procedure in `CLAUDE.md`. A
   test only pins a trap.
-- **Kept libraries**: Koin, GitLive Firebase, Room (offline-first cache), DataStore.
+- **Kept libraries**: Koin, and DataStore once something needs storing. GitLive Firebase leaves
+  with the legacy code.
 
 ## Open points
 
-- **Backend**: Firebase (Auth, Firestore, Functions) is in place; whether it stays is open. Until
-  settled, `functions/` changes only for what the front needs.
+- **Backend**: Firebase leaves after the front rewrite; what replaces it is open, sign-in included.
+  The repository interfaces written for the front are its specification.
+- **Offline cache**: Room was the legacy one. What to store and how to sync it depends on the next
+  backend, so the new code has no local database until then.
 - **Kaizen charter**: every Material 3 color, shape and typography value, and the dark theme,
   must come from the charter. Blocked by the design refresh; until then the current palette stays,
   light only.

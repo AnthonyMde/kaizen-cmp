@@ -26,11 +26,14 @@ point in `iosApp/`. Firebase backend (Auth, Firestore, Cloud Functions in TypeSc
 - **The front is being rewritten in one go.** These guides describe the target, not the current
   code: today's code (`Resource`, `*Service` classes, Navigation 2, layer-first packages, logic in
   screens) is legacy and **never a model** — new code follows the guides even when the file next
-  to it does not.
-- **No users yet**: no backward compatibility, no data migration. An app↔backend contract change
-  (a callable, a Firestore field — `ChallengeFieldName.kt` ↔ `functions/src/dto/`) lands on both
-  sides in the same PR. Delete this bullet at the first public release.
-- **The backend is an open point**: don't invest in `functions/` beyond what the front needs.
+  to it does not. The new app lives beside the legacy one, which stays read-only until the end, as
+  the reference for behavior.
+- **No Firebase in new code**: the backend will be replaced after the front. Until then each
+  repository interface is implemented by an in-memory fake (`InMemoryXRepository`, in the
+  feature's `data/`), and `functions/` is frozen. A domain model or `KError` never mirrors a
+  Firebase shape: these contracts are the specification of the next backend.
+- **No users yet**: no backward compatibility, no data migration. Delete this bullet at the first
+  public release.
 
 ## Guides and docs
 
@@ -113,21 +116,19 @@ hand.
   (implementations, DTOs, error mapping — never sees `ui`), `ui/` (never sees `data`), `di/` (the
   only one seeing all three). Its root is the public facade: navigation entries and routes.
 - **`core/<area>/`** holds what features share: `common` (`KResult`, `KError`, `UiText`),
-  `designsystem` (theme, components used by two features or more), `database` (the Room
-  `@Database`; entities and DAOs stay in their feature).
+  `designsystem` (theme, components used by two features or more), `navigation`.
 - **`app/`** assembles: `App()`, the back stack, `initKoin`.
 - **`core` never imports `feature`; a feature imports another only to compose it.**
 
 ### Errors and data
 
 - **Failures travel as `KResult`/`KError`**: no exception crosses a layer, no implicit
-  `runCatching`. A data source catches GitLive/Firebase exceptions and maps them to `KError`.
+  `runCatching`. A data source catches its SDK's exceptions and maps them to `KError`.
   Loading is never a result: it is ViewModel state.
 - **`null` signals a failure only when it has a single cause, and the name ends in `OrNull`**.
   Several possible failures take `KResult` or a sealed type.
 - **No personal data in logs or Crashlytics** — email, username, challenge content.
-- **A data source wraps one backend or SDK (Firestore, Functions, Auth, Room, DataStore); only
-  repositories consume it**, since one operation often keeps several sources in step (remote and
+- **A data source wraps one backend or SDK; only repositories consume it**, since one operation often keeps several sources in step (remote and
   Room cache). A repository answers questions with `KResult`, independent of the UI.
 - **A use case is a verb phrase + `UseCase` with a single `operator fun invoke`**; it lives in the
   consuming feature's `domain/`. No `*Service` class grouping several operations.
