@@ -95,6 +95,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         val content = when {
             error == ChallengeError.NotFound -> ChallengeDetailsContentState.NotFound
             value != null -> toLoaded(viewModelState, value, todayEndsAt, isOwner)
+            error != null -> ChallengeDetailsContentState.Unavailable
             else -> ChallengeDetailsContentState.Placeholder
         }
 

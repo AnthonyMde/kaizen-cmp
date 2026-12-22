@@ -61,6 +61,7 @@ import com.makapp.kaizen.core.designsystem.component.FormErrorText
 import com.makapp.kaizen.core.designsystem.component.LocalMessageHostState
 import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
+import com.makapp.kaizen.core.designsystem.component.SectionMessage
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.cancel_icon
@@ -231,10 +232,10 @@ private fun LazyListScope.friendItems(
             )
         }
         FriendListState.Unavailable -> item(key = "friends-unavailable") {
-            FriendListMessage(text = stringResource(Res.string.feature_friends_list_unavailable))
+            SectionMessage(text = stringResource(Res.string.feature_friends_list_unavailable))
         }
         FriendListState.Empty -> item(key = "friends-empty") {
-            FriendListMessage(text = stringResource(Res.string.feature_friends_list_empty))
+            SectionMessage(text = stringResource(Res.string.feature_friends_list_empty))
         }
         is FriendListState.Loaded -> {
             // Even with starred friends: shown and hidden as stars change, it would move the row
@@ -267,21 +268,6 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
         textAlign = TextAlign.Center,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-    )
-}
-
-@Composable
-private fun FriendListMessage(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        modifier = modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer, PersonRowShape)
-            .padding(horizontal = 24.dp, vertical = 16.dp),
-        textAlign = TextAlign.Center,
-        maxLines = 3,
-        overflow = TextOverflow.Ellipsis,
-        style = MaterialTheme.typography.bodyMedium,
     )
 }
 

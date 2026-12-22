@@ -51,6 +51,7 @@ import com.makapp.kaizen.core.designsystem.asString
 import com.makapp.kaizen.core.designsystem.component.BackTopBar
 import com.makapp.kaizen.core.designsystem.component.FormErrorText
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
+import com.makapp.kaizen.core.designsystem.component.SectionMessage
 import com.makapp.kaizen.core.designsystem.component.TrueKaizenMark
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import com.makapp.kaizen.core.designsystem.theme.customColors
@@ -58,6 +59,7 @@ import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_challenge_archives_empty_subtitle
 import kaizen.composeapp.generated.resources.feature_challenge_archives_empty_title
 import kaizen.composeapp.generated.resources.feature_challenge_archives_title
+import kaizen.composeapp.generated.resources.feature_challenge_archives_unavailable
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -117,6 +119,10 @@ internal fun ArchivesContent(
             }
             when (val content = state.content) {
                 ArchivesContentState.Placeholder -> ArchivesPlaceholder()
+                ArchivesContentState.Unavailable -> SectionMessage(
+                    text = stringResource(Res.string.feature_challenge_archives_unavailable),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp),
+                )
                 ArchivesContentState.Empty -> EmptyArchives(modifier = Modifier.fillMaxSize())
                 is ArchivesContentState.Sections -> ArchiveList(
                     state = content,

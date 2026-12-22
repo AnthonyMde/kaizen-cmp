@@ -40,6 +40,8 @@ internal data class ArchivesUiState(
 internal sealed interface ArchivesContentState {
     data object Placeholder : ArchivesContentState
 
+    data object Unavailable : ArchivesContentState
+
     data object Empty : ArchivesContentState
 
     data class Sections(val sections: ImmutableList<ArchiveSectionState>) : ArchivesContentState

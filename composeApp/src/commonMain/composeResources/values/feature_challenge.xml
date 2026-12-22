@@ -72,4 +72,6 @@
         <item quantity="one">day</item>
         <item quantity="other">days</item>
     </plurals>
+    <string name="feature_challenge_details_unavailable">This kaizen could not be loaded.</string>
+    <string name="feature_challenge_archives_unavailable">Your archives could not be loaded.</string>
 </resources>

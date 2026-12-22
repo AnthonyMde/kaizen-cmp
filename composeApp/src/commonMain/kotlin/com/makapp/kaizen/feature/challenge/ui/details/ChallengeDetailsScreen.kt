@@ -62,8 +62,10 @@ import com.makapp.kaizen.core.designsystem.component.LoadingButton
 import com.makapp.kaizen.core.designsystem.component.LocalMessageHostState
 import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
+import com.makapp.kaizen.core.designsystem.component.SectionMessage
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kaizen.composeapp.generated.resources.Res
+import kaizen.composeapp.generated.resources.feature_challenge_details_unavailable
 import kaizen.composeapp.generated.resources.feature_challenge_details_back_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_commitment_title
 import kaizen.composeapp.generated.resources.feature_challenge_details_forget_button
@@ -172,6 +174,11 @@ internal fun ChallengeDetailsContent(
                         FormErrorText(message = state.loadError.asString(), textAlign = TextAlign.Center)
                     }
                     if (state.content == ChallengeDetailsContentState.Placeholder) DetailsPlaceholder()
+                    if (state.content == ChallengeDetailsContentState.Unavailable) {
+                        SectionMessage(
+                            text = stringResource(Res.string.feature_challenge_details_unavailable),
+                        )
+                    }
                     if (loaded != null) LoadedDetails(state = loaded, onAction = onAction)
                 }
             }
