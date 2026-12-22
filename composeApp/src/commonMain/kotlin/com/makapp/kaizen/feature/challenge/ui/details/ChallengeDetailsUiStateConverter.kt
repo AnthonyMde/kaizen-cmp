@@ -39,6 +39,7 @@ import kaizen.composeapp.generated.resources.feature_challenge_details_motivatio
 import kaizen.composeapp.generated.resources.feature_challenge_details_not_found
 import kaizen.composeapp.generated.resources.feature_challenge_details_nothing_to_forget_error
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_button
+import kaizen.composeapp.generated.resources.feature_challenge_details_pause_day_closed_error
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_message
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_planned
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_title
@@ -94,8 +95,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         val content = when {
             error == ChallengeError.NotFound -> ChallengeDetailsContentState.NotFound
             value != null -> toLoaded(viewModelState, value, todayEndsAt, isOwner)
-            error != null -> ChallengeDetailsContentState.Unavailable
-            else -> ChallengeDetailsContentState.Loading
+            else -> ChallengeDetailsContentState.Placeholder
         }
 
         return ChallengeDetailsUiState(
@@ -120,6 +120,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
     ): ChallengeDetailsEvent {
         val status = (updated as? KResult.Success)?.value?.status
         val message = when {
+            status == null -> Res.string.feature_challenge_details_forget_done
             status == ChallengeStatus.Completed -> Res.string.feature_challenge_details_forget_completed
             status == ChallengeStatus.Paused -> Res.string.feature_challenge_details_forget_paused
             wasFailed -> Res.string.feature_challenge_details_forget_revived
@@ -182,7 +183,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 res = Res.plurals.feature_challenge_details_day_unit,
                 quantity = challenge.dayNumber,
             ),
-            progress = challenge.dayNumber.toFloat() / Challenge.LAST_DAY,
+            yearProgress = challenge.dayNumber.toFloat() / Challenge.LAST_DAY,
             lives = if (challenge.isTrueKaizen) null else toLives(challenge, isEditable),
             statusLabel = UiText.Resource(getStatusLabel(status)),
             isStatusMuted = status == ChallengeStatus.Paused || status == ChallengeStatus.GivenUp,
@@ -256,7 +257,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
 
         return ForgetState(
             message = toText(message, getTimeLeft(forgettableUntil)),
-            undoableFailureEndsAt = forgettableUntil.takeIf { isFailed },
+            isUndoingFailure = isFailed,
             isSubmitting = isSubmitting,
         )
     }
@@ -306,7 +307,14 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         challenge: Challenge,
         todayEndsAt: Instant,
     ): ChallengeDialogState {
-        val error = confirmation.error?.toChallengeUiText()
+        // The dialog keeps the day it opened on: only opening it again can succeed.
+        val isPauseTooLate = confirmation.dialog is ChallengeDialog.Pause &&
+            confirmation.error == ChallengeError.DayClosed
+        val error = if (isPauseTooLate) {
+            UiText.Resource(Res.string.feature_challenge_details_pause_day_closed_error)
+        } else {
+            confirmation.error?.toChallengeUiText()
+        }
 
         fun getState(
             title: StringResource,
@@ -358,7 +366,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 message = UiText.Resource(Res.string.feature_challenge_details_last_day_message),
                 confirmLabel = Res.string.feature_challenge_details_last_day_button,
             )
-            is ChallengeDialog.UndoFailure -> getState(
+            ChallengeDialog.UndoFailure -> getState(
                 title = Res.string.feature_challenge_details_undo_failure_title,
                 // Forgetting the last day completes the challenge: no kaizen is left for today.
                 message = if (challenge.dayNumber == Challenge.LAST_DAY) {
@@ -366,7 +374,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 } else {
                     toText(
                         Res.string.feature_challenge_details_undo_failure_message,
-                        getTimeLeft(dialog.endsAt),
+                        getTimeLeft(todayEndsAt),
                     )
                 },
                 confirmLabel = Res.string.feature_challenge_details_undo_failure_button,

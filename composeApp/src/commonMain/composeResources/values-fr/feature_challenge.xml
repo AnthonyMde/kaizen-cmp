@@ -40,7 +40,7 @@
     <string name="feature_challenge_details_resume_message">Ta progression reprendra dès maintenant.\nIl te reste %1$s pour ton kaizen d’aujourd’hui.</string>
     <string name="feature_challenge_details_resume_button">Reprendre</string>
     <string name="feature_challenge_details_undo_failure_title">J’ai oublié de cocher</string>
-    <string name="feature_challenge_details_undo_failure_message">Hier comptera comme fait et ton kaizen reprendra.\nIl te reste %1$s pour ton kaizen d’aujourd’hui.</string>
+    <string name="feature_challenge_details_undo_failure_message">Hier comptera comme fait et ton kaizen sera sauvé.\nS’il reprend aujourd’hui, il te reste %1$s pour le faire.</string>
     <string name="feature_challenge_details_undo_failure_last_day_message">Hier comptera comme fait : c’était ton 365e jour.</string>
     <string name="feature_challenge_details_undo_failure_button">Je l’avais fait</string>
     <string name="feature_challenge_details_give_up_title">Abandonner ce kaizen</string>
@@ -53,6 +53,7 @@
     <string name="feature_challenge_details_last_day_message">C’est ton 365e jour. Tu l’as fait ?\nCette validation ne pourra pas être annulée.</string>
     <string name="feature_challenge_details_last_day_button">Oui, je l’ai fait</string>
     <string name="feature_challenge_details_day_closed_error">La journée est terminée : elle ne peut plus être modifiée.</string>
+    <string name="feature_challenge_details_pause_day_closed_error">La journée est terminée. Ferme cette fenêtre et demande ta pause à nouveau.</string>
     <string name="feature_challenge_details_wrong_status_error">Ton kaizen a changé entre-temps.</string>
     <string name="feature_challenge_details_forget_expired_error">Trop tard : seule la journée d’hier peut être rattrapée.</string>
     <string name="feature_challenge_details_forget_already_used_error">Tu as déjà utilisé « J’ai oublié de cocher » aujourd’hui.</string>

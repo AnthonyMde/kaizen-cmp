@@ -111,8 +111,7 @@ internal fun ArchivesContent(
                 )
             }
             when (val content = state.content) {
-                ArchivesContentState.Loading -> ArchivesPlaceholder()
-                ArchivesContentState.Unavailable -> Unit
+                ArchivesContentState.Placeholder -> ArchivesPlaceholder()
                 ArchivesContentState.Empty -> EmptyArchives(modifier = Modifier.fillMaxSize())
                 is ArchivesContentState.Sections -> ArchiveList(
                     state = content,

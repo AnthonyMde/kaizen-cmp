@@ -171,7 +171,7 @@ internal fun ChallengeDetailsContent(
                     if (state.loadError != null) {
                         FormErrorText(message = state.loadError.asString(), textAlign = TextAlign.Center)
                     }
-                    if (state.content == ChallengeDetailsContentState.Loading) DetailsPlaceholder()
+                    if (state.content == ChallengeDetailsContentState.Placeholder) DetailsPlaceholder()
                     if (loaded != null) LoadedDetails(state = loaded, onAction = onAction)
                 }
             }
@@ -404,7 +404,7 @@ private fun ForgetSection(
     ) {
         LoadingButton(
             label = stringResource(Res.string.feature_challenge_details_forget_button),
-            onClick = { onAction(ChallengeDetailsAction.ForgetClicked(state.undoableFailureEndsAt)) },
+            onClick = { onAction(ChallengeDetailsAction.ForgetClicked(state.isUndoingFailure)) },
             isLoading = state.isSubmitting,
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
@@ -516,7 +516,7 @@ private fun ChallengeDetailsContentPreview() {
                         startDate = "08/11/2026",
                         dayNumber = 45,
                         dayUnit = UiText.Raw("days"),
-                        progress = 0.12f,
+                        yearProgress = 0.12f,
                         lives = LivesState(icon = LivesIcon.HeartPlus, count = "2/3", isClickable = true),
                         statusLabel = UiText.Raw("Ongoing"),
                         isStatusMuted = false,
@@ -532,7 +532,7 @@ private fun ChallengeDetailsContentPreview() {
                     ),
                     forget = ForgetState(
                         message = UiText.Raw("Yesterday will count as done. Possible for 2 h more."),
-                        undoableFailureEndsAt = null,
+                        isUndoingFailure = false,
                         isSubmitting = false,
                     ),
                     commitment = TextBoxState(
@@ -556,13 +556,13 @@ private fun ChallengeDetailsContentPreview() {
 
 @Preview
 @Composable
-private fun ChallengeDetailsContentLoadingPreview() {
+private fun ChallengeDetailsContentOfflinePreview() {
     PreviewTheme {
         ChallengeDetailsContent(
             state = ChallengeDetailsUiState(
                 isOffline = true,
                 loadError = null,
-                content = ChallengeDetailsContentState.Loading,
+                content = ChallengeDetailsContentState.Placeholder,
             ),
             onAction = {},
         )

@@ -11,7 +11,7 @@ import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.component.ConfirmationModalType
 import com.makapp.kaizen.feature.challenge.domain.ChallengesRepository
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.Instant
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 
 internal class ChallengeDetailsViewModel(
@@ -36,8 +37,7 @@ internal class ChallengeDetailsViewModel(
 
     private val viewModelState = MutableStateFlow(ChallengeDetailsViewModelState())
 
-    /** The time left shown on screen moves with the clock, with no change of the data. */
-    private val everySecond: Flow<Unit> = flow {
+    private val clockTicks: Flow<Unit> = flow {
         while (true) {
             emit(Unit)
             delay(1.seconds)
@@ -48,7 +48,7 @@ internal class ChallengeDetailsViewModel(
         viewModelState,
         challenge,
         challengesRepository.observeTodayEndsAt(),
-        everySecond,
+        clockTicks,
     ) { state, observed, todayEndsAt, _ ->
         uiStateConverter.toUiState(state, observed, todayEndsAt, isOwner)
     }.stateInWhileSubscribed(
@@ -56,7 +56,7 @@ internal class ChallengeDetailsViewModel(
         initialValue = ChallengeDetailsUiState(
             isOffline = false,
             loadError = null,
-            content = ChallengeDetailsContentState.Loading,
+            content = ChallengeDetailsContentState.Placeholder,
         ),
     )
 
@@ -73,7 +73,7 @@ internal class ChallengeDetailsViewModel(
             ChallengeDetailsAction.GiveUpClicked -> openDialog(ChallengeDialog.GiveUp)
             ChallengeDetailsAction.DeleteClicked -> openDialog(ChallengeDialog.Delete)
             is ChallengeDetailsAction.TodayToggled -> toggleToday(action)
-            is ChallengeDetailsAction.ForgetClicked -> forget(action.undoableFailureEndsAt)
+            is ChallengeDetailsAction.ForgetClicked -> forget(action.isUndoingFailure)
             ChallengeDetailsAction.DialogConfirmed -> confirmDialog()
             ChallengeDetailsAction.DialogDismissed -> dismissDialog()
             ChallengeDetailsAction.BackClicked,
@@ -114,25 +114,32 @@ internal class ChallengeDetailsViewModel(
 
         viewModelState.update { it.copy(isSavingToday = true) }
         viewModelScope.launch {
-            val result = challengesRepository.setDone(challengeId, action.day, action.isDone)
+            // Leaving the screen right after the tap must not drop the check: it would cost a life.
+            val result = withContext(NonCancellable) {
+                challengesRepository.setDone(challengeId, action.day, action.isDone)
+            }
 
             viewModelState.update { it.copy(isSavingToday = false) }
             if (result is KResult.Failure) showError(result.error)
         }
     }
 
-    private fun forget(undoableFailureEndsAt: Instant?) {
+    private fun forget(isUndoingFailure: Boolean) {
         if (viewModelState.value.isForgetting) return
 
         // Undoing a failure leaves only the rest of the day for today's kaizen: it is confirmed.
-        if (undoableFailureEndsAt != null) {
-            openDialog(ChallengeDialog.UndoFailure(undoableFailureEndsAt))
+        if (isUndoingFailure) {
+            openDialog(ChallengeDialog.UndoFailure)
             return
         }
 
         viewModelState.update { it.copy(isForgetting = true) }
         viewModelScope.launch {
-            when (val result = challengesRepository.forgetMissedDay(challengeId)) {
+            // As for the check of today, leaving the screen must not drop it.
+            val result = withContext(NonCancellable) {
+                challengesRepository.forgetMissedDay(challengeId)
+            }
+            when (result) {
                 is KResult.Success -> showForgetSuccess(wasFailed = false)
                 is KResult.Failure -> showError(result.error)
             }
@@ -174,21 +181,22 @@ internal class ChallengeDetailsViewModel(
         ChallengeDialog.Delete -> challengesRepository.deleteChallenge(challengeId)
         is ChallengeDialog.CheckLastDay ->
             challengesRepository.setDone(challengeId, dialog.day, isDone = true)
-        is ChallengeDialog.UndoFailure -> challengesRepository.forgetMissedDay(challengeId)
+        ChallengeDialog.UndoFailure -> challengesRepository.forgetMissedDay(challengeId)
     }
 
     private suspend fun onDialogSucceeded(dialog: ChallengeDialog) {
+        // Closed first: the challenge already moved on, the dialog would describe the new one.
+        showOverlay(null)
         when (dialog) {
             ChallengeDialog.Delete -> _events.send(ChallengeDetailsEvent.Deleted)
             is ChallengeDialog.CheckLastDay -> _events.send(uiStateConverter.toCompletedEvent())
-            is ChallengeDialog.UndoFailure -> showForgetSuccess(wasFailed = true)
+            ChallengeDialog.UndoFailure -> showForgetSuccess(wasFailed = true)
             is ChallengeDialog.Pause,
             ChallengeDialog.CancelPause,
             ChallengeDialog.Resume,
             ChallengeDialog.GiveUp,
             -> Unit
         }
-        showOverlay(null)
     }
 
     // What the challenge became depends on rules only the backend knows: it is asked again.
@@ -228,7 +236,7 @@ internal sealed interface ChallengeDialog {
     data object GiveUp : ChallengeDialog
     data object Delete : ChallengeDialog
     data class CheckLastDay(val day: LocalDate) : ChallengeDialog
-    data class UndoFailure(val endsAt: Instant) : ChallengeDialog
+    data object UndoFailure : ChallengeDialog
 }
 
 // region UiState, Action, Event
@@ -242,10 +250,7 @@ internal data class ChallengeDetailsUiState(
 
 @Immutable
 internal sealed interface ChallengeDetailsContentState {
-    data object Loading : ChallengeDetailsContentState
-
-    /** The first load failed: only the message of the failure shows. */
-    data object Unavailable : ChallengeDetailsContentState
+    data object Placeholder : ChallengeDetailsContentState
 
     data object NotFound : ChallengeDetailsContentState
 
@@ -268,9 +273,7 @@ internal data class DashboardState(
     val startDate: String,
     val dayNumber: Int,
     val dayUnit: UiText,
-    /** Share of the 365 days reached, from 0 to 1. */
-    val progress: Float,
-    /** `null` for a true kaizen, which shows its mark instead. */
+    val yearProgress: Float,
     val lives: LivesState?,
     val statusLabel: UiText,
     val isStatusMuted: Boolean,
@@ -299,8 +302,7 @@ internal data class TodayState(
 @Immutable
 internal data class ForgetState(
     val message: UiText,
-    /** Set when forgetting revives a failed challenge. */
-    val undoableFailureEndsAt: Instant?,
+    val isUndoingFailure: Boolean,
     val isSubmitting: Boolean,
 )
 
@@ -349,7 +351,7 @@ internal sealed interface ChallengeDetailsAction {
         val isDone: Boolean,
         val isLastDay: Boolean,
     ) : ChallengeDetailsAction
-    data class ForgetClicked(val undoableFailureEndsAt: Instant?) : ChallengeDetailsAction
+    data class ForgetClicked(val isUndoingFailure: Boolean) : ChallengeDetailsAction
     data object DialogConfirmed : ChallengeDetailsAction
     data object DialogDismissed : ChallengeDetailsAction
 }

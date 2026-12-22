@@ -13,7 +13,7 @@
     <string name="feature_challenge_details_status_given_up">Abandonado</string>
     <string name="feature_challenge_details_pause_planned">En pausa a partir de mañana.</string>
     <string name="feature_challenge_details_today_label">Hoy</string>
-    <string name="feature_challenge_details_today_time_left">Te quedan %1$s</string>
+    <string name="feature_challenge_details_today_time_left">Tiempo restante: %1$s</string>
     <string name="feature_challenge_details_commitment_title">Compromiso mínimo 🔥</string>
     <string name="feature_challenge_details_commitment_invitation">Indica aquí el mínimo que debes realizar cada día.</string>
     <string name="feature_challenge_details_motivation_title">Tu motivación 🧘‍♂️</string>
@@ -37,10 +37,10 @@
     <string name="feature_challenge_details_cancel_pause_message">Tu kaizen continuará mañana como siempre.</string>
     <string name="feature_challenge_details_cancel_pause_button">Seguir sin pausa</string>
     <string name="feature_challenge_details_resume_title">Reanudar este kaizen</string>
-    <string name="feature_challenge_details_resume_message">Tu progreso continuará desde ahora.\nTe quedan %1$s para tu kaizen de hoy.</string>
+    <string name="feature_challenge_details_resume_message">Tu progreso continuará desde ahora.\nTiempo restante para tu kaizen de hoy: %1$s.</string>
     <string name="feature_challenge_details_resume_button">Reanudar</string>
     <string name="feature_challenge_details_undo_failure_title">Olvidé marcar</string>
-    <string name="feature_challenge_details_undo_failure_message">Ayer contará como hecho y tu kaizen continuará.\nTe quedan %1$s para tu kaizen de hoy.</string>
+    <string name="feature_challenge_details_undo_failure_message">Ayer contará como hecho y tu kaizen se salvará.\nSi continúa hoy, tiempo restante para hacerlo: %1$s.</string>
     <string name="feature_challenge_details_undo_failure_last_day_message">Ayer contará como hecho: era tu día 365.</string>
     <string name="feature_challenge_details_undo_failure_button">Lo había hecho</string>
     <string name="feature_challenge_details_give_up_title">Abandonar este kaizen</string>
@@ -53,6 +53,7 @@
     <string name="feature_challenge_details_last_day_message">Es tu día 365. ¿Lo has hecho?\nEsta validación no se puede deshacer.</string>
     <string name="feature_challenge_details_last_day_button">Sí, lo he hecho</string>
     <string name="feature_challenge_details_day_closed_error">El día ha terminado: ya no se puede modificar.</string>
+    <string name="feature_challenge_details_pause_day_closed_error">El día ha terminado. Cierra esta ventana y pide la pausa de nuevo.</string>
     <string name="feature_challenge_details_wrong_status_error">Tu kaizen ha cambiado mientras tanto.</string>
     <string name="feature_challenge_details_forget_expired_error">Demasiado tarde: solo se puede recuperar el día de ayer.</string>
     <string name="feature_challenge_details_forget_already_used_error">Ya has usado «Olvidé marcar» hoy.</string>

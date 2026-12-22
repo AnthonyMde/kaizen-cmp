@@ -30,8 +30,7 @@ internal class ArchivesUiStateConverter {
                 ?.takeUnless { it == CommonError.NetworkUnreachable }
                 ?.toUiText(),
             content = when {
-                sections == null && error != null -> ArchivesContentState.Unavailable
-                sections == null -> ArchivesContentState.Loading
+                sections == null -> ArchivesContentState.Placeholder
                 sections.isEmpty() -> ArchivesContentState.Empty
                 else -> ArchivesContentState.Sections(sections.toImmutableList())
             },

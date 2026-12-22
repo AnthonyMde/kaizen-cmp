@@ -40,7 +40,7 @@
     <string name="feature_challenge_details_resume_message">Your progress resumes right away.\nYou have %1$s left for today’s kaizen.</string>
     <string name="feature_challenge_details_resume_button">Resume</string>
     <string name="feature_challenge_details_undo_failure_title">Forgot to check</string>
-    <string name="feature_challenge_details_undo_failure_message">Yesterday will count as done and your kaizen will go on.\nYou have %1$s left for today’s kaizen.</string>
+    <string name="feature_challenge_details_undo_failure_message">Yesterday will count as done and your kaizen will be saved.\nIf it resumes today, you have %1$s left to do it.</string>
     <string name="feature_challenge_details_undo_failure_last_day_message">Yesterday will count as done: it was your 365th day.</string>
     <string name="feature_challenge_details_undo_failure_button">I had done it</string>
     <string name="feature_challenge_details_give_up_title">Give up on this kaizen</string>
@@ -53,6 +53,7 @@
     <string name="feature_challenge_details_last_day_message">This is your 365th day. Did you do it?\nThis cannot be undone.</string>
     <string name="feature_challenge_details_last_day_button">Yes, I did it</string>
     <string name="feature_challenge_details_day_closed_error">The day is over: it can no longer be changed.</string>
+    <string name="feature_challenge_details_pause_day_closed_error">The day is over. Close this window and ask for the pause again.</string>
     <string name="feature_challenge_details_wrong_status_error">Your kaizen changed in the meantime.</string>
     <string name="feature_challenge_details_forget_expired_error">Too late: only yesterday can be caught up.</string>
     <string name="feature_challenge_details_forget_already_used_error">You already used “Forgot to check” today.</string>

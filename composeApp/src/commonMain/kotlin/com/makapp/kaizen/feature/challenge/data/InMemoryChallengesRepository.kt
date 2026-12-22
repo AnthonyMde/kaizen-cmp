@@ -51,7 +51,14 @@ internal class InMemoryChallengesRepository(
             .distinctUntilChanged()
 
     override fun observeTodayEndsAt(): Flow<Instant> =
-        observeToday().map { getChallengeDayEnd(it, TimeZone.currentSystemDefault()) }
+        fakeBackend.conditions
+            .flatMapLatest { everyMinute }
+            .map {
+                val timeZone = TimeZone.currentSystemDefault()
+
+                getChallengeDayEnd(getChallengeDay(fakeBackend.clock.now(), timeZone), timeZone)
+            }
+            .distinctUntilChanged()
 
     override fun observeMyChallenges(): Flow<KResult<List<Challenge>>> = observe { accountId, challenges ->
         KResult.Success(

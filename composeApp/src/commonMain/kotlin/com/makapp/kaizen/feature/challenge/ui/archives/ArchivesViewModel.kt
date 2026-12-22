@@ -38,10 +38,7 @@ internal data class ArchivesUiState(
 
 @Immutable
 internal sealed interface ArchivesContentState {
-    data object Loading : ArchivesContentState
-
-    /** The first load failed: only the message of the failure shows. */
-    data object Unavailable : ArchivesContentState
+    data object Placeholder : ArchivesContentState
 
     data object Empty : ArchivesContentState
 

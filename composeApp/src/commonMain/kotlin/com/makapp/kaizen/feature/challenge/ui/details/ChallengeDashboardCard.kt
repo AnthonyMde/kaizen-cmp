@@ -107,7 +107,7 @@ internal fun ChallengeDashboardCard(
         DayArc(
             dayNumber = state.dayNumber,
             dayUnit = state.dayUnit.asString(),
-            progress = state.progress,
+            progress = state.yearProgress,
         )
         Button(
             onClick = { onAction(ChallengeDetailsAction.StatusClicked) },
@@ -255,7 +255,7 @@ private fun ChallengeDashboardCardPreview() {
                 startDate = "12/03/2026",
                 dayNumber = 45,
                 dayUnit = UiText.Raw("days"),
-                progress = 0.12f,
+                yearProgress = 0.12f,
                 lives = LivesState(icon = LivesIcon.HeartPlus, count = "2/3", isClickable = true),
                 statusLabel = UiText.Raw("Ongoing"),
                 isStatusMuted = false,
@@ -276,7 +276,7 @@ private fun ChallengeDashboardCardTrueKaizenPreview() {
                 startDate = "17/08/2026",
                 dayNumber = 128,
                 dayUnit = UiText.Raw("days"),
-                progress = 0.35f,
+                yearProgress = 0.35f,
                 lives = null,
                 statusLabel = UiText.Raw("Ongoing"),
                 isStatusMuted = false,
