@@ -19,9 +19,12 @@ import com.makapp.kaizen.feature.challenge.domain.Challenge
 import com.makapp.kaizen.feature.challenge.domain.ChallengesRepository
 import com.makapp.kaizen.feature.createchallenge.ui.EditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.EditNotice
+import com.makapp.kaizen.feature.createchallenge.ui.LeaveStep
 import com.makapp.kaizen.feature.createchallenge.ui.LivesAction
 import com.makapp.kaizen.feature.createchallenge.ui.LivesState
+import com.makapp.kaizen.feature.createchallenge.ui.getEditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.getUpdatedMaxLives
+import com.makapp.kaizen.feature.createchallenge.ui.hasUnsavedInfos
 import com.makapp.kaizen.feature.createchallenge.ui.isNameMissing
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -50,6 +53,7 @@ internal class EditInfosViewModel(
 
     // What the challenge had when the form was filled, so that a restored form knows it even offline.
     // Were lives added on another device since, the backend refuses fewer.
+    private val initialName = savedStateHandle.getMutableStateFlow("initialName", "")
     private val initialLives = savedStateHandle.getMutableStateFlow("initialLives", 0)
     private val pickedLives = savedStateHandle.getMutableStateFlow("pickedLives", 0)
     private val isFormFilled = savedStateHandle.getMutableStateFlow("isFormFilled", false)
@@ -61,18 +65,28 @@ internal class EditInfosViewModel(
 
     private val viewModelState = MutableStateFlow(EditInfosViewModelState())
 
+    private val hasChanges: Boolean
+        get() = hasUnsavedInfos(
+            status = getEditFormStatus(challenge.value, isFormFilled.value),
+            name = nameField.text,
+            initialName = initialName.value,
+            pickedLives = pickedLives.value,
+            initialLives = initialLives.value,
+        )
+
     val uiState: StateFlow<EditInfosUiState> = combine(
         viewModelState,
-        combine(challenge, isFormFilled, ::Pair),
+        combine(challenge, isFormFilled, initialName, ::Triple),
         snapshotFlow { nameField.text.toString() },
         initialLives,
         pickedLives,
-    ) { viewModelState, (challenge, isFormFilled), name, initialLives, pickedLives ->
+    ) { viewModelState, (challenge, isFormFilled, initialName), name, initialLives, pickedLives ->
         uiStateConverter.toUiState(
             viewModelState = viewModelState,
             challenge = challenge,
             isFormFilled = isFormFilled,
             name = name,
+            initialName = initialName,
             initialLives = initialLives,
             pickedLives = pickedLives,
         )
@@ -83,6 +97,7 @@ internal class EditInfosViewModel(
             challenge = challenge.value,
             isFormFilled = isFormFilled.value,
             name = nameField.text.toString(),
+            initialName = initialName.value,
             initialLives = initialLives.value,
             pickedLives = pickedLives.value,
         ),
@@ -108,6 +123,9 @@ internal class EditInfosViewModel(
             EditInfosAction.FirstLifeConfirmed -> save()
             EditInfosAction.FirstLifeDismissed -> closeFirstLifeConfirmation()
             EditInfosAction.BackClicked -> leave()
+            EditInfosAction.DiscardConfirmed -> discardChanges()
+            EditInfosAction.DiscardDismissed ->
+                viewModelState.update { it.copy(leaveStep = LeaveStep.Editing) }
         }
     }
 
@@ -115,6 +133,7 @@ internal class EditInfosViewModel(
         val challenge = challenge.mapNotNull { it.value }.first()
 
         nameField.setTextAndPlaceCursorAtEnd(challenge.name)
+        initialName.value = challenge.name
         initialLives.value = challenge.maxLives
         pickedLives.value = challenge.maxLives
         isFormFilled.value = true
@@ -184,6 +203,18 @@ internal class EditInfosViewModel(
         // A failure would be lost with the screen.
         if (viewModelState.value.isSubmitting) return
 
+        if (hasChanges) {
+            viewModelState.update { it.copy(leaveStep = LeaveStep.ConfirmationAsked) }
+        } else {
+            _events.trySend(EditInfosEvent.StepLeft)
+        }
+    }
+
+    private fun discardChanges() {
+        // A second tap on the dialog would close the screen below too.
+        if (viewModelState.value.leaveStep != LeaveStep.ConfirmationAsked) return
+
+        viewModelState.update { it.copy(leaveStep = LeaveStep.Leaving) }
         _events.trySend(EditInfosEvent.StepLeft)
     }
 }
@@ -192,6 +223,7 @@ internal data class EditInfosViewModelState(
     val isNameErrorShown: Boolean = false,
     val isSubmitting: Boolean = false,
     val firstLifeConfirmation: FirstLifeConfirmation? = null,
+    val leaveStep: LeaveStep = LeaveStep.Editing,
 )
 
 internal data class FirstLifeConfirmation(val error: KError? = null)
@@ -207,6 +239,8 @@ internal data class EditInfosUiState(
     val isFormEnabled: Boolean,
     val isSubmitting: Boolean,
     val firstLifeConfirmation: FirstLifeConfirmationState?,
+    val shouldHandleBack: Boolean,
+    val isDiscardDialogShown: Boolean,
 )
 
 @Immutable
@@ -218,6 +252,8 @@ internal sealed interface EditInfosAction {
     data object FirstLifeConfirmed : EditInfosAction
     data object FirstLifeDismissed : EditInfosAction
     data object BackClicked : EditInfosAction
+    data object DiscardConfirmed : EditInfosAction
+    data object DiscardDismissed : EditInfosAction
 }
 
 internal sealed interface EditInfosEvent {

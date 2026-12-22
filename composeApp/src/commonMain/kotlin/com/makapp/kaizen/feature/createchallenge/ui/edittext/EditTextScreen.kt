@@ -12,6 +12,7 @@ import com.makapp.kaizen.core.designsystem.asString
 import com.makapp.kaizen.core.designsystem.component.LocalMessageHostState
 import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
+import com.makapp.kaizen.feature.createchallenge.ui.DiscardEditDialog
 import com.makapp.kaizen.feature.createchallenge.ui.EditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.EditLayout
 import com.makapp.kaizen.feature.createchallenge.ui.StepBackHandler
@@ -40,7 +41,7 @@ internal fun EditTextScreen(
         }
     }
     StepBackHandler(
-        isEnabled = state.isSubmitting,
+        isEnabled = state.shouldHandleBack,
         onBack = { viewModel.onAction(EditTextAction.BackClicked) },
     )
 
@@ -59,6 +60,12 @@ internal fun EditTextContent(
     onAction: (EditTextAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (state.isDiscardDialogShown) {
+        DiscardEditDialog(
+            onConfirmClick = { onAction(EditTextAction.DiscardConfirmed) },
+            onDismiss = { onAction(EditTextAction.DiscardDismissed) },
+        )
+    }
     EditLayout(
         title = state.title.asString(),
         status = state.status,
@@ -90,6 +97,8 @@ private fun EditTextContentPreview() {
                 notice = null,
                 isFormEnabled = true,
                 isSubmitting = false,
+                shouldHandleBack = false,
+                isDiscardDialogShown = false,
             ),
             textField = TextFieldState("I read at least one page."),
             onAction = {},

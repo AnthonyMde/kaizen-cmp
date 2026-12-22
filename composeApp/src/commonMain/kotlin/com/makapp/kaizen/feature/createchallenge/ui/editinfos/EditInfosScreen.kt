@@ -16,6 +16,7 @@ import com.makapp.kaizen.core.designsystem.component.ConfirmationModal
 import com.makapp.kaizen.core.designsystem.component.LocalMessageHostState
 import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
+import com.makapp.kaizen.feature.createchallenge.ui.DiscardEditDialog
 import com.makapp.kaizen.feature.createchallenge.ui.EditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.EditLayout
 import com.makapp.kaizen.feature.createchallenge.ui.InfosForm
@@ -54,7 +55,7 @@ internal fun EditInfosScreen(
         }
     }
     StepBackHandler(
-        isEnabled = state.isSubmitting,
+        isEnabled = state.shouldHandleBack,
         onBack = { viewModel.onAction(EditInfosAction.BackClicked) },
     )
 
@@ -75,6 +76,12 @@ internal fun EditInfosContent(
     modifier: Modifier = Modifier,
     scrollState: ScrollState = rememberScrollState(),
 ) {
+    if (state.isDiscardDialogShown) {
+        DiscardEditDialog(
+            onConfirmClick = { onAction(EditInfosAction.DiscardConfirmed) },
+            onDismiss = { onAction(EditInfosAction.DiscardDismissed) },
+        )
+    }
     if (state.firstLifeConfirmation != null) {
         ConfirmationModal(
             title = stringResource(Res.string.feature_createchallenge_first_life_title),
@@ -119,6 +126,8 @@ private fun EditInfosContentTrueKaizenPreview() {
                 isFormEnabled = true,
                 isSubmitting = false,
                 firstLifeConfirmation = null,
+                shouldHandleBack = false,
+                isDiscardDialogShown = false,
             ),
             nameField = TextFieldState("Reading"),
             onAction = {},
@@ -146,6 +155,8 @@ private fun EditInfosContentWithLivesPreview() {
                 isFormEnabled = true,
                 isSubmitting = false,
                 firstLifeConfirmation = null,
+                shouldHandleBack = false,
+                isDiscardDialogShown = false,
             ),
             nameField = TextFieldState("Reading"),
             onAction = {},

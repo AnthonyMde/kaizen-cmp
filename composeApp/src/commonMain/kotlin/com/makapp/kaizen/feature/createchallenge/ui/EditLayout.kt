@@ -15,6 +15,7 @@ import com.makapp.kaizen.core.common.CommonError
 import com.makapp.kaizen.core.common.Observed
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.asString
+import com.makapp.kaizen.core.designsystem.component.ConfirmationModal
 import com.makapp.kaizen.core.designsystem.component.FormErrorText
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
@@ -22,10 +23,15 @@ import com.makapp.kaizen.feature.challenge.domain.Challenge
 import com.makapp.kaizen.feature.challenge.domain.ChallengeError
 import com.makapp.kaizen.feature.challenge.domain.ChallengeStatus
 import kaizen.composeapp.generated.resources.Res
+import kaizen.composeapp.generated.resources.feature_createchallenge_discard_button
+import kaizen.composeapp.generated.resources.feature_createchallenge_discard_subtitle
+import kaizen.composeapp.generated.resources.feature_createchallenge_discard_title
 import kaizen.composeapp.generated.resources.feature_createchallenge_save_button
 import org.jetbrains.compose.resources.stringResource
 
 internal enum class EditFormStatus { Loading, Editable, Ended, Deleted }
+
+internal enum class LeaveStep { Editing, ConfirmationAsked, Leaving }
 
 @Immutable
 internal sealed interface EditNotice {
@@ -46,6 +52,40 @@ internal fun getEditFormStatus(
     else -> EditFormStatus.Editable
 }
 
+// Compared as they would be stored, trimmed. Once nothing can be saved, leaving loses nothing.
+internal fun hasUnsavedInfos(
+    status: EditFormStatus,
+    name: CharSequence,
+    initialName: String,
+    pickedLives: Int,
+    initialLives: Int,
+): Boolean {
+    if (status != EditFormStatus.Editable) return false
+
+    val isNameChanged = name.trim() != initialName.trim()
+    val isLivesChanged = pickedLives != initialLives
+
+    return isNameChanged || isLivesChanged
+}
+
+internal fun hasUnsavedText(
+    status: EditFormStatus,
+    text: CharSequence,
+    initialText: String,
+): Boolean = status == EditFormStatus.Editable && text.trim() != initialText.trim()
+
+internal fun shouldHandleBack(
+    isSubmitting: Boolean,
+    leaveStep: LeaveStep,
+    hasChanges: Boolean,
+): Boolean = when {
+    // A failure would be lost with the screen.
+    isSubmitting -> true
+    // A back during the exit transition would be caught by the leaving screen.
+    leaveStep == LeaveStep.Leaving -> false
+    else -> hasChanges
+}
+
 internal fun getEditNotice(challenge: Observed<Challenge>): EditNotice? = when {
     challenge.error == CommonError.NetworkUnreachable -> EditNotice.Offline
     challenge.error != null -> EditNotice.Failed(challenge.error.toEditErrorText())
@@ -57,6 +97,20 @@ internal fun getEditNotice(challenge: Observed<Challenge>): EditNotice? = when {
 private fun ChallengeStatus?.hasEnded(): Boolean = when (this) {
     null, is ChallengeStatus.Ongoing, ChallengeStatus.Paused -> false
     ChallengeStatus.Failed, ChallengeStatus.Completed, ChallengeStatus.GivenUp -> true
+}
+
+@Composable
+internal fun DiscardEditDialog(
+    onConfirmClick: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    ConfirmationModal(
+        title = stringResource(Res.string.feature_createchallenge_discard_title),
+        subtitle = stringResource(Res.string.feature_createchallenge_discard_subtitle),
+        confirmLabel = stringResource(Res.string.feature_createchallenge_discard_button),
+        onConfirmClick = onConfirmClick,
+        onDismiss = onDismiss,
+    )
 }
 
 /** One step of the creation, on a challenge that exists: [form] shows once it is loaded. */
