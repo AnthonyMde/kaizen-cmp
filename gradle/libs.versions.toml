@@ -5,9 +5,9 @@ agp = "9.4.1"
 # Floor set by Compose 1.12 and navigation-compose 2.10 (their AAR metadata).
 android-compileSdk = "37"
 android-minSdk = "26"
-# Not 36 yet: it turns on Android 16 behaviors (portrait lock ignored on large screens,
-# predictive back), out of a toolchain-only change. Play requires 36 for updates.
-android-targetSdk = "35"
+# Play's floor for updates. From 36 on, Android ignores the manifest's portrait lock on large
+# screens (sw >= 600dp): every screen must hold in landscape there.
+android-targetSdk = "36"
 androidx-activityCompose = "1.13.0"
 androidx-lifecycle = "2.11.0"
 compose-multiplatform = "1.12.2"
