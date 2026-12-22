@@ -18,6 +18,8 @@ compose-icons = "1.7.3"
 # The version the JetBrains navigation3-ui depends on: bump the two together.
 androidx-navigation3 = "1.2.0"
 jetbrains-navigation3 = "1.2.0"
+# The version jetbrains-navigation3 resolves (screens intercepting back): bump the two together.
+jetbrains-navigationevent = "1.1.0"
 kotlin = "2.4.21"
 kotlinx-serialization = "1.12.0"
 kotlinx-collections-immutable = "0.5.2"
@@ -60,6 +62,7 @@ navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", ver
 navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "jetbrains-navigation3" }
 lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
 lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "jetbrains-navigationevent" }
 lifecycle-viewmodel-navigation3 = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "androidx-lifecycle" }
 lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 

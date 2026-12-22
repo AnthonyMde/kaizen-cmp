@@ -58,7 +58,8 @@ only says why they hold. **Never settle an open point in passing: raise it.**
 ## Open points
 
 - **Backend**: Firebase leaves after the front rewrite; what replaces it is open, sign-in included.
-  The repository interfaces written for the front are its specification.
+  The repository interfaces written for the front are its specification. One gap to close then:
+  `createChallenge` needs an id chosen by the app, or a retry after a timeout creates a second one.
 - **Offline cache**: Room was the legacy one. What to store and how to sync it depends on the next
   backend, so the new code has no local database until then.
 - **Kaizen charter**: every Material 3 color, shape and typography value, and the dark theme,

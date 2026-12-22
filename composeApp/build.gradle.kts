@@ -51,6 +51,7 @@ kotlin {
             implementation(libs.compose.icons)
             implementation(libs.navigation3.runtime)
             implementation(libs.navigation3.ui)
+            implementation(libs.navigationevent.compose)
 
             implementation(libs.lifecycle.viewmodel)
             implementation(libs.lifecycle.viewmodel.compose)
