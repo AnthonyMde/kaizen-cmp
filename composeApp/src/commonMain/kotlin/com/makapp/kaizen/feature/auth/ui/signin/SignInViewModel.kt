@@ -62,9 +62,10 @@ internal class SignInViewModel(
     private val _events = Channel<SignInEvent>(Channel.BUFFERED)
     val events: Flow<SignInEvent> = _events.receiveAsFlow()
 
-    init {
-        // This screen starts the flow: without this, the next person to sign in on this device
-        // finds the email of the previous one.
+    // Sign-in is the root of the flow: leaving it ends the draft, or the next person to sign in on
+    // this device finds the email of the previous one. Not cleared as soon as the sign-in succeeds:
+    // the password manager still has to read the field to save it.
+    override fun onCleared() {
         emailField.clearText()
     }
 
@@ -73,8 +74,7 @@ internal class SignInViewModel(
             SignInAction.SubmitClicked -> signIn()
             SignInAction.ForgotPasswordClicked -> openPasswordReset()
             SignInAction.PasswordResetConfirmed -> sendPasswordResetEmail()
-            SignInAction.PasswordResetDismissed ->
-                viewModelState.update { it.copy(passwordReset = null) }
+            SignInAction.PasswordResetDismissed -> closePasswordReset()
             SignInAction.SignUpClicked -> Unit
         }
     }
@@ -112,6 +112,15 @@ internal class SignInViewModel(
         viewModelState.update { it.copy(passwordReset = PasswordReset.Form()) }
     }
 
+    private fun closePasswordReset() {
+        val form = viewModelState.value.passwordReset as? PasswordReset.Form
+
+        // The answer to a request in progress would open the dialog again.
+        if (form?.isSending == true) return
+
+        viewModelState.update { it.copy(passwordReset = null) }
+    }
+
     private fun sendPasswordResetEmail() {
         val email = passwordResetEmail
         val form = viewModelState.value.passwordReset as? PasswordReset.Form
@@ -137,7 +146,6 @@ internal class SignInViewModel(
     }
 }
 
-/** @property refusedCredentials what the backend refused: the error leaves once they change. */
 internal data class SignInViewModelState(
     val areFormErrorsShown: Boolean = false,
     val isSubmitting: Boolean = false,

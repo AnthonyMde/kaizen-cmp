@@ -48,6 +48,7 @@ fun PasswordTextField(
     error: String?,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
+    isEnabled: Boolean = true,
     isNewPassword: Boolean = false,
     rule: String? = null,
 ) {
@@ -62,6 +63,7 @@ fun PasswordTextField(
                     contentType =
                         if (isNewPassword) ContentType.NewPassword else ContentType.Password
                 },
+            enabled = isEnabled,
             label = {
                 Text(
                     text = label,

@@ -67,7 +67,7 @@ internal class InMemoryAccounts {
     )
 }
 
-/** @property isEmailVerificationPending what the app knows, late on the account's own state. */
+/** @property isEmailVerificationPending what the app knows since its last refresh. */
 internal data class InMemoryAccountsState(
     val accounts: Map<String, InMemoryAccount>,
     val session: Session = Session.SignedOut(),

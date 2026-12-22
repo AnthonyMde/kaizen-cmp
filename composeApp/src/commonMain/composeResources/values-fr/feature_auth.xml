@@ -20,7 +20,7 @@
     <string name="feature_auth_sign_up_title">Crée ton compte</string>
     <string name="feature_auth_sign_up_password_rule">Au moins %1$d caractères.</string>
     <string name="feature_auth_sign_up_password_too_short_error">Ton mot de passe doit contenir au moins %1$d caractères.</string>
-    <string name="feature_auth_sign_up_email_already_used_error">Un compte utilise déjà cet email. Connecte-toi plutôt.</string>
+    <string name="feature_auth_sign_up_email_already_used_error">Un compte utilise déjà cet e-mail. Connecte-toi plutôt.</string>
     <string name="feature_auth_sign_up_button">Créer mon compte</string>
     <string name="feature_auth_sign_up_legal_notice">En créant ton compte, tu acceptes les %1$s et la %2$s.</string>
     <string name="feature_auth_sign_up_legal_notice_terms">conditions d’utilisation</string>
@@ -34,7 +34,7 @@
     <string name="feature_auth_create_profile_username_empty_error">Le pseudo ne doit pas être vide.</string>
     <string name="feature_auth_create_profile_username_too_long_error">Le pseudo doit contenir entre 1 et %1$d caractères.</string>
     <string name="feature_auth_create_profile_username_forbidden_character_error">Seuls les lettres, les chiffres, "_" et "." sont autorisés.</string>
-    <string name="feature_auth_create_profile_username_doubled_separator_error">Les caractères "_" et "." ne peuvent pas être doublés.</string>
+    <string name="feature_auth_create_profile_username_doubled_separator_error">Les caractères "_" et "." ne peuvent pas se suivre.</string>
     <string name="feature_auth_create_profile_username_separator_at_end_error">Les caractères "_" et "." ne peuvent pas être au début ou à la fin.</string>
     <string name="feature_auth_create_profile_display_name_label">Nom d’affichage</string>
     <string name="feature_auth_create_profile_display_name_support">Ce que les autres verront (optionnel).</string>

@@ -34,6 +34,7 @@ fun AvatarGrid(
     selectedIndex: Int,
     onAvatarClick: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
+    isEnabled: Boolean = true,
 ) {
     Column(
         modifier = modifier,
@@ -63,6 +64,7 @@ fun AvatarGrid(
                 AvatarChoice(
                     avatar = avatar,
                     isSelected = index == selectedIndex,
+                    isEnabled = isEnabled,
                     onClick = { onAvatarClick(index) },
                 )
             }
@@ -74,6 +76,7 @@ fun AvatarGrid(
 private fun AvatarChoice(
     avatar: Avatar,
     isSelected: Boolean,
+    isEnabled: Boolean,
     onClick: () -> Unit,
 ) {
     Box(
@@ -81,6 +84,7 @@ private fun AvatarChoice(
             .clip(CircleShape)
             .selectable(
                 selected = isSelected,
+                enabled = isEnabled,
                 role = Role.RadioButton,
                 onClick = onClick,
             ),

@@ -124,7 +124,6 @@ internal class CreateProfileViewModel(
     }
 }
 
-/** @property takenUsername what the backend refused: the error leaves once the username changes. */
 internal data class CreateProfileViewModelState(
     val areFormErrorsShown: Boolean = false,
     val isSubmitting: Boolean = false,

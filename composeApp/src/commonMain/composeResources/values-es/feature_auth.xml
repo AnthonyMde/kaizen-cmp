@@ -34,7 +34,7 @@
     <string name="feature_auth_create_profile_username_empty_error">El nombre de usuario no debe estar vacío.</string>
     <string name="feature_auth_create_profile_username_too_long_error">El nombre de usuario debe tener entre 1 y %1$d caracteres.</string>
     <string name="feature_auth_create_profile_username_forbidden_character_error">Solo se permiten letras, números, "_" y ".".</string>
-    <string name="feature_auth_create_profile_username_doubled_separator_error">Los caracteres "_" y "." no pueden repetirse.</string>
+    <string name="feature_auth_create_profile_username_doubled_separator_error">Los caracteres "_" y "." no pueden ir seguidos.</string>
     <string name="feature_auth_create_profile_username_separator_at_end_error">Los caracteres "_" y "." no pueden estar al inicio ni al final.</string>
     <string name="feature_auth_create_profile_display_name_label">Nombre visible</string>
     <string name="feature_auth_create_profile_display_name_support">Lo que los demás verán (opcional).</string>

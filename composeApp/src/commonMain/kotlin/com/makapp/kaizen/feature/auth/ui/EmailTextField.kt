@@ -37,6 +37,7 @@ internal fun EmailTextField(
     error: UiText?,
     imeAction: ImeAction,
     modifier: Modifier = Modifier,
+    isEnabled: Boolean = true,
     onKeyboardAction: KeyboardActionHandler? = null,
 ) {
     Column(modifier = modifier) {
@@ -45,6 +46,7 @@ internal fun EmailTextField(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { contentType = ContentType.Username + ContentType.EmailAddress },
+            enabled = isEnabled,
             label = {
                 Text(
                     text = stringResource(Res.string.feature_auth_email_label),

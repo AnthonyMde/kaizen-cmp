@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -99,6 +100,7 @@ internal fun SignInContent(
             state = emailField,
             error = state.emailError,
             imeAction = ImeAction.Next,
+            isEnabled = !state.isSubmitting,
         )
         Spacer(Modifier.height(4.dp))
         PasswordTextField(
@@ -107,14 +109,18 @@ internal fun SignInContent(
             placeholder = stringResource(Res.string.feature_auth_password_placeholder),
             error = state.passwordError?.asString(),
             onDone = submit,
+            isEnabled = !state.isSubmitting,
         )
         TextButton(
             onClick = { onAction(SignInAction.ForgotPasswordClicked) },
             modifier = Modifier.align(Alignment.End),
+            enabled = !state.isSubmitting,
+            colors = ButtonDefaults.textButtonColors(
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ),
         ) {
             Text(
                 text = stringResource(Res.string.feature_auth_sign_in_forgot_password_button),
-                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.labelSmall,

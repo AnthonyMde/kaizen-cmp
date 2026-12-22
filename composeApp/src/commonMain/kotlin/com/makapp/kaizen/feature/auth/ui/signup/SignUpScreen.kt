@@ -111,6 +111,7 @@ internal fun SignUpContent(
             state = emailField,
             error = state.emailError,
             imeAction = ImeAction.Next,
+            isEnabled = !state.isSubmitting,
         )
         Spacer(Modifier.height(4.dp))
         PasswordTextField(
@@ -119,6 +120,7 @@ internal fun SignUpContent(
             placeholder = stringResource(Res.string.feature_auth_password_placeholder),
             error = state.passwordError?.asString(),
             onDone = submit,
+            isEnabled = !state.isSubmitting,
             isNewPassword = true,
             rule = state.passwordRule.asString(),
         )

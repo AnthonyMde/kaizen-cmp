@@ -145,6 +145,7 @@ internal fun CreateProfileContent(
                 label = stringResource(Res.string.feature_auth_create_profile_username_label),
                 support = stringResource(Res.string.feature_auth_create_profile_username_support),
                 error = state.usernameError,
+                isEnabled = !state.isSubmitting,
                 keyboardOptions = KeyboardOptions(
                     autoCorrectEnabled = false,
                     imeAction = ImeAction.Next,
@@ -159,6 +160,7 @@ internal fun CreateProfileContent(
                     Res.string.feature_auth_create_profile_display_name_support,
                 ),
                 error = state.displayNameError,
+                isEnabled = !state.isSubmitting,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
                     imeAction = ImeAction.Done,
@@ -173,6 +175,7 @@ internal fun CreateProfileContent(
             AvatarGrid(
                 selectedIndex = state.avatarIndex,
                 onAvatarClick = { onAction(CreateProfileAction.AvatarClicked(it)) },
+                isEnabled = !state.isSubmitting,
             )
         }
         SubmitButton(
@@ -212,12 +215,14 @@ private fun ProfileTextField(
     label: String,
     support: String,
     error: UiText?,
+    isEnabled: Boolean,
     keyboardOptions: KeyboardOptions,
     inputTransformation: InputTransformation? = null,
 ) {
     TextField(
         state = state,
         modifier = Modifier.fillMaxWidth(),
+        enabled = isEnabled,
         label = {
             Text(
                 text = label,

@@ -80,6 +80,7 @@ private fun PasswordResetFormDialog(
             state = emailField,
             error = state.emailError,
             imeAction = ImeAction.Done,
+            isEnabled = !state.isSending,
             onKeyboardAction = {
                 keyboard?.hide()
                 onAction(SignInAction.PasswordResetConfirmed)

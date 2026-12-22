@@ -97,7 +97,6 @@ internal class SignUpViewModel(
     }
 }
 
-/** @property alreadyUsedEmail what the backend refused: the error leaves once the email changes. */
 internal data class SignUpViewModelState(
     val areFormErrorsShown: Boolean = false,
     val isSubmitting: Boolean = false,
