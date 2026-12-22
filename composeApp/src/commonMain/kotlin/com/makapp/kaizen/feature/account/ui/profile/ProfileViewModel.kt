@@ -133,18 +133,20 @@ internal class ProfileViewModel(
             )
 
             viewModelState.update { it.copy(isSaving = false) }
-            when (result) {
-                is KResult.Success -> {
-                    // Asked while saving, the question has no object any more.
-                    closeDiscardDialog()
-                    _events.send(uiStateConverter.savedEvent)
-                }
-                is KResult.Failure -> _events.send(uiStateConverter.toErrorEvent(result.error))
+            val event = when (result) {
+                is KResult.Success -> uiStateConverter.savedEvent
+                is KResult.Failure -> uiStateConverter.toErrorEvent(result.error)
             }
+
+            _events.send(event)
         }
     }
 
     private fun leave() {
+        // The change is sent and will complete: nothing to discard, and a failure would be lost with
+        // the screen.
+        if (viewModelState.value.isSaving) return
+
         if (hasChanges) {
             viewModelState.update { it.copy(leaveStep = LeaveStep.ConfirmationAsked) }
         } else {
