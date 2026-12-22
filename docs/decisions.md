@@ -47,8 +47,8 @@ only says why they hold. **Never settle an open point in passing: raise it.**
 - **Tests only pin a trap**: the app is small and changes are verified by the procedure in
   `CLAUDE.md`. The challenge rules qualify, since a mistake there costs a user their year without
   anything showing on screen.
-- **No storage library yet**: nothing is persisted. DataStore is the choice once something needs
-  storing.
+- **Koin stays, and there is no storage library yet**: nothing is persisted. DataStore is the
+  choice once something needs storing.
 
 ## Open points
 

@@ -16,8 +16,8 @@ This project is both a tool to put a deep change in your life and a great way to
 - **Account creation**: choose a unique username and an avatar, and start your journey.
 - **Friends**: send and accept friend requests, and follow your favorites' challenges from the home
   screen.
-- **Yearly challenges**: set up a challenge for 365 days, with no day off, or with up to 12 lives for
-  the days you miss.
+- **Yearly challenges**: set up a challenge for 365 days, without missing a day or with up to 12
+  lives, and pause it when you need to.
 - **Daily tracking**: check your day, and see whether your friends checked theirs. A day you only
   forgot to check can still be caught up the next day.
 - **Archives**: keep the history of the challenges you finished, failed or gave up.
@@ -46,7 +46,7 @@ This project is both a tool to put a deep change in your life and a great way to
 
 One shared module, `composeApp/`, organized by feature:
 
-- `feature/<name>/`: `domain/` (models, repository interfaces, use cases), `data/`
+- `feature/<name>/`: `domain/` (models, repository interfaces), `data/`
   (implementations), `ui/` (Compose screens and ViewModels, unidirectional data flow) and `di/`.
 - `core/`: what features share (result and error types, design system, navigation, fake backend).
 - `app/`: the entry point that assembles the features.

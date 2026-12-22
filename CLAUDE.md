@@ -24,7 +24,8 @@ point in `iosApp/`.
 
 - **The app runs on an in-memory backend**: each repository interface is implemented by a fake
   (`InMemoryXRepository`, in the feature's `data/`), so `develop` can't be published until the next
-  backend exists. `main` still holds the published app, on Firebase (tag `legacy-firebase`).
+  backend exists. `main` holds the published app, on Firebase; the tag `legacy-firebase` is the last
+  Firebase state of `develop`, after the toolchain upgrade.
 - **`functions/` is frozen**: these Cloud Functions, with `firebase.json`, are the backend of the
   published app, not of this one. A domain model or `KError` never mirrors a Firebase shape: these
   contracts are the specification of the next backend.

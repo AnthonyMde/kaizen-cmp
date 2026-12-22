@@ -20,8 +20,9 @@ composeApp/kaizen-release-key.jks
 kaizen-release-key.jks
 keystore.properties
 androidApp/release/
-# No build reads them any more, but the published app (`main`) does and they stay on the machines
-# that switch between both: keep them out of commits.
+# No build of `develop` reads these, but `main` and `legacy-firebase` do, and they stay on the
+# machines that switch between them: keep them out of commits.
 androidApp/google-services.json
+composeApp/google-services.json
 iosApp/iosApp/GoogleService-Info.plist
 .claude/worktrees/
