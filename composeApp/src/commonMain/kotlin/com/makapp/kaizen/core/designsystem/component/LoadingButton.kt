@@ -43,7 +43,7 @@ fun LoadingButton(
                 text = label,
                 modifier = if (shouldShrinkToText) Modifier else Modifier.weight(1f),
                 textAlign = TextAlign.Center,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (isLoading) {

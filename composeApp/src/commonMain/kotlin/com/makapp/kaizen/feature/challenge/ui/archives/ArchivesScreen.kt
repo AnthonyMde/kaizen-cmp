@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -33,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -177,7 +180,10 @@ private fun ArchivedChallengeRow(
         ArchivedEnd.Failed -> MaterialTheme.colorScheme.outlineVariant
     }
 
-    Row(
+    // Narrower than this, the name no longer shows whole in two lines.
+    val nameMinWidth = 110.dp * LocalDensity.current.fontScale
+
+    FlowRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
@@ -194,10 +200,13 @@ private fun ArchivedChallengeRow(
             .heightIn(min = 64.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Column(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .widthIn(min = nameMinWidth),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
@@ -217,30 +226,36 @@ private fun ArchivedChallengeRow(
                 )
             }
         }
-        Text(
-            text = state.dayReached.asString(),
-            color = textColor,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        if (isFailed) {
-            Image(
-                painter = painterResource(Res.drawable.challenge_failed_stamp),
-                contentDescription = state.endLabel.asString(),
-                modifier = Modifier
-                    .width(72.dp)
-                    .height(22.dp),
-            )
-        } else {
+        // Together, so that both go under a name which needs the whole width.
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
-                text = state.endLabel.asString(),
+                text = state.dayReached.asString(),
                 color = textColor,
+                fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.bodyMedium,
             )
+            if (isFailed) {
+                Image(
+                    painter = painterResource(Res.drawable.challenge_failed_stamp),
+                    contentDescription = state.endLabel.asString(),
+                    modifier = Modifier
+                        .width(72.dp)
+                        .height(22.dp),
+                )
+            } else {
+                Text(
+                    text = state.endLabel.asString(),
+                    color = textColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
         }
     }
 }
