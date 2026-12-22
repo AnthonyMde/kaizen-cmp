@@ -20,6 +20,7 @@
     <string name="feature_account_delete_dialog_password_placeholder">Your password</string>
     <string name="feature_account_delete_dialog_password_empty_error">Password field should not be empty.</string>
     <string name="feature_account_delete_dialog_wrong_password_error">Wrong password.</string>
+    <string name="feature_account_delete_dialog_error">Something went wrong during deletion. Please, retry or contact support.</string>
     <string name="feature_account_delete_dialog_button">Delete (permanent)</string>
     <string name="feature_account_profile_title">My profile</string>
     <string name="feature_account_profile_username_fixed">Your username cannot be changed.</string>

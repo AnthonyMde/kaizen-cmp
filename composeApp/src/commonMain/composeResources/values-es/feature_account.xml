@@ -20,6 +20,7 @@
     <string name="feature_account_delete_dialog_password_placeholder">Tu contraseña</string>
     <string name="feature_account_delete_dialog_password_empty_error">El campo de contraseña no puede estar vacío.</string>
     <string name="feature_account_delete_dialog_wrong_password_error">Contraseña incorrecta.</string>
+    <string name="feature_account_delete_dialog_error">Se produjo un error durante la eliminación. Intenta de nuevo o contacta al soporte.</string>
     <string name="feature_account_delete_dialog_button">Eliminar (irreversible)</string>
     <string name="feature_account_profile_title">Mi perfil</string>
     <string name="feature_account_profile_username_fixed">Tu nombre de usuario no se puede cambiar.</string>

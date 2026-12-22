@@ -66,6 +66,7 @@ internal class AccountViewModel(
             AccountAction.DialogDismissed -> closeDialog()
             AccountAction.OpenLinkFailed ->
                 viewModelScope.launch { _events.send(uiStateConverter.openLinkFailedEvent) }
+            AccountAction.ContactClicked -> writeToUs()
             AccountAction.OpenEmailFailed ->
                 viewModelState.update { it.copy(isMailAppMissing = true) }
             AccountAction.BackClicked,
@@ -75,9 +76,14 @@ internal class AccountViewModel(
             AccountAction.ArchivesClicked,
             AccountAction.TermsClicked,
             AccountAction.PrivacyPolicyClicked,
-            AccountAction.ContactClicked,
             -> Unit
         }
+    }
+
+    private fun writeToUs() {
+        // A mail app may have been installed since the last try.
+        viewModelState.update { it.copy(isMailAppMissing = false) }
+        viewModelScope.launch { _events.send(AccountEvent.OpenEmail) }
     }
 
     private fun signOut() {
@@ -208,6 +214,8 @@ internal sealed interface AccountAction {
 
 internal sealed interface AccountEvent {
     data class ShowError(val message: UiText) : AccountEvent
+
+    data object OpenEmail : AccountEvent
 }
 
 // endregion

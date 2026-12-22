@@ -60,7 +60,7 @@ internal class ProfileViewModel(
     private val viewModelState = MutableStateFlow(ProfileViewModelState())
 
     private val hasChanges: Boolean
-        get() = hasProfileChanges(
+        get() = hasUnsavedChanges(
             profile = profile.value.value,
             isFormFilled = isFormFilled.value,
             displayName = displayName,
@@ -98,8 +98,7 @@ internal class ProfileViewModel(
             ProfileAction.SaveClicked -> save()
             ProfileAction.BackClicked -> leave()
             ProfileAction.DiscardConfirmed -> discardChanges()
-            ProfileAction.DiscardDismissed ->
-                viewModelState.update { it.copy(isDiscardDialogShown = false) }
+            ProfileAction.DiscardDismissed -> closeDiscardDialog()
         }
     }
 
@@ -137,7 +136,7 @@ internal class ProfileViewModel(
             when (result) {
                 is KResult.Success -> {
                     // Asked while saving, the question has no object any more.
-                    viewModelState.update { it.copy(isDiscardDialogShown = false) }
+                    closeDiscardDialog()
                     _events.send(uiStateConverter.savedEvent)
                 }
                 is KResult.Failure -> _events.send(uiStateConverter.toErrorEvent(result.error))
@@ -147,7 +146,7 @@ internal class ProfileViewModel(
 
     private fun leave() {
         if (hasChanges) {
-            viewModelState.update { it.copy(isDiscardDialogShown = true) }
+            viewModelState.update { it.copy(leaveStep = LeaveStep.ConfirmationAsked) }
         } else {
             close()
         }
@@ -155,10 +154,16 @@ internal class ProfileViewModel(
 
     private fun discardChanges() {
         // A second tap on the dialog would close the screen below too.
-        if (!viewModelState.value.isDiscardDialogShown) return
+        if (viewModelState.value.leaveStep != LeaveStep.ConfirmationAsked) return
 
-        viewModelState.update { it.copy(isDiscardDialogShown = false) }
+        viewModelState.update { it.copy(leaveStep = LeaveStep.Leaving) }
         close()
+    }
+
+    private fun closeDiscardDialog() {
+        if (viewModelState.value.leaveStep != LeaveStep.ConfirmationAsked) return
+
+        viewModelState.update { it.copy(leaveStep = LeaveStep.Editing) }
     }
 
     private fun close() {
@@ -169,8 +174,10 @@ internal class ProfileViewModel(
 internal data class ProfileViewModelState(
     val areFormErrorsShown: Boolean = false,
     val isSaving: Boolean = false,
-    val isDiscardDialogShown: Boolean = false,
+    val leaveStep: LeaveStep = LeaveStep.Editing,
 )
+
+internal enum class LeaveStep { Editing, ConfirmationAsked, Leaving }
 
 // region UiState, Action, Event
 
@@ -181,7 +188,8 @@ internal data class ProfileUiState(
     val loadError: UiText?,
     val displayNameError: UiText?,
     val isFormEnabled: Boolean,
-    val hasChanges: Boolean,
+    val isSaveEnabled: Boolean,
+    val shouldConfirmLeaving: Boolean,
     val isSaving: Boolean,
     val isDiscardDialogShown: Boolean,
 )

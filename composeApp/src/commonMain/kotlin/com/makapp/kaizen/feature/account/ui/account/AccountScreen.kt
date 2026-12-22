@@ -117,6 +117,9 @@ internal fun AccountScreen(
     viewModel.events.CollectAsEventWithLifecycle { event ->
         when (event) {
             is AccountEvent.ShowError -> messageHostState.show(event.message, MessageType.Error)
+            AccountEvent.OpenEmail -> openEmail(uriHandler, CONTACT_EMAIL) {
+                viewModel.onAction(AccountAction.OpenEmailFailed)
+            }
         }
     }
 
@@ -132,9 +135,6 @@ internal fun AccountScreen(
                 AccountAction.CreateChallengeClicked -> onCreateChallenge()
                 AccountAction.TermsClicked -> openLink(termsUrl)
                 AccountAction.PrivacyPolicyClicked -> openLink(privacyPolicyUrl)
-                AccountAction.ContactClicked -> openEmail(uriHandler, CONTACT_EMAIL) {
-                    viewModel.onAction(AccountAction.OpenEmailFailed)
-                }
                 else -> viewModel.onAction(action)
             }
         },
@@ -346,13 +346,9 @@ private fun AccountRows(
             icon = rememberVectorPainter(Icons.Default.Lock),
             onClick = { onAction(AccountAction.PrivacyPolicyClicked) },
         )
-        AccountRow(
-            title = stringResource(Res.string.feature_account_contact_row),
-            icon = rememberVectorPainter(Icons.Default.Email),
-            onClick = { onAction(AccountAction.ContactClicked) },
-        )
         if (mailAppMissingMessage != null) {
-            // Selectable: the address is to be copied elsewhere.
+            // Selectable: the address is to be copied elsewhere. Above the row just tapped: below
+            // it, the message could land out of sight.
             SelectionContainer {
                 // No `maxLines`: a cut address could not be written to.
                 Text(
@@ -362,6 +358,11 @@ private fun AccountRows(
                 )
             }
         }
+        AccountRow(
+            title = stringResource(Res.string.feature_account_contact_row),
+            icon = rememberVectorPainter(Icons.Default.Email),
+            onClick = { onAction(AccountAction.ContactClicked) },
+        )
     }
 }
 

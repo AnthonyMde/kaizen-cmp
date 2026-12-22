@@ -90,10 +90,11 @@ internal fun ProfileScreen(
     }
 
     // The system back and the iOS swipe ask as the arrow does. Only with changes to lose: enabled,
-    // it takes over the predictive back animation.
+    // it takes over the predictive back animation. Off once leaving is confirmed, or a back during
+    // the exit transition would be caught by the leaving screen.
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = state.hasChanges,
+        isBackEnabled = state.shouldConfirmLeaving,
         onBackCompleted = { viewModel.onAction(ProfileAction.BackClicked) },
     )
 
@@ -178,7 +179,7 @@ internal fun ProfileContent(
                 }
             }
             SaveButton(
-                hasChanges = state.hasChanges,
+                isEnabled = state.isSaveEnabled,
                 isSaving = state.isSaving,
                 onAction = onAction,
             )
@@ -231,7 +232,7 @@ private fun Identity(
 
 @Composable
 private fun SaveButton(
-    hasChanges: Boolean,
+    isEnabled: Boolean,
     isSaving: Boolean,
     onAction: (ProfileAction) -> Unit,
     modifier: Modifier = Modifier,
@@ -248,7 +249,7 @@ private fun SaveButton(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp, vertical = 16.dp),
-        isEnabled = hasChanges,
+        isEnabled = isEnabled,
     )
 }
 
@@ -269,7 +270,8 @@ private val PreviewState = ProfileUiState(
     loadError = null,
     displayNameError = null,
     isFormEnabled = true,
-    hasChanges = true,
+    isSaveEnabled = true,
+    shouldConfirmLeaving = true,
     isSaving = false,
     isDiscardDialogShown = false,
 )
@@ -295,7 +297,8 @@ private fun ProfileContentNoProfilePreview() {
                 identity = null,
                 loadError = UiText.Raw("Oops, a technical issue occurred."),
                 isFormEnabled = false,
-                hasChanges = false,
+                isSaveEnabled = false,
+                shouldConfirmLeaving = false,
             ),
             displayNameField = TextFieldState(),
             onAction = {},

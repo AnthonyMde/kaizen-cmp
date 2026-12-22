@@ -25,6 +25,12 @@ internal class ProfileUiStateConverter {
     ): ProfileUiState {
         val formErrors =
             if (viewModelState.areFormErrorsShown) getProfileFormErrors(displayName) else null
+        val hasChanges = hasUnsavedChanges(
+            profile = profile.value,
+            isFormFilled = isFormFilled,
+            displayName = displayName,
+            pickedAvatarIndex = pickedAvatarIndex,
+        )
 
         return ProfileUiState(
             identity = profile.value?.let {
@@ -47,14 +53,10 @@ internal class ProfileUiStateConverter {
                 null
             },
             isFormEnabled = isFormFilled && !viewModelState.isSaving,
-            hasChanges = hasProfileChanges(
-                profile = profile.value,
-                isFormFilled = isFormFilled,
-                displayName = displayName,
-                pickedAvatarIndex = pickedAvatarIndex,
-            ),
+            isSaveEnabled = profile.value != null && hasChanges,
+            shouldConfirmLeaving = viewModelState.leaveStep != LeaveStep.Leaving && hasChanges,
             isSaving = viewModelState.isSaving,
-            isDiscardDialogShown = viewModelState.isDiscardDialogShown,
+            isDiscardDialogShown = viewModelState.leaveStep == LeaveStep.ConfirmationAsked,
         )
     }
 

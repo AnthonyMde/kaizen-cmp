@@ -20,6 +20,7 @@
     <string name="feature_account_delete_dialog_password_placeholder">Ton mot de passe</string>
     <string name="feature_account_delete_dialog_password_empty_error">Le champ mot de passe ne doit pas être vide.</string>
     <string name="feature_account_delete_dialog_wrong_password_error">Mot de passe incorrect.</string>
+    <string name="feature_account_delete_dialog_error">Une erreur est survenue lors de la suppression. Réessaye ou contacte le support.</string>
     <string name="feature_account_delete_dialog_button">Supprimer (irréversible)</string>
     <string name="feature_account_profile_title">Mon profil</string>
     <string name="feature_account_profile_username_fixed">Ton pseudo ne peut pas être modifié.</string>

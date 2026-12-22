@@ -1,11 +1,13 @@
 package com.makapp.kaizen.feature.account.ui.account
 
 import com.makapp.kaizen.core.common.CommonError
+import com.makapp.kaizen.core.common.KError
 import com.makapp.kaizen.core.common.Observed
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.toUiText
 import com.makapp.kaizen.feature.auth.domain.Profile
 import kaizen.composeapp.generated.resources.Res
+import kaizen.composeapp.generated.resources.feature_account_delete_dialog_error
 import kaizen.composeapp.generated.resources.feature_account_delete_dialog_password_empty_error
 import kaizen.composeapp.generated.resources.feature_account_delete_dialog_wrong_password_error
 import kaizen.composeapp.generated.resources.feature_account_link_error
@@ -52,9 +54,15 @@ internal class AccountUiStateConverter {
         is AccountDialog.SignOut -> AccountDialogState.SignOut(isSigningOut)
         is AccountDialog.DeleteAccount -> AccountDialogState.DeleteAccount(
             passwordError = getPasswordErrorOrNull(this, password),
-            error = error?.toUiText(),
+            error = error?.toDeletionErrorText(),
             isDeleting = isDeleting,
         )
+    }
+
+    private fun KError.toDeletionErrorText(): UiText = when (this) {
+        CommonError.Server, CommonError.Unknown ->
+            UiText.Resource(Res.string.feature_account_delete_dialog_error)
+        else -> toUiText()
     }
 
     private fun getPasswordErrorOrNull(
