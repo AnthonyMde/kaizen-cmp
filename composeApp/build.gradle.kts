@@ -35,9 +35,6 @@ kotlin {
     }
 
     sourceSets {
-        androidMain.dependencies {
-            implementation(libs.ktor.client.okhttp)
-        }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
@@ -59,31 +56,13 @@ kotlin {
             implementation(libs.datetime)
             implementation(libs.collections.immutable)
             implementation(libs.serialization.core)
-            implementation(libs.serialization.json)
-            implementation(libs.gitlive.firebase.firestore)
-            implementation(libs.gitlive.firebase.auth)
-            implementation(libs.gitlive.firebase.functions)
-            implementation(libs.gitlive.firebase.crashlytics)
-
-            implementation(libs.room.runtime)
-            implementation(libs.sqlite)
-
-            implementation(libs.datastore.core)
-            implementation(libs.datastore.preferences.core)
 
             api(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
-
-            implementation(libs.ktor.client.core)
-
-            implementation(libs.atomicfu)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
-        }
-        iosMain.dependencies {
-            implementation(libs.ktor.client.darwin)
         }
     }
 }

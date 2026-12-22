@@ -1,13 +1,9 @@
-import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
-import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.google.playServices)
-    alias(libs.plugins.firebase.crashlytics)
     // No `org.jetbrains.kotlin.android`: Kotlin is built into AGP 9.
 }
 
@@ -74,9 +70,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            configure<CrashlyticsExtension> {
-                mappingFileUploadEnabled = true
-            }
             ndk {
                 debugSymbolLevel = "FULL" // Generates full native debug symbols
             }
@@ -85,9 +78,6 @@ android {
         getByName("debug") {
             applicationIdSuffix = ".debug"
             isMinifyEnabled = false
-            configure<CrashlyticsExtension> {
-                mappingFileUploadEnabled = true
-            }
             manifestPlaceholders["usesClearTextTraffic"] = "true"
         }
     }
@@ -97,22 +87,14 @@ android {
     }
 }
 
-// Lets a machine without google-services.json still compile and run a debug build. Release is
-// checked below.
-googleServices {
-    missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
-}
-
-// AGP packages an UNSIGNED bundle, without a word, when the signing config is left empty, and the
-// google-services plugin only warns: fail before compiling instead.
+// AGP packages an UNSIGNED bundle, without a word, when the signing config is left empty: fail
+// before compiling instead.
 tasks.named { it == "preReleaseBuild" }.configureEach {
     val missing = listOf("keyAlias", "keyPassword", "storeFile", "storePassword")
         .filter { getKeystoreProperty(it) == null }
-    val firebaseConfig = layout.projectDirectory.file("google-services.json").asFile
 
     doFirst {
         check(missing.isEmpty()) { "Release signing needs ${missing.joinToString()} in keystore.properties." }
-        check(firebaseConfig.exists()) { "$firebaseConfig is missing: download it from the Firebase console." }
     }
 }
 
@@ -122,6 +104,5 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.core.splashscreen)
     implementation(libs.koin.android)
-    implementation(libs.gitlive.firebase.app)
     debugImplementation(libs.compose.uiTooling)
 }
