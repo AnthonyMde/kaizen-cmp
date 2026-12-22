@@ -40,4 +40,8 @@
     <string name="core_designsystem_challenge_forget_expired_error">Trop tard : seule la journée d’hier peut être rattrapée.</string>
     <string name="core_designsystem_challenge_forget_already_used_error">Tu as déjà utilisé « J’ai oublié de cocher » aujourd’hui.</string>
     <string name="core_designsystem_challenge_nothing_to_forget_error">Il n’y a rien à rattraper pour hier.</string>
+    <plurals name="core_designsystem_friend_requests_badge_description">
+        <item quantity="one">%1$d demande d’ami reçue</item>
+        <item quantity="other">%1$d demandes d’ami reçues</item>
+    </plurals>
 </resources>

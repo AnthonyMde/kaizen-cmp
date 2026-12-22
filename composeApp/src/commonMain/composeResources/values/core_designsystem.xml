@@ -40,4 +40,8 @@
     <string name="core_designsystem_challenge_forget_expired_error">Too late: only yesterday can be caught up.</string>
     <string name="core_designsystem_challenge_forget_already_used_error">You already used “Forgot to check” today.</string>
     <string name="core_designsystem_challenge_nothing_to_forget_error">There is nothing to catch up for yesterday.</string>
+    <plurals name="core_designsystem_friend_requests_badge_description">
+        <item quantity="one">%1$d friend request received</item>
+        <item quantity="other">%1$d friend requests received</item>
+    </plurals>
 </resources>
