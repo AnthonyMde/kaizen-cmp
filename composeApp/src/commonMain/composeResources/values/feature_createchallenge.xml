@@ -15,7 +15,7 @@
     <string name="feature_createchallenge_motivation_title">Expectations</string>
     <string name="feature_createchallenge_motivation_info">Kaizen is about growth, not just goals 🧘‍♂️\nWhere do you want to be in 365 days?\nWrite it down - it’s your first step forward! 🚀</string>
     <string name="feature_createchallenge_motivation_placeholder">Example (reading): "I want to rediscover my love for reading and make it part of my daily life again."</string>
-    <string name="feature_createchallenge_commitment_title">Commitment</string>
+    <string name="feature_createchallenge_commitment_title">My minimum</string>
     <string name="feature_createchallenge_commitment_info">Kaizen is a 365-day adventure 🌴\nSet a realistic daily minimum - doable even on your worst days.\nTiny sparks ignite great fires! 🔥</string>
     <string name="feature_createchallenge_commitment_placeholder">Example (reading): "I must read at least one page each day."</string>
     <string name="feature_createchallenge_next_button">Next</string>

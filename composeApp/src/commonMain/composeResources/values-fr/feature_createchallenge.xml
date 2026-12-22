@@ -15,7 +15,7 @@
     <string name="feature_createchallenge_motivation_title">Ma motivation</string>
     <string name="feature_createchallenge_motivation_info">Kaizen est une aventure personnelle, il ne s’agit pas d’objectifs à remplir 🧘‍♂️\nOù veux-tu être dans 365 jours ?\nDécris-le, c’est la première étape de ton aventure ! 🚀</string>
     <string name="feature_createchallenge_motivation_placeholder">Exemple (lecture) : "Je veux retrouver mon amour pour la lecture et l’intégrer à nouveau dans mon quotidien."</string>
-    <string name="feature_createchallenge_commitment_title">Engagement</string>
+    <string name="feature_createchallenge_commitment_title">Mon minimum</string>
     <string name="feature_createchallenge_commitment_info">Kaizen est une aventure de 365 jours 🌴\nPour aller au bout, fixe-toi un minimum quotidien réaliste !\nDe petites étincelles allument de grands feux ! 🔥</string>
     <string name="feature_createchallenge_commitment_placeholder">Exemple (lecture) : "Je dois lire au minimum une page par jour."</string>
     <string name="feature_createchallenge_next_button">Suivant</string>

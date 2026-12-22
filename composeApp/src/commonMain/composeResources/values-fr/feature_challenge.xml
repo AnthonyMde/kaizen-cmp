@@ -14,9 +14,9 @@
     <string name="feature_challenge_details_pause_planned">En pause à partir de demain.</string>
     <string name="feature_challenge_details_today_label">Aujourd’hui</string>
     <string name="feature_challenge_details_today_time_left">Il te reste %1$s</string>
-    <string name="feature_challenge_details_commitment_title">Engagement minimum 🔥</string>
+    <string name="feature_challenge_details_commitment_title">Minimum quotidien 🔥</string>
     <string name="feature_challenge_details_commitment_invitation">Indique ici le minimum que tu dois réaliser chaque jour.</string>
-    <string name="feature_challenge_details_motivation_title">Ta motivation 🧘‍♂️</string>
+    <string name="feature_challenge_details_motivation_title">Motivation 🧘‍♂️</string>
     <string name="feature_challenge_details_motivation_invitation">Décris ici ce que tu espères retirer de cette aventure de 365 jours.</string>
     <string name="feature_challenge_details_forget_button">J’ai oublié de cocher</string>
     <string name="feature_challenge_details_forget_life_message">Hier comptera comme fait et ta vie te sera rendue. Possible encore %1$s.</string>

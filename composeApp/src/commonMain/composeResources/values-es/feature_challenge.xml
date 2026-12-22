@@ -14,9 +14,9 @@
     <string name="feature_challenge_details_pause_planned">En pausa a partir de mañana.</string>
     <string name="feature_challenge_details_today_label">Hoy</string>
     <string name="feature_challenge_details_today_time_left">Tiempo restante: %1$s</string>
-    <string name="feature_challenge_details_commitment_title">Compromiso mínimo 🔥</string>
+    <string name="feature_challenge_details_commitment_title">Mínimo diario 🔥</string>
     <string name="feature_challenge_details_commitment_invitation">Indica aquí el mínimo que debes realizar cada día.</string>
-    <string name="feature_challenge_details_motivation_title">Tu motivación 🧘‍♂️</string>
+    <string name="feature_challenge_details_motivation_title">Motivación 🧘‍♂️</string>
     <string name="feature_challenge_details_motivation_invitation">Describe aquí lo que esperas obtener de esta aventura de 365 días.</string>
     <string name="feature_challenge_details_forget_button">Olvidé marcar</string>
     <string name="feature_challenge_details_forget_life_message">Ayer contará como hecho y recuperarás tu vida. Posible durante %1$s más.</string>
