@@ -2,7 +2,7 @@
 # AGP 9 forbids `com.android.application` on a multiplatform module: `composeApp` is a KMP library,
 # `androidApp` the Android entry point.
 agp = "9.4.1"
-# Floor set by Compose 1.12 and navigation-compose 2.10 (their AAR metadata).
+# Floor set by Compose 1.12 (its AAR metadata).
 android-compileSdk = "37"
 android-minSdk = "26"
 # Play's floor for updates. From 36 on, Android ignores the manifest's portrait lock on large
@@ -15,10 +15,12 @@ compose-multiplatform = "1.12.2"
 compose-material3 = "1.9.0"
 # Last release of the Material icons for CMP: the artifact is no longer developed.
 compose-icons = "1.7.3"
-# Legacy Navigation 2, until the rewrite moves to Navigation 3.
-navigation-compose = "2.10.0"
+# The version the JetBrains navigation3-ui depends on: bump the two together.
+androidx-navigation3 = "1.2.0"
+jetbrains-navigation3 = "1.2.0"
 kotlin = "2.4.21"
 kotlinx-serialization = "1.12.0"
+kotlinx-collections-immutable = "0.5.2"
 # Forced to 0.7+ by Compose material3 anyway: `Clock`/`Instant` now come from `kotlin.time`.
 kotlinx-date = "0.8.0"
 kotlin-atomicfu = "0.33.0"
@@ -52,12 +54,16 @@ compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-previ
 compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-multiplatform" }
 compose-icons = { group = "org.jetbrains.compose.material", name = "material-icons-core", version.ref = "compose-icons" }
 
-compose-navigation = { group = "org.jetbrains.androidx.navigation", name = "navigation-compose", version.ref = "navigation-compose" }
+navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "androidx-navigation3" }
+navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "jetbrains-navigation3" }
 lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
 lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+lifecycle-viewmodel-navigation3 = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "androidx-lifecycle" }
 lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 
 datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-date" }
+collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
+serialization-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
 core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "core-splascreen" }

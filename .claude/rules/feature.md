@@ -20,12 +20,14 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
 ## Navigation
 
 - **Navigation belongs to the UI layer**: no ViewModel knows a destination or receives a
-  `Navigator`.
-- **A feature's entries expose exits as named output lambdas** that `App()` translates; moves
-  between the feature's own screens use the `Navigator` it receives. No bare `backStack.add(…)`
-  in an entry.
-- **Every route is registered in the `SerializersModule` the back stack uses**: a missing one
-  compiles, then crashes the first time the app goes to the background.
+  `Navigator`. One exception, `AppViewModel`, which gives the root of the stack.
+- **No screen navigates on a session change** (sign-in, sign-out, profile created, account
+  deleted): `SessionRepository.session` changes, and `App()` resets the stack.
+- **A feature's entries expose exits as named output lambdas** that `App()` translates; every back
+  and the moves between the feature's own screens use the `Navigator` it receives. No bare
+  `backStack.add(…)` in an entry.
+- **Every route is a subtype of its feature's sealed `XRoute`**, which registers it for the back
+  stack: a route outside it compiles, then crashes the first time the app goes to the background.
 
 ## ViewModel
 
@@ -37,7 +39,8 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
   `XUiStateConverter` in the screen's package, bound `factoryOf`, required constructor parameter
   named `uiStateConverter`, entry point `toUiState`, its result exposed untouched. It picks every
   user-facing string as a `UiText`, computes every derived flag and row, owns every `when` over
-  `KError`, and builds event messages.
+  `KError`, and builds event messages. That `when` names only the errors with their own text; its
+  `else` is `error.toUiText()`.
 - **States that exclude each other are one type, never several booleans**: an `enum`, `sealed`
   once a state carries data, whose values name what the screen shows.
 - **State a store or repository owns is never copied into the raw state**: `combine` its flow into
@@ -56,7 +59,7 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
 ## Loading and errors
 
 - **A screen always shows what it has.** A failure or a refresh in progress is a local signal —
-  an offline banner, an inline row with retry, the pull-to-refresh indicator, a placeholder in the
+  `OfflineBanner`, an inline error row, the pull-to-refresh indicator, a placeholder in the
   missing part only — never a replacement of the screen.
 - **State splits by independently loaded part, not for the whole screen**: a section with its own
   source has its own sealed type.
@@ -64,8 +67,13 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
   nothing to show and cannot work (a deleted challenge opened from a link, a first load with no
   cache). It carries a "why" comment.
 - **A lasting signal is state** (the banner stays while the cause lasts); **a submitted action's
-  failure is a one-shot `XEvent.ShowError(UiText)`** shown in a toast; a field's validation error
-  is inline state under its field.
+  failure is a one-shot `XEvent.ShowError(UiText)`** the wrapper shows through
+  `LocalMessageHostState`; a field's validation error is inline state under its field.
+- **An action whose success leaves the screen keeps its loading state on**: a dialog stays
+  clickable during the transition, and a second tap would submit again.
+- **An observed `Flow<KResult<T>>` can fail after a success** (the network goes away): the
+  ViewModel turns it into a `Flow<Observed<T>>` with `toObserved()`, once, in a property, and the
+  converter receives the `Observed`. Without it the screen empties itself.
 
 ## Screen
 
@@ -89,10 +97,12 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
 - **Component placement follows reuse, then size**: used by one screen → `private` in its
   `XScreen.kt`, unless it passes about 100 lines with what only it uses — then its own file in the
   screen's package. Used by a second feature → `core/designsystem`. Never ahead of the need.
+- **`App()` limits the width on large screens, nothing else**: each screen paints its own
+  background and applies its own safe areas.
 - **A screen of long text applies the bottom safe area inside its scroll**; a form keeps it
   around, or a field hidden under the keyboard never scrolls up.
 - **Every component and screen has a light preview** (`private`, at the end of the file; a screen
-  previews its `XContent`). Dark previews come with the dark theme.
+  previews its `XContent`), in `PreviewTheme`. Dark previews come with the dark theme.
 
 ## Files and comments
 

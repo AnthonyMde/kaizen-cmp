@@ -33,6 +33,9 @@ only says why they hold. **Never settle an open point in passing: raise it.**
   hides which failures a caller must handle, and `Resource.Loading` put a UI state in the domain.
 - **Navigation 3**: chosen during the rewrite since the migration cost is paid anyway; each feature
   exposes its entries and exit lambdas, which keeps features independent.
+- **The session decides the root of the stack**: `App()` observes it and resets the stack, where
+  each legacy screen navigated by itself after a sign-in or a sign-out. A session lost anywhere
+  leads to sign-in with no code in the screen.
 - **A multi-screen flow shares its draft through a feature store, not a shared ViewModel**:
   Navigation 3 has no API for it, only a recipe (a custom `NavEntryDecorator`) whose multiplatform
   support is unverified. Reopen with a second multi-screen flow, or a draft that must survive

@@ -26,8 +26,9 @@ point in `iosApp/`. Firebase backend (Auth, Firestore, Cloud Functions in TypeSc
 - **The front is being rewritten in one go.** These guides describe the target, not the current
   code: today's code (`Resource`, `*Service` classes, Navigation 2, layer-first packages, logic in
   screens) is legacy and **never a model** — new code follows the guides even when the file next
-  to it does not. The new app lives beside the legacy one, which stays read-only until the end, as
-  the reference for behavior.
+  to it does not. The new app lives in `app/`, `core/` and `feature/`. The legacy one is every
+  other package, plus `app/feedback/`: it still compiles but nothing launches it, and it stays
+  read-only until the end, as the reference for behavior. Never import it.
 - **No Firebase in new code**: the backend will be replaced after the front. Until then each
   repository interface is implemented by an in-memory fake (`InMemoryXRepository`, in the
   feature's `data/`), and `functions/` is frozen. A domain model or `KError` never mirrors a
@@ -72,10 +73,11 @@ npm --prefix functions test
 ```
 
 - **Never run two Gradle builds at once on one machine** (lock contention).
-- **Firebase configs are git-ignored**: without `androidApp/google-services.json` a debug build
-  only warns, then crashes at launch, and a release build refuses to start;
-  `iosApp/iosApp/GoogleService-Info.plist` is copied by the Xcode project's resources phase. `keystore.properties` (root, `storeFile` relative to the root) is needed for
-  release only.
+- **Firebase configs are git-ignored**, and still needed to build although the app no longer
+  needs Firebase to launch: without `androidApp/google-services.json` a debug build only warns but a
+  release build refuses to start, and Xcode's resources phase copies
+  `iosApp/iosApp/GoogleService-Info.plist`. `keystore.properties` (root, `storeFile` relative to
+  the root) is needed for release only.
 - **AGP 9 forbids `com.android.application` on a multiplatform module**: `composeApp` declares
   Android through `kotlin { android { … } }`, never `androidTarget {}`; anything needing the app
   (manifest, launcher resources, `Application`, signing) goes in `androidApp`. A KMP library has
@@ -115,21 +117,35 @@ hand.
 - **`feature/<name>/`** holds `domain/` (repository interfaces, models, use cases), `data/`
   (implementations, DTOs, error mapping — never sees `ui`), `ui/` (never sees `data`), `di/` (the
   only one seeing all three). Its root is the public facade: navigation entries and routes.
-- **`core/<area>/`** holds what features share: `common` (`KResult`, `KError`, `UiText`),
-  `designsystem` (theme, components used by two features or more), `navigation`.
-- **`app/`** assembles: `App()`, the back stack, `initKoin`.
-- **`core` never imports `feature`; a feature imports another only to compose it.**
+- **`core/<area>/`** holds what features share: `common` (`KResult`, `KError`), `designsystem`
+  (theme, `UiText`, components used by two features or more), `navigation`, `fakebackend`.
+- **`app/`** assembles: `App()`, the back stack, `initKoin`, the debug menu.
+- **`core` never imports `feature`; a feature imports another only to compose it or to consume its
+  `domain/` contracts**, never its `data/` or `ui/`.
 
 ### Errors and data
 
 - **Failures travel as `KResult`/`KError`**: no exception crosses a layer, no implicit
-  `runCatching`. A data source catches its SDK's exceptions and maps them to `KError`.
-  Loading is never a result: it is ViewModel state.
+  `runCatching`. A feature's own errors are a sealed `XError : KError` in its `domain/`. A data
+  source catches its SDK's exceptions and maps them to `KError`. Loading is never a result: it is
+  ViewModel state.
+- **An `InMemoryXRepository` answers through `FakeBackend`** (`request`, `observe`): a direct
+  answer ignores the conditions the debug menu sets, so its error states can't be checked. Only
+  what a real app reads on the device, like the session, answers directly.
+- **An `InMemoryXRepository` stores its data by account id** and observes it through
+  `sessionRepository.session.flatMapLatest { … }`, answering `CommonError.SessionMissing` when
+  `accountId` is `null`: nothing to clear at sign-out, and no account sees another's data.
+- **An observed flow never ends on a failure**: the data layer reconnects by itself and emits
+  again. A screen never restarts a collection, so a retry button only repeats a `request`.
+- **The time comes from the injected `Clock`**, never `Clock.System`: the debug menu can skip to the
+  next day. The time zone is read at each use (`TimeZone.currentSystemDefault()`), never kept: the
+  user can travel while the app is alive.
 - **`null` signals a failure only when it has a single cause, and the name ends in `OrNull`**.
   Several possible failures take `KResult` or a sealed type.
 - **No personal data in logs or Crashlytics** — email, username, challenge content.
-- **A data source wraps one backend or SDK; only repositories consume it**, since one operation often keeps several sources in step (remote and
-  Room cache). A repository answers questions with `KResult`, independent of the UI.
+- **A data source wraps one backend or SDK; only repositories consume it**, since one operation
+  often keeps several sources in step (remote and Room cache). A repository answers questions with
+  `KResult`, independent of the UI.
 - **A use case is a verb phrase + `UseCase` with a single `operator fun invoke`**; it lives in the
   consuming feature's `domain/`. No `*Service` class grouping several operations.
 - **Main-safety belongs to the callee**: whatever blocks switches dispatcher inside itself;
@@ -141,6 +157,13 @@ hand.
 - **Material 3 is used directly, no facade** — but every color, shape and typography value must
   come from the Kaizen charter (open point until the design refresh; dark theme included).
 - **No `Color(0x…)` outside `core/designsystem`.**
+
+### Strings
+
+- **One file per feature and per language, named after its key prefix**: `feature_friends.xml`
+  holds only `feature_friends_…` keys (likewise `core_designsystem.xml`, `app.xml`). All files
+  share one `Res`, and a key present in two files builds, then crashes where it is displayed. The
+  legacy `Strings.xml` holds the bare prefixes (`friends_`, `account_`…): never use its keys.
 
 ### Conventions
 

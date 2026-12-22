@@ -48,13 +48,17 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
 
             implementation(libs.compose.icons)
-            implementation(libs.compose.navigation)
+            implementation(libs.navigation3.runtime)
+            implementation(libs.navigation3.ui)
 
             implementation(libs.lifecycle.viewmodel)
             implementation(libs.lifecycle.viewmodel.compose)
+            implementation(libs.lifecycle.viewmodel.navigation3)
             implementation(libs.lifecycle.runtime.compose)
 
             implementation(libs.datetime)
+            implementation(libs.collections.immutable)
+            implementation(libs.serialization.core)
             implementation(libs.serialization.json)
             implementation(libs.gitlive.firebase.firestore)
             implementation(libs.gitlive.firebase.auth)

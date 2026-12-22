@@ -1,0 +1,15 @@
+<resources>
+    <string name="core_designsystem_offline">Estás sin conexión. Comprueba tu red.</string>
+    <string name="core_designsystem_unknown_error">Ups, ocurrió un error técnico.</string>
+    <string name="core_designsystem_confirmation_modal_cancel_button">Cancelar</string>
+    <string name="core_designsystem_back_top_bar_back_description">Volver atrás</string>
+    <string name="core_designsystem_avatar_1_description">Un personaje alegre con cabello rizado oscuro rodeado de chispas.</string>
+    <string name="core_designsystem_avatar_2_description">Un personaje travieso con cabello rosa guiñando un ojo, sobre un fondo amarillo.</string>
+    <string name="core_designsystem_avatar_3_description">Un personaje radiante con cabello rubio en coleta, usando gafas grandes y sobre un fondo azul verdoso.</string>
+    <string name="core_designsystem_avatar_4_description">Un personaje feliz con cabello violeta y ojos en forma de corazón, rodeado de chispas.</string>
+    <string name="core_designsystem_avatar_5_description">Un personaje sonriente con cabello rubio claro y camiseta amarilla, rodeado de chispas.</string>
+    <string name="core_designsystem_avatar_6_description">Un personaje alegre con cabello corto oscuro y camiseta color durazno, rodeado de chispas.</string>
+    <string name="core_designsystem_avatar_7_description">Un personaje amigable con cabello castaño oscuro, con aretes y una gran sonrisa.</string>
+    <string name="core_designsystem_avatar_8_description">Un personaje excéntrico con cabello verde, gafas y un guiño.</string>
+    <string name="core_designsystem_avatar_9_description">Un personaje tierno con cabello rosa claro, mejillas sonrojadas y rodeado de chispas.</string>
+</resources>
