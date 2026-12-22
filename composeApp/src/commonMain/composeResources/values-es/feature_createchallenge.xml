@@ -1,2 +1,33 @@
 <resources>
+    <string name="feature_createchallenge_infos_title">Información</string>
+    <string name="feature_createchallenge_infos_name_label">Título</string>
+    <string name="feature_createchallenge_infos_name_placeholder">Lectura</string>
+    <string name="feature_createchallenge_infos_name_empty_error">Debes darle un nombre a tu kaizen.</string>
+    <string name="feature_createchallenge_true_kaizen_title">Verdadero kaizen</string>
+    <string name="feature_createchallenge_true_kaizen_text">365 días, sin saltarte ni uno. Es el espíritu del kaizen.</string>
+    <string name="feature_createchallenge_kaizen_with_lives_title">Kaizen con vidas</string>
+    <string name="feature_createchallenge_kaizen_with_lives_text">Una vida te rescata si te saltas un día. También es un gran reto.</string>
+    <string name="feature_createchallenge_lives_label">Número de vidas</string>
+    <string name="feature_createchallenge_lives_new_info">La cantidad de días que puedes saltarte en todo el kaizen (máx. %1$d). Podrás añadir vidas, pero nunca quitarlas.</string>
+    <string name="feature_createchallenge_lives_raise_info">Solo puedes aumentar tu número de vidas (máx. %1$d).</string>
+    <string name="feature_createchallenge_lives_add_description">Añadir una vida</string>
+    <string name="feature_createchallenge_lives_remove_description">Quitar una vida</string>
+    <string name="feature_createchallenge_motivation_title">Mi motivación</string>
+    <string name="feature_createchallenge_motivation_info">Kaizen es una aventura personal, no se trata de objetivos a cumplir 🧘‍♂️\n¿Dónde quieres estar dentro de 365 días?\nDescríbelo, ¡es el primer paso de tu aventura! 🚀</string>
+    <string name="feature_createchallenge_motivation_placeholder">Ejemplo (lectura): "Quiero recuperar mi amor por la lectura e integrarla nuevamente en mi día a día."</string>
+    <string name="feature_createchallenge_commitment_title">Compromiso</string>
+    <string name="feature_createchallenge_commitment_info">Kaizen es una aventura de 365 días 🌴\nPara lograrlo, fija un mínimo diario realista.\n¡Pequeñas chispas encienden grandes fuegos! 🔥</string>
+    <string name="feature_createchallenge_commitment_placeholder">Ejemplo (lectura): "Debo leer al menos una página por día."</string>
+    <string name="feature_createchallenge_next_button">Siguiente</string>
+    <string name="feature_createchallenge_create_button">Finalizar</string>
+    <string name="feature_createchallenge_save_button">Actualizar</string>
+    <string name="feature_createchallenge_leave_title">¿Salir sin crearlo?</string>
+    <string name="feature_createchallenge_leave_subtitle">Lo que has escrito se perderá.</string>
+    <string name="feature_createchallenge_leave_button">Salir</string>
+    <string name="feature_createchallenge_first_life_title">¿Añadir vidas?</string>
+    <string name="feature_createchallenge_first_life_subtitle">Tu reto dejará de ser un verdadero kaizen, y no podrás volver atrás.</string>
+    <string name="feature_createchallenge_first_life_button">Añadir vidas</string>
+    <string name="feature_createchallenge_not_found_error">Este kaizen ya no existe.</string>
+    <string name="feature_createchallenge_ended_error">Este kaizen ha terminado: ya no puedes modificarlo.</string>
+    <string name="feature_createchallenge_lives_error">No puedes reducir el número de vidas ni superar las %1$d vidas.</string>
 </resources>

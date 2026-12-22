@@ -31,6 +31,7 @@ fun LimitedTextField(
     label: String? = null,
     placeholder: String? = null,
     error: String? = null,
+    isEnabled: Boolean = true,
     lineLimits: TextFieldLineLimits = TextFieldLineLimits.Default,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
 ) {
@@ -38,6 +39,7 @@ fun LimitedTextField(
         OutlinedTextField(
             state = state,
             modifier = Modifier.fillMaxWidth(),
+            enabled = isEnabled,
             label = label?.let {
                 {
                     Text(

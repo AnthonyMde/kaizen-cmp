@@ -1,2 +1,33 @@
 <resources>
+    <string name="feature_createchallenge_infos_title">General info</string>
+    <string name="feature_createchallenge_infos_name_label">Title</string>
+    <string name="feature_createchallenge_infos_name_placeholder">Reading</string>
+    <string name="feature_createchallenge_infos_name_empty_error">You must give your kaizen a name.</string>
+    <string name="feature_createchallenge_true_kaizen_title">True kaizen</string>
+    <string name="feature_createchallenge_true_kaizen_text">365 days, without missing a single one. That’s the spirit of kaizen.</string>
+    <string name="feature_createchallenge_kaizen_with_lives_title">Kaizen with lives</string>
+    <string name="feature_createchallenge_kaizen_with_lives_text">A life catches you if you miss a day. A great challenge too.</string>
+    <string name="feature_createchallenge_lives_label">Number of lives</string>
+    <string name="feature_createchallenge_lives_new_info">The number of days you can miss in the whole kaizen (max. %1$d). You can add lives later, but never remove any.</string>
+    <string name="feature_createchallenge_lives_raise_info">You can only increase your number of lives (max. %1$d).</string>
+    <string name="feature_createchallenge_lives_add_description">Add a life</string>
+    <string name="feature_createchallenge_lives_remove_description">Remove a life</string>
+    <string name="feature_createchallenge_motivation_title">Expectations</string>
+    <string name="feature_createchallenge_motivation_info">Kaizen is about growth, not just goals 🧘‍♂️\nWhere do you want to be in 365 days?\nWrite it down - it’s your first step forward! 🚀</string>
+    <string name="feature_createchallenge_motivation_placeholder">Example (reading): "I want to rediscover my love for reading and make it part of my daily life again."</string>
+    <string name="feature_createchallenge_commitment_title">Commitment</string>
+    <string name="feature_createchallenge_commitment_info">Kaizen is a 365-day adventure 🌴\nSet a realistic daily minimum - doable even on your worst days.\nTiny sparks ignite great fires! 🔥</string>
+    <string name="feature_createchallenge_commitment_placeholder">Example (reading): "I must read at least one page each day."</string>
+    <string name="feature_createchallenge_next_button">Next</string>
+    <string name="feature_createchallenge_create_button">Done</string>
+    <string name="feature_createchallenge_save_button">Update</string>
+    <string name="feature_createchallenge_leave_title">Leave without creating it?</string>
+    <string name="feature_createchallenge_leave_subtitle">What you wrote will be lost.</string>
+    <string name="feature_createchallenge_leave_button">Leave</string>
+    <string name="feature_createchallenge_first_life_title">Add lives?</string>
+    <string name="feature_createchallenge_first_life_subtitle">Your challenge will no longer be a true kaizen, and you won’t be able to go back.</string>
+    <string name="feature_createchallenge_first_life_button">Add lives</string>
+    <string name="feature_createchallenge_not_found_error">This kaizen no longer exists.</string>
+    <string name="feature_createchallenge_ended_error">This kaizen has ended: you can no longer edit it.</string>
+    <string name="feature_createchallenge_lives_error">You cannot decrease your number of lives or exceed %1$d lives.</string>
 </resources>
