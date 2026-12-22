@@ -5,12 +5,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.makapp.kaizen.app.debug.DebugMenuOverlay
+import com.makapp.kaizen.core.designsystem.CollectAsEventWithLifecycle
+import com.makapp.kaizen.core.designsystem.component.LocalMessageHostState
 import com.makapp.kaizen.core.designsystem.component.MessageHost
+import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.limitContentWidth
 import com.makapp.kaizen.core.designsystem.theme.KaizenTheme
 import com.makapp.kaizen.core.navigation.BackStackNavigator
@@ -32,26 +37,36 @@ fun App(
         val backStack = rememberNavBackStack(appNavConfig)
         val navigator = remember(backStack) { BackStackNavigator(backStack) }
         val root = uiState.root
+        // Not saved: after a process death, the restored stack may belong to a session that is over,
+        // and its screens would start loading before the check.
+        var isRootChecked by remember { mutableStateOf(false) }
 
         LaunchedEffect(root) {
             if (root == null) return@LaunchedEffect
 
-            // Only when the root changes: a stack restored after a process death, for the same
-            // session, keeps its screens.
+            // Only when the root changes: a stack restored for the same session keeps its screens.
             if (backStack.firstOrNull() != root) navigator.resetTo(root)
+            isRootChecked = true
         }
 
         Surface(modifier = Modifier.fillMaxSize()) {
             MessageHost {
-                if (root == null || backStack.isEmpty()) {
-                    LaunchSplash()
-                } else {
+                val messageHostState = LocalMessageHostState.current
+
+                viewModel.events.CollectAsEventWithLifecycle { event ->
+                    when (event) {
+                        is AppEvent.ShowSuccess -> messageHostState.show(event.message, MessageType.Success)
+                    }
+                }
+                if (isRootChecked) {
                     AppNavDisplay(
                         backStack = backStack,
                         navigator = navigator,
                         modifier = Modifier.limitContentWidth(),
                     )
                     LaunchedEffect(Unit) { onFirstScreenShown() }
+                } else {
+                    LaunchSplash()
                 }
             }
             if (isDebugBuild) DebugMenuOverlay()

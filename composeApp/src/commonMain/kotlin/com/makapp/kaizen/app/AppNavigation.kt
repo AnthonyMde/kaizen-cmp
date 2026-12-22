@@ -11,6 +11,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.makapp.kaizen.core.navigation.BackStackNavigator
+import com.makapp.kaizen.core.navigation.blockTouchesNavEntryDecorator
 import com.makapp.kaizen.core.navigation.popTransitionSpec
 import com.makapp.kaizen.core.navigation.predictivePopTransitionSpec
 import com.makapp.kaizen.core.navigation.pushTransitionSpec
@@ -28,7 +29,6 @@ import com.makapp.kaizen.feature.createchallenge.createChallengeNavSerializers
 import com.makapp.kaizen.feature.friends.FriendsRoute
 import com.makapp.kaizen.feature.friends.friendsEntries
 import com.makapp.kaizen.feature.friends.friendsNavSerializers
-import com.makapp.kaizen.feature.home.HomeRoute
 import com.makapp.kaizen.feature.home.homeEntries
 import com.makapp.kaizen.feature.home.homeNavSerializers
 import kotlinx.serialization.modules.plus
@@ -50,7 +50,7 @@ internal fun AppNavDisplay(
 ) {
     val entries = remember(navigator) {
         entryProvider {
-            authEntries()
+            authEntries(navigator)
             homeEntries(
                 onOpenAccount = { navigator.navigateTo(AccountRoute.Account) },
                 onOpenFriends = { navigator.navigateTo(FriendsRoute.Friends) },
@@ -67,7 +67,7 @@ internal fun AppNavDisplay(
             )
             createChallengeEntries(
                 navigator = navigator,
-                onChallengeCreated = { navigator.resetTo(HomeRoute.Home) },
+                onChallengeCreated = { navigator.popToRoot() },
             )
             friendsEntries(navigator)
             accountEntries(
@@ -87,6 +87,7 @@ internal fun AppNavDisplay(
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
+            blockTouchesNavEntryDecorator,
         ),
         transitionSpec = pushTransitionSpec,
         popTransitionSpec = popTransitionSpec,

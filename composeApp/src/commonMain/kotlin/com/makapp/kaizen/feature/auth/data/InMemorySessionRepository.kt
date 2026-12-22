@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class InMemorySessionRepository : SessionRepository {
-    private val _session = MutableStateFlow(Session.SignedOut)
+    private val _session = MutableStateFlow<Session>(Session.SignedOut())
     override val session: StateFlow<Session> = _session.asStateFlow()
 
     /** For the debug menu only. */

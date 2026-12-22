@@ -1,4 +1,5 @@
 <resources>
+    <string name="core_designsystem_offline">Tu es hors ligne. Vérifie ta connexion.</string>
     <string name="core_designsystem_unknown_error">Oups, une erreur technique est survenue.</string>
     <string name="core_designsystem_confirmation_modal_cancel_button">Annuler</string>
     <string name="core_designsystem_back_top_bar_back_description">Revenir en arrière</string>

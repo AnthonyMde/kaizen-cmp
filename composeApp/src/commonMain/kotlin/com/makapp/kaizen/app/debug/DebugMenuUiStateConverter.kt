@@ -2,6 +2,7 @@ package com.makapp.kaizen.app.debug
 
 import com.makapp.kaizen.core.fakebackend.FakeBackendConditions
 import com.makapp.kaizen.feature.auth.domain.Session
+import kotlin.time.Duration.Companion.minutes
 
 internal class DebugMenuUiStateConverter {
 
@@ -12,11 +13,16 @@ internal class DebugMenuUiStateConverter {
     ): DebugMenuUiState = DebugMenuUiState(
         isOpen = viewModelState.isOpen,
         settings = DebugMenuSettingsState(
-            session = session,
+            session = when (session) {
+                is Session.SignedOut -> DebugSession.SignedOut
+                is Session.SignedInWithoutProfile -> DebugSession.WithoutProfile
+                is Session.SignedIn -> DebugSession.SignedIn
+            },
             isOffline = conditions.isOffline,
             hasServerError = conditions.hasServerError,
             hasEmptyLists = conditions.hasEmptyLists,
             latency = conditions.latency,
+            clockOffset = conditions.clockOffset.inWholeMinutes.minutes,
         ),
     )
 }

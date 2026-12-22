@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -31,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import com.makapp.kaizen.core.fakebackend.FakeLatency
-import com.makapp.kaizen.feature.auth.domain.Session
+import kotlin.time.Duration
 import org.koin.compose.viewmodel.koinViewModel
 
 // The texts of this file stay in the code, in English: only developers read them.
@@ -90,7 +91,7 @@ private fun DebugMenuSettings(
     ) {
         DebugMenuChoice(
             title = "Session",
-            options = Session.entries,
+            options = DebugSession.entries,
             selectedOption = state.session,
             onOptionClick = { onAction(DebugMenuAction.SessionClicked(it)) },
         )
@@ -115,6 +116,21 @@ private fun DebugMenuSettings(
             isOn = state.hasEmptyLists,
             onToggle = { onAction(DebugMenuAction.EmptyListsToggled(it)) },
         )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "Clock moved by ${state.clockOffset}",
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Button(onClick = { onAction(DebugMenuAction.NextDayClicked) }) {
+                Text(
+                    text = "Next day",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
     }
 }
 
@@ -166,11 +182,12 @@ private fun DebugMenuSwitch(
 }
 
 private val PreviewSettings = DebugMenuSettingsState(
-    session = Session.SignedIn,
+    session = DebugSession.SignedIn,
     isOffline = true,
     hasServerError = false,
     hasEmptyLists = false,
     latency = FakeLatency.Normal,
+    clockOffset = Duration.ZERO,
 )
 
 @Preview

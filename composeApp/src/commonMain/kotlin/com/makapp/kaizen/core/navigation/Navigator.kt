@@ -11,7 +11,7 @@ interface Navigator {
     fun popBack()
 }
 
-/** Adds the verb reserved to `App()`: a feature never decides the root of the stack. */
+/** Adds the verbs reserved to `App()`: they move across features. */
 class BackStackNavigator(private val backStack: MutableList<NavKey>) : Navigator {
 
     override fun navigateTo(key: NavKey) {
@@ -27,6 +27,11 @@ class BackStackNavigator(private val backStack: MutableList<NavKey>) : Navigator
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 
+    fun popToRoot() {
+        while (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
+    }
+
+    /** Only for a change of session, which alone decides the root. */
     fun resetTo(root: NavKey) {
         // Added before the others are removed, by position: the stack is never empty, and an equal
         // key already in it is not taken for the new root.

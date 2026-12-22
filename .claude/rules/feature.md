@@ -39,8 +39,8 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
   `XUiStateConverter` in the screen's package, bound `factoryOf`, required constructor parameter
   named `uiStateConverter`, entry point `toUiState`, its result exposed untouched. It picks every
   user-facing string as a `UiText`, computes every derived flag and row, owns every `when` over
-  `KError`, and builds event messages. That `when` ends with an `else`: `KError` holds the cases of
-  every feature, so an exhaustive one stops compiling when another feature adds its own.
+  `KError`, and builds event messages. That `when` names only the errors with their own text; its
+  `else` is `error.toUiText()`.
 - **States that exclude each other are one type, never several booleans**: an `enum`, `sealed`
   once a state carries data, whose values name what the screen shows.
 - **State a store or repository owns is never copied into the raw state**: `combine` its flow into
@@ -69,8 +69,9 @@ Applies to every `feature/<name>/` package and to the screens of `app/`.
 - **A lasting signal is state** (the banner stays while the cause lasts); **a submitted action's
   failure is a one-shot `XEvent.ShowError(UiText)`** the wrapper shows through
   `LocalMessageHostState`; a field's validation error is inline state under its field.
-- **An observed `Flow<KResult<T>>` can fail after a success** (the network goes away): keep the
-  last value next to the failure, upstream of the converter, or the screen empties itself.
+- **An observed `Flow<KResult<T>>` can fail after a success** (the network goes away): the
+  ViewModel turns it into a `Flow<Observed<T>>` with `toObserved()`, once, in a property, and the
+  converter receives the `Observed`. Without it the screen empties itself.
 
 ## Screen
 

@@ -42,9 +42,10 @@ fun ConfirmationModal(
     isLoading: Boolean = false,
     error: String? = null,
     type: ConfirmationModalType = ConfirmationModalType.Warning,
+    content: (@Composable () -> Unit)? = null,
 ) {
     BasicAlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!isLoading) onDismiss() },
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.primaryContainer),
@@ -78,6 +79,10 @@ fun ConfirmationModal(
                 style = MaterialTheme.typography.bodyLarge,
             )
             Spacer(Modifier.height(16.dp))
+            if (content != null) {
+                content()
+                Spacer(Modifier.height(16.dp))
+            }
             LoadingButton(
                 label = confirmLabel,
                 onClick = onConfirmClick,
@@ -97,6 +102,7 @@ fun ConfirmationModal(
             TextButton(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
+                enabled = !isLoading,
             ) {
                 Text(
                     text = stringResource(Res.string.core_designsystem_confirmation_modal_cancel_button),

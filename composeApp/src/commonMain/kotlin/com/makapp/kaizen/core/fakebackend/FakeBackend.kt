@@ -1,9 +1,12 @@
 package com.makapp.kaizen.core.fakebackend
 
+import com.makapp.kaizen.core.common.CommonError
 import com.makapp.kaizen.core.common.KError
 import com.makapp.kaizen.core.common.KResult
+import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -16,12 +19,20 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atTime
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
 
 data class FakeBackendConditions(
     val isOffline: Boolean = false,
     val hasServerError: Boolean = false,
     val hasEmptyLists: Boolean = false,
     val latency: FakeLatency = FakeLatency.Normal,
+    val clockOffset: Duration = Duration.ZERO,
 )
 
 enum class FakeLatency(val duration: Duration) {
@@ -39,8 +50,25 @@ class FakeBackend {
     private val _conditions = MutableStateFlow(FakeBackendConditions())
     val conditions: StateFlow<FakeBackendConditions> = _conditions.asStateFlow()
 
+    /** The time of the whole app: `Clock.System` ignores the days the debug menu skips. */
+    val clock: Clock = object : Clock {
+        override fun now() = Clock.System.now() + conditions.value.clockOffset
+    }
+
+    val timeZone: TimeZone
+        get() = TimeZone.currentSystemDefault()
+
     fun updateConditions(transform: (FakeBackendConditions) -> FakeBackendConditions) {
         _conditions.update(transform)
+    }
+
+    fun moveToNextDay() {
+        val now = clock.now()
+        val localNow = now.toLocalDateTime(timeZone)
+        val nextDate = if (localNow.time < DayStart) localNow.date else localNow.date.plus(1, DateTimeUnit.DAY)
+        val nextDay = nextDate.atTime(DayStart).toInstant(timeZone)
+
+        updateConditions { it.copy(clockOffset = it.clockOffset + (nextDay - now) + 1.minutes) }
     }
 
     /** One question or one change. [answer] does not run when the conditions make it fail. */
@@ -53,7 +81,10 @@ class FakeBackend {
         return if (error == null) applyEmptyLists(answer(), currentConditions) else KResult.Failure(error)
     }
 
-    /** Data followed over time: a change of conditions is a new emission, a failure included. */
+    /**
+     * Data followed over time. It never ends on a failure: a change of conditions, a skipped day
+     * included, collects [answers] again.
+     */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun <T> observe(answers: Flow<KResult<T>>): Flow<KResult<T>> =
         conditions.transformLatest { currentConditions ->
@@ -68,8 +99,8 @@ class FakeBackend {
         }
 
     private fun getErrorOrNull(conditions: FakeBackendConditions): KError? = when {
-        conditions.isOffline -> KError.NetworkUnreachable
-        conditions.hasServerError -> KError.Server
+        conditions.isOffline -> CommonError.NetworkUnreachable
+        conditions.hasServerError -> CommonError.Server
         else -> null
     }
 
@@ -80,5 +111,10 @@ class FakeBackend {
         // Safe for `List` and `ImmutableList` alike: a persistent list is both.
         @Suppress("UNCHECKED_CAST")
         return KResult.Success(persistentListOf<Nothing>() as T)
+    }
+
+    private companion object {
+        // A challenge day starts at 04:00 local time, not at midnight.
+        val DayStart = LocalTime(hour = 4, minute = 0)
     }
 }

@@ -126,11 +126,19 @@ hand.
 ### Errors and data
 
 - **Failures travel as `KResult`/`KError`**: no exception crosses a layer, no implicit
-  `runCatching`. A data source catches its SDK's exceptions and maps them to `KError`.
-  Loading is never a result: it is ViewModel state.
+  `runCatching`. A feature's own errors are a sealed `XError : KError` in its `domain/`. A data
+  source catches its SDK's exceptions and maps them to `KError`. Loading is never a result: it is
+  ViewModel state.
 - **An `InMemoryXRepository` answers through `FakeBackend`** (`request`, `observe`): a direct
   answer ignores the conditions the debug menu sets, so its error states can't be checked. Only
   what a real app reads on the device, like the session, answers directly.
+- **An `InMemoryXRepository` stores its data by account id** and observes it through
+  `sessionRepository.session.flatMapLatest { … }`, answering `CommonError.SessionMissing` when
+  `accountId` is `null`: nothing to clear at sign-out, and no account sees another's data.
+- **An observed flow never ends on a failure**: the data layer reconnects by itself and emits
+  again. A screen never restarts a collection.
+- **The time comes from the injected `Clock` and `TimeZone`**, never `Clock.System`: the debug menu
+  can skip to the next day.
 - **`null` signals a failure only when it has a single cause, and the name ends in `OrNull`**.
   Several possible failures take `KResult` or a sealed type.
 - **No personal data in logs or Crashlytics** — email, username, challenge content.
@@ -152,7 +160,7 @@ hand.
 ### Strings
 
 - **One file per feature and per language, named after its key prefix**: `feature_friends.xml`
-  holds only `feature_friends_…` keys, `core_designsystem.xml` the design system's. All files
+  holds only `feature_friends_…` keys (likewise `core_designsystem.xml`, `app.xml`). All files
   share one `Res`, and a key present in two files builds, then crashes where it is displayed. The
   legacy `Strings.xml` holds the bare prefixes (`friends_`, `account_`…): never use its keys.
 

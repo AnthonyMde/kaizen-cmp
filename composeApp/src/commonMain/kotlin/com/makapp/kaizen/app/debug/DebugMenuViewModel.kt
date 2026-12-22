@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.makapp.kaizen.core.common.stateInWhileSubscribed
 import com.makapp.kaizen.core.fakebackend.FakeBackend
 import com.makapp.kaizen.core.fakebackend.FakeLatency
+import com.makapp.kaizen.core.fakebackend.SampleAccounts
 import com.makapp.kaizen.feature.auth.data.InMemorySessionRepository
 import com.makapp.kaizen.feature.auth.domain.Session
+import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -41,7 +43,14 @@ internal class DebugMenuViewModel(
             DebugMenuAction.OpenClicked -> viewModelState.update { it.copy(isOpen = true) }
             DebugMenuAction.Dismissed -> viewModelState.update { it.copy(isOpen = false) }
             is DebugMenuAction.SessionClicked ->
-                inMemorySessionRepository.updateSession(action.session)
+                inMemorySessionRepository.updateSession(
+                    when (action.session) {
+                        DebugSession.SignedOut -> Session.SignedOut()
+                        DebugSession.WithoutProfile ->
+                            Session.SignedInWithoutProfile(SampleAccounts.ID_WITHOUT_PROFILE)
+                        DebugSession.SignedIn -> Session.SignedIn(SampleAccounts.main.id)
+                    },
+                )
             is DebugMenuAction.OfflineToggled ->
                 fakeBackend.updateConditions { it.copy(isOffline = action.isOn) }
             is DebugMenuAction.ServerErrorToggled ->
@@ -50,6 +59,7 @@ internal class DebugMenuViewModel(
                 fakeBackend.updateConditions { it.copy(hasEmptyLists = action.isOn) }
             is DebugMenuAction.LatencyClicked ->
                 fakeBackend.updateConditions { it.copy(latency = action.latency) }
+            DebugMenuAction.NextDayClicked -> fakeBackend.moveToNextDay()
         }
     }
 }
@@ -66,21 +76,25 @@ internal data class DebugMenuUiState(
 
 @Immutable
 internal data class DebugMenuSettingsState(
-    val session: Session,
+    val session: DebugSession,
     val isOffline: Boolean,
     val hasServerError: Boolean,
     val hasEmptyLists: Boolean,
     val latency: FakeLatency,
+    val clockOffset: Duration,
 )
+
+internal enum class DebugSession { SignedOut, WithoutProfile, SignedIn }
 
 internal sealed interface DebugMenuAction {
     data object OpenClicked : DebugMenuAction
     data object Dismissed : DebugMenuAction
-    data class SessionClicked(val session: Session) : DebugMenuAction
+    data class SessionClicked(val session: DebugSession) : DebugMenuAction
     data class OfflineToggled(val isOn: Boolean) : DebugMenuAction
     data class ServerErrorToggled(val isOn: Boolean) : DebugMenuAction
     data class EmptyListsToggled(val isOn: Boolean) : DebugMenuAction
     data class LatencyClicked(val latency: FakeLatency) : DebugMenuAction
+    data object NextDayClicked : DebugMenuAction
 }
 
 // endregion

@@ -23,7 +23,6 @@ fun BackTopBar(
     title: String,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
-    backDescription: String = stringResource(Res.string.core_designsystem_back_top_bar_back_description),
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     TopAppBar(
@@ -39,7 +38,9 @@ fun BackTopBar(
             IconButton(onClick = onBackClick) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                    contentDescription = backDescription,
+                    contentDescription = stringResource(
+                        Res.string.core_designsystem_back_top_bar_back_description,
+                    ),
                 )
             }
         },
