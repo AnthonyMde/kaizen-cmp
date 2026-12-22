@@ -21,6 +21,13 @@ only says why they hold. **Never settle an open point in passing: raise it.**
 - **The front rules come from whitelabel-kmp**, adapted to one module and one brand: same screen,
   ViewModel and data layer shape, so the same habits apply across both projects.
 
+## Product
+
+- **A true kaizen is a challenge that never had a life** (`maxLives == 0`), and lives can only be
+  raised: never missing a day is the only real kaizen, and lives were added to make it accessible.
+  Having had one says that at some point the person did not commit to the real one. If lives could be
+  lowered, anyone would take 12 and go back to 0 on the last day.
+
 ## Structure
 
 - **One shared module, boundaries as packages**: the app is small, and each module compiles a
