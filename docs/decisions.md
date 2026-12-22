@@ -27,6 +27,9 @@ only says why they hold. **Never settle an open point in passing: raise it.**
   raised: never missing a day is the only real kaizen, and lives were added to make it accessible.
   Having had one says that at some point the person did not commit to the real one. If lives could be
   lowered, anyone would take 12 and go back to 0 on the last day.
+- **The app never says "true kaizen"**, in any language: it would call the other one a false one. The
+  difference is felt instead: at creation, only the challenge without lives is named "Kaizen", and it
+  carries a small mountain all year, with no word and no legend.
 
 ## Structure
 
