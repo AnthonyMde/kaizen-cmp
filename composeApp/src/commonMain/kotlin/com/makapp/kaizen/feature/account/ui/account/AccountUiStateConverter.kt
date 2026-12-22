@@ -24,6 +24,7 @@ internal class AccountUiStateConverter {
     fun toUiState(
         viewModelState: AccountViewModelState,
         profile: Observed<Profile>,
+        receivedRequests: Observed<List<Profile>>,
         password: String,
     ): AccountUiState = AccountUiState(
         profile = profile.value?.toAccountProfile(),
@@ -32,6 +33,7 @@ internal class AccountUiStateConverter {
             null, CommonError.NetworkUnreachable -> null
             else -> error.toUiText()
         },
+        friendRequestCount = receivedRequests.value?.size?.takeIf { it > 0 },
         mailAppMissingMessage = if (viewModelState.isMailAppMissing) {
             UiText.Resource(
                 res = Res.string.feature_account_no_mail_app_message,

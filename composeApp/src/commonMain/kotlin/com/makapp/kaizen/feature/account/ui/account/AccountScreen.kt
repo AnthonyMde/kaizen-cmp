@@ -59,6 +59,7 @@ import com.makapp.kaizen.core.designsystem.component.BackTopBar
 import com.makapp.kaizen.core.designsystem.component.ConfirmationModal
 import com.makapp.kaizen.core.designsystem.component.ConfirmationModalType
 import com.makapp.kaizen.core.designsystem.component.FormErrorText
+import com.makapp.kaizen.core.designsystem.component.FriendRequestsBadge
 import com.makapp.kaizen.core.designsystem.component.LocalMessageHostState
 import com.makapp.kaizen.core.designsystem.component.MessageType
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
@@ -192,6 +193,7 @@ internal fun AccountContent(
                 }
                 HorizontalDivider(Modifier.padding(24.dp))
                 AccountRows(
+                    friendRequestCount = state.friendRequestCount,
                     mailAppMissingMessage = state.mailAppMissingMessage,
                     onAction = onAction,
                 )
@@ -317,6 +319,7 @@ private fun ProfileHeaderPlaceholder(modifier: Modifier = Modifier) {
 
 @Composable
 private fun AccountRows(
+    friendRequestCount: Int?,
     mailAppMissingMessage: UiText?,
     onAction: (AccountAction) -> Unit,
     modifier: Modifier = Modifier,
@@ -334,6 +337,7 @@ private fun AccountRows(
             title = stringResource(Res.string.feature_account_friends_row),
             icon = rememberVectorPainter(Icons.Default.Face),
             onClick = { onAction(AccountAction.FriendsClicked) },
+            friendRequestCount = friendRequestCount,
         )
         AccountRow(
             title = stringResource(Res.string.feature_account_archives_row),
@@ -389,6 +393,7 @@ private fun AccountRow(
     icon: Painter,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    friendRequestCount: Int? = null,
 ) {
     Row(
         modifier = modifier
@@ -407,6 +412,7 @@ private fun AccountRow(
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
         )
+        if (friendRequestCount != null) FriendRequestsBadge(count = friendRequestCount)
         Icon(
             painter = icon,
             contentDescription = null,
@@ -501,6 +507,7 @@ private val PreviewState = AccountUiState(
     ),
     isOffline = false,
     profileError = null,
+    friendRequestCount = 2,
     mailAppMissingMessage = null,
     dialog = null,
     appVersion = UiText.Raw("v1.4.3 - 10(d)"),

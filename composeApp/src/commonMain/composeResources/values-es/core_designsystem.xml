@@ -19,4 +19,29 @@
     <string name="core_designsystem_avatar_8_description">Un personaje excéntrico con cabello verde, gafas y un guiño.</string>
     <string name="core_designsystem_avatar_9_description">Un personaje tierno con cabello rosa claro, mejillas sonrojadas y rodeado de chispas.</string>
     <string name="core_designsystem_true_kaizen_mark_description">Kaizen sin vidas</string>
+    <string name="core_designsystem_challenge_not_found">Este kaizen ya no existe</string>
+    <string name="core_designsystem_challenge_pause_planned">En pausa a partir de mañana.</string>
+    <string name="core_designsystem_challenge_time_left">Tiempo restante: %1$s</string>
+    <string name="core_designsystem_challenge_forget_button">Olvidé marcar</string>
+    <string name="core_designsystem_challenge_forget_done">Anotado: ayer cuenta como hecho.</string>
+    <string name="core_designsystem_challenge_forget_revived">¡Anotado: tu kaizen continúa!</string>
+    <string name="core_designsystem_challenge_forget_paused">Anotado: ayer cuenta como hecho. Tu kaizen está en pausa.</string>
+    <string name="core_designsystem_challenge_forget_completed">¡Anotado: has terminado tu kaizen!</string>
+    <string name="core_designsystem_challenge_completed_message">¡Bravo, has terminado tu kaizen!</string>
+    <string name="core_designsystem_challenge_undo_failure_title">Olvidé marcar</string>
+    <string name="core_designsystem_challenge_undo_failure_message">Ayer contará como hecho y tu kaizen se salvará.\nSi continúa hoy, tiempo restante para hacerlo: %1$s.</string>
+    <string name="core_designsystem_challenge_undo_failure_last_day_message">Ayer contará como hecho: era tu día 365.</string>
+    <string name="core_designsystem_challenge_undo_failure_button">Lo había hecho</string>
+    <string name="core_designsystem_challenge_last_day_title">Tu día 365</string>
+    <string name="core_designsystem_challenge_last_day_message">Es tu día 365. ¿Lo has hecho?\nEsta validación no se puede deshacer.</string>
+    <string name="core_designsystem_challenge_last_day_button">Sí, lo he hecho</string>
+    <string name="core_designsystem_challenge_day_closed_error">El día ha terminado: ya no se puede modificar.</string>
+    <string name="core_designsystem_challenge_wrong_status_error">Tu kaizen ha cambiado mientras tanto.</string>
+    <string name="core_designsystem_challenge_forget_expired_error">Demasiado tarde: solo se puede recuperar el día de ayer.</string>
+    <string name="core_designsystem_challenge_forget_already_used_error">Ya has usado «Olvidé marcar» hoy.</string>
+    <string name="core_designsystem_challenge_nothing_to_forget_error">No hay nada que recuperar de ayer.</string>
+    <plurals name="core_designsystem_friend_requests_badge_description">
+        <item quantity="one">%1$d solicitud de amistad recibida</item>
+        <item quantity="other">%1$d solicitudes de amistad recibidas</item>
+    </plurals>
 </resources>

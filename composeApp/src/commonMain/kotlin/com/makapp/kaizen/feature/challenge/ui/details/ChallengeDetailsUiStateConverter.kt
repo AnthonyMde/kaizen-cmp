@@ -6,42 +6,48 @@ import com.makapp.kaizen.core.common.KResult
 import com.makapp.kaizen.core.common.Observed
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.component.ConfirmationModalType
+import com.makapp.kaizen.core.designsystem.getDeadlineText
+import com.makapp.kaizen.core.designsystem.getTimeLeftText
+import com.makapp.kaizen.core.designsystem.getUndoFailureMessage
 import com.makapp.kaizen.core.designsystem.toUiText
 import com.makapp.kaizen.feature.challenge.domain.Challenge
 import com.makapp.kaizen.feature.challenge.domain.ChallengeError
 import com.makapp.kaizen.feature.challenge.domain.ChallengeStatus
 import kaizen.composeapp.generated.resources.Res
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_completed_message
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_day_closed_error
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_already_used_error
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_completed
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_done
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_expired_error
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_paused
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_forget_revived
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_last_day_button
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_last_day_message
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_last_day_title
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_not_found
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_nothing_to_forget_error
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_pause_planned
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_undo_failure_button
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_undo_failure_title
+import kaizen.composeapp.generated.resources.core_designsystem_challenge_wrong_status_error
 import kaizen.composeapp.generated.resources.feature_challenge_details_cancel_pause_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_cancel_pause_message
 import kaizen.composeapp.generated.resources.feature_challenge_details_cancel_pause_title
 import kaizen.composeapp.generated.resources.feature_challenge_details_commitment_invitation
-import kaizen.composeapp.generated.resources.feature_challenge_details_completed_message
-import kaizen.composeapp.generated.resources.feature_challenge_details_day_closed_error
 import kaizen.composeapp.generated.resources.feature_challenge_details_day_unit
 import kaizen.composeapp.generated.resources.feature_challenge_details_delete_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_delete_message
 import kaizen.composeapp.generated.resources.feature_challenge_details_delete_title
-import kaizen.composeapp.generated.resources.feature_challenge_details_forget_already_used_error
-import kaizen.composeapp.generated.resources.feature_challenge_details_forget_completed
-import kaizen.composeapp.generated.resources.feature_challenge_details_forget_done
-import kaizen.composeapp.generated.resources.feature_challenge_details_forget_expired_error
 import kaizen.composeapp.generated.resources.feature_challenge_details_forget_failure_message
 import kaizen.composeapp.generated.resources.feature_challenge_details_forget_life_message
-import kaizen.composeapp.generated.resources.feature_challenge_details_forget_paused
-import kaizen.composeapp.generated.resources.feature_challenge_details_forget_revived
 import kaizen.composeapp.generated.resources.feature_challenge_details_give_up_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_give_up_message
 import kaizen.composeapp.generated.resources.feature_challenge_details_give_up_title
-import kaizen.composeapp.generated.resources.feature_challenge_details_last_day_button
-import kaizen.composeapp.generated.resources.feature_challenge_details_last_day_message
-import kaizen.composeapp.generated.resources.feature_challenge_details_last_day_title
 import kaizen.composeapp.generated.resources.feature_challenge_details_motivation_invitation
-import kaizen.composeapp.generated.resources.feature_challenge_details_not_found
-import kaizen.composeapp.generated.resources.feature_challenge_details_nothing_to_forget_error
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_day_closed_error
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_message
-import kaizen.composeapp.generated.resources.feature_challenge_details_pause_planned
 import kaizen.composeapp.generated.resources.feature_challenge_details_pause_title
 import kaizen.composeapp.generated.resources.feature_challenge_details_resume_button
 import kaizen.composeapp.generated.resources.feature_challenge_details_resume_message
@@ -54,22 +60,12 @@ import kaizen.composeapp.generated.resources.feature_challenge_details_status_fa
 import kaizen.composeapp.generated.resources.feature_challenge_details_status_given_up
 import kaizen.composeapp.generated.resources.feature_challenge_details_status_ongoing
 import kaizen.composeapp.generated.resources.feature_challenge_details_status_paused
-import kaizen.composeapp.generated.resources.feature_challenge_details_today_time_left
-import kaizen.composeapp.generated.resources.feature_challenge_details_undo_failure_button
-import kaizen.composeapp.generated.resources.feature_challenge_details_undo_failure_last_day_message
-import kaizen.composeapp.generated.resources.feature_challenge_details_undo_failure_message
-import kaizen.composeapp.generated.resources.feature_challenge_details_undo_failure_title
-import kaizen.composeapp.generated.resources.feature_challenge_details_wrong_status_error
 import kotlin.time.Clock
-import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format.char
 import org.jetbrains.compose.resources.StringResource
-
-/** The deadline of today shows from the evening: 20:00 for a day that ends at 04:00. */
-private val DeadlineShownWithin = 8.hours
 
 private val StartDateFormat = LocalDate.Format {
     day()
@@ -112,7 +108,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         ChallengeDetailsEvent.ShowError(error.toChallengeUiText())
 
     fun toCompletedEvent(): ChallengeDetailsEvent = ChallengeDetailsEvent.ShowSuccess(
-        UiText.Resource(Res.string.feature_challenge_details_completed_message),
+        UiText.Resource(Res.string.core_designsystem_challenge_completed_message),
     )
 
     fun toForgetSuccessEvent(
@@ -121,11 +117,11 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
     ): ChallengeDetailsEvent {
         val status = (updated as? KResult.Success)?.value?.status
         val message = when {
-            status == null -> Res.string.feature_challenge_details_forget_done
-            status == ChallengeStatus.Completed -> Res.string.feature_challenge_details_forget_completed
-            status == ChallengeStatus.Paused -> Res.string.feature_challenge_details_forget_paused
-            wasFailed -> Res.string.feature_challenge_details_forget_revived
-            else -> Res.string.feature_challenge_details_forget_done
+            status == null -> Res.string.core_designsystem_challenge_forget_done
+            status == ChallengeStatus.Completed -> Res.string.core_designsystem_challenge_forget_completed
+            status == ChallengeStatus.Paused -> Res.string.core_designsystem_challenge_forget_paused
+            wasFailed -> Res.string.core_designsystem_challenge_forget_revived
+            else -> Res.string.core_designsystem_challenge_forget_done
         }
 
         return ChallengeDetailsEvent.ShowSuccess(UiText.Resource(message))
@@ -193,7 +189,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
             },
             isStatusClickable = isEditable,
             pauseNotice = if (isPausePlanned) {
-                UiText.Resource(Res.string.feature_challenge_details_pause_planned)
+                UiText.Resource(Res.string.core_designsystem_challenge_pause_planned)
             } else {
                 null
             },
@@ -227,25 +223,17 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         challenge: Challenge,
         status: ChallengeStatus.Ongoing,
         isSaving: Boolean,
-    ): TodayState {
-        val isDeadlineUseful =
-            !status.isDoneToday && status.todayEndsAt - clock.now() <= DeadlineShownWithin
-
-        return TodayState(
-            day = status.today,
-            isDone = status.isDoneToday,
-            isLastDay = challenge.dayNumber == Challenge.LAST_DAY,
-            isSaving = isSaving,
-            timeLeft = if (isDeadlineUseful) {
-                toText(
-                    Res.string.feature_challenge_details_today_time_left,
-                    getTimeLeft(status.todayEndsAt),
-                )
-            } else {
-                null
-            },
-        )
-    }
+    ): TodayState = TodayState(
+        day = status.today,
+        isDone = status.isDoneToday,
+        isLastDay = challenge.dayNumber == Challenge.LAST_DAY,
+        isSaving = isSaving,
+        timeLeft = if (status.isDoneToday) {
+            null
+        } else {
+            getDeadlineText(status.todayEndsAt - clock.now())
+        },
+    )
 
     private fun toForget(
         status: ChallengeStatus,
@@ -260,7 +248,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
         }
 
         return ForgetState(
-            message = toText(message, getTimeLeft(forgettableUntil)),
+            message = toText(message, getTimeLeftText(forgettableUntil - clock.now())),
             isUndoingFailure = isFailed,
             isSubmitting = isSubmitting,
         )
@@ -349,7 +337,7 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 title = Res.string.feature_challenge_details_resume_title,
                 message = toText(
                     Res.string.feature_challenge_details_resume_message,
-                    getTimeLeft(todayEndsAt),
+                    getTimeLeftText(todayEndsAt - clock.now()),
                 ),
                 confirmLabel = Res.string.feature_challenge_details_resume_button,
             )
@@ -366,34 +354,18 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
                 type = ConfirmationModalType.Danger,
             )
             is ChallengeDialog.CheckLastDay -> getState(
-                title = Res.string.feature_challenge_details_last_day_title,
-                message = UiText.Resource(Res.string.feature_challenge_details_last_day_message),
-                confirmLabel = Res.string.feature_challenge_details_last_day_button,
+                title = Res.string.core_designsystem_challenge_last_day_title,
+                message = UiText.Resource(Res.string.core_designsystem_challenge_last_day_message),
+                confirmLabel = Res.string.core_designsystem_challenge_last_day_button,
             )
             ChallengeDialog.UndoFailure -> getState(
-                title = Res.string.feature_challenge_details_undo_failure_title,
-                // Forgetting the last day completes the challenge: no kaizen is left for today.
-                message = if (challenge.dayNumber == Challenge.LAST_DAY) {
-                    UiText.Resource(Res.string.feature_challenge_details_undo_failure_last_day_message)
-                } else {
-                    toText(
-                        Res.string.feature_challenge_details_undo_failure_message,
-                        getTimeLeft(todayEndsAt),
-                    )
-                },
-                confirmLabel = Res.string.feature_challenge_details_undo_failure_button,
+                title = Res.string.core_designsystem_challenge_undo_failure_title,
+                message = getUndoFailureMessage(
+                    isLastDay = challenge.dayNumber == Challenge.LAST_DAY,
+                    timeLeft = todayEndsAt - clock.now(),
+                ),
+                confirmLabel = Res.string.core_designsystem_challenge_undo_failure_button,
             )
-        }
-    }
-
-    /** "h" and "min" read the same in the three languages of the app. */
-    private fun getTimeLeft(until: Instant): String {
-        val timeLeft = until - clock.now()
-
-        return if (timeLeft >= 1.hours) {
-            "${timeLeft.inWholeHours} h"
-        } else {
-            "${timeLeft.inWholeMinutes.coerceAtLeast(1)} min"
         }
     }
 
@@ -402,14 +374,14 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
 
     private fun KError.toChallengeUiText(): UiText {
         val res = when (this) {
-            ChallengeError.NotFound -> Res.string.feature_challenge_details_not_found
-            ChallengeError.DayClosed -> Res.string.feature_challenge_details_day_closed_error
-            ChallengeError.WrongStatus -> Res.string.feature_challenge_details_wrong_status_error
-            ChallengeError.ForgetExpired -> Res.string.feature_challenge_details_forget_expired_error
+            ChallengeError.NotFound -> Res.string.core_designsystem_challenge_not_found
+            ChallengeError.DayClosed -> Res.string.core_designsystem_challenge_day_closed_error
+            ChallengeError.WrongStatus -> Res.string.core_designsystem_challenge_wrong_status_error
+            ChallengeError.ForgetExpired -> Res.string.core_designsystem_challenge_forget_expired_error
             ChallengeError.ForgetAlreadyUsed ->
-                Res.string.feature_challenge_details_forget_already_used_error
+                Res.string.core_designsystem_challenge_forget_already_used_error
             ChallengeError.NothingToForget ->
-                Res.string.feature_challenge_details_nothing_to_forget_error
+                Res.string.core_designsystem_challenge_nothing_to_forget_error
             else -> return toUiText()
         }
 

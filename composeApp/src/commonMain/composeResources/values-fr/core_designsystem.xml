@@ -19,4 +19,29 @@
     <string name="core_designsystem_avatar_8_description">Un personnage excentrique avec des cheveux verts, des lunettes et un clin d'œil.</string>
     <string name="core_designsystem_avatar_9_description">Un personnage mignon aux cheveux rose clair, aux joues rosées et entouré d'étincelles.</string>
     <string name="core_designsystem_true_kaizen_mark_description">Kaizen sans vies</string>
+    <string name="core_designsystem_challenge_not_found">Ce kaizen n’existe plus</string>
+    <string name="core_designsystem_challenge_pause_planned">En pause à partir de demain.</string>
+    <string name="core_designsystem_challenge_time_left">Il te reste %1$s</string>
+    <string name="core_designsystem_challenge_forget_button">J’ai oublié de cocher</string>
+    <string name="core_designsystem_challenge_forget_done">C’est noté : hier compte comme fait.</string>
+    <string name="core_designsystem_challenge_forget_revived">C’est noté : ton kaizen reprend !</string>
+    <string name="core_designsystem_challenge_forget_paused">C’est noté : hier compte comme fait. Ton kaizen est en pause.</string>
+    <string name="core_designsystem_challenge_forget_completed">C’est noté : tu as terminé ton kaizen !</string>
+    <string name="core_designsystem_challenge_completed_message">Bravo, tu as terminé ton kaizen !</string>
+    <string name="core_designsystem_challenge_undo_failure_title">J’ai oublié de cocher</string>
+    <string name="core_designsystem_challenge_undo_failure_message">Hier comptera comme fait et ton kaizen sera sauvé.\nS’il reprend aujourd’hui, il te reste %1$s pour le faire.</string>
+    <string name="core_designsystem_challenge_undo_failure_last_day_message">Hier comptera comme fait : c’était ton 365e jour.</string>
+    <string name="core_designsystem_challenge_undo_failure_button">Je l’avais fait</string>
+    <string name="core_designsystem_challenge_last_day_title">Ton 365e jour</string>
+    <string name="core_designsystem_challenge_last_day_message">C’est ton 365e jour. Tu l’as fait ?\nCette validation ne pourra pas être annulée.</string>
+    <string name="core_designsystem_challenge_last_day_button">Oui, je l’ai fait</string>
+    <string name="core_designsystem_challenge_day_closed_error">La journée est terminée : elle ne peut plus être modifiée.</string>
+    <string name="core_designsystem_challenge_wrong_status_error">Ton kaizen a changé entre-temps.</string>
+    <string name="core_designsystem_challenge_forget_expired_error">Trop tard : seule la journée d’hier peut être rattrapée.</string>
+    <string name="core_designsystem_challenge_forget_already_used_error">Tu as déjà utilisé « J’ai oublié de cocher » aujourd’hui.</string>
+    <string name="core_designsystem_challenge_nothing_to_forget_error">Il n’y a rien à rattraper pour hier.</string>
+    <plurals name="core_designsystem_friend_requests_badge_description">
+        <item quantity="one">%1$d demande d’ami reçue</item>
+        <item quantity="other">%1$d demandes d’ami reçues</item>
+    </plurals>
 </resources>

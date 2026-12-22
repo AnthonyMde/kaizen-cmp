@@ -15,6 +15,7 @@ import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.feature.auth.domain.AuthError
 import com.makapp.kaizen.feature.auth.domain.ProfileRepository
 import com.makapp.kaizen.feature.auth.domain.SessionRepository
+import com.makapp.kaizen.feature.friends.domain.FriendsRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,6 +28,7 @@ import kotlinx.coroutines.launch
 internal class AccountViewModel(
     private val sessionRepository: SessionRepository,
     profileRepository: ProfileRepository,
+    friendsRepository: FriendsRepository,
     private val uiStateConverter: AccountUiStateConverter,
 ) : ViewModel() {
 
@@ -37,11 +39,14 @@ internal class AccountViewModel(
 
     private val profile = profileRepository.observeProfile().toObserved()
 
+    private val receivedRequests = friendsRepository.observeReceivedRequests().toObserved()
+
     private val viewModelState = MutableStateFlow(AccountViewModelState())
 
     val uiState: StateFlow<AccountUiState> = combine(
         viewModelState,
         profile,
+        receivedRequests,
         snapshotFlow { password },
         uiStateConverter::toUiState,
     ).stateInWhileSubscribed(
@@ -49,6 +54,7 @@ internal class AccountViewModel(
         initialValue = uiStateConverter.toUiState(
             viewModelState = viewModelState.value,
             profile = Observed(),
+            receivedRequests = Observed(),
             password = password,
         ),
     )
@@ -171,6 +177,7 @@ internal data class AccountUiState(
     val profile: AccountProfile?,
     val isOffline: Boolean,
     val profileError: UiText?,
+    val friendRequestCount: Int?,
     val mailAppMissingMessage: UiText?,
     val dialog: AccountDialogState?,
     val appVersion: UiText,
