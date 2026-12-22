@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -35,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -103,6 +105,8 @@ internal fun CreateProfileContent(
     modifier: Modifier = Modifier,
     scrollState: ScrollState = rememberScrollState(),
 ) {
+    val isKeyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -182,11 +186,14 @@ internal fun CreateProfileContent(
                 isEnabled = !state.isSubmitting,
             )
         }
-        SubmitButton(
-            isSubmitting = state.isSubmitting,
-            onAction = onAction,
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
+        // Above the keyboard of a small phone, it would cover the field being typed in.
+        if (!isKeyboardOpen) {
+            SubmitButton(
+                isSubmitting = state.isSubmitting,
+                onAction = onAction,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
     }
 }
 
