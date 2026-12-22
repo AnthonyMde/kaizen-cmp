@@ -397,8 +397,8 @@ private fun FavoriteButton(row: FriendRow, onAction: (FriendsAction) -> Unit) {
         onCheckedChange = { onAction(FriendsAction.FavoriteToggled(row.accountId, it)) },
         enabled = !row.isFavoriteChanging,
         colors = IconButtonDefaults.iconToggleButtonColors(
-            contentColor = MaterialTheme.colorScheme.inversePrimary,
-            checkedContentColor = MaterialTheme.colorScheme.inversePrimary,
+            contentColor = MaterialTheme.colorScheme.primary,
+            checkedContentColor = MaterialTheme.colorScheme.primary,
         ),
     ) {
         if (row.isFavoriteChanging) {

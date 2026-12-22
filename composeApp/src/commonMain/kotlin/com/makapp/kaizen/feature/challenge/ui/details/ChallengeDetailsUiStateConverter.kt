@@ -186,7 +186,10 @@ internal class ChallengeDetailsUiStateConverter(private val clock: Clock) {
             yearProgress = challenge.dayNumber.toFloat() / Challenge.LAST_DAY,
             lives = if (challenge.isTrueKaizen) null else toLives(challenge, isEditable),
             statusLabel = UiText.Resource(getStatusLabel(status)),
-            isStatusMuted = status == ChallengeStatus.Paused || status == ChallengeStatus.GivenUp,
+            isStatusMuted = when (status) {
+                is ChallengeStatus.Ongoing, ChallengeStatus.Completed -> false
+                ChallengeStatus.Paused, ChallengeStatus.Failed, ChallengeStatus.GivenUp -> true
+            },
             isStatusClickable = isEditable,
             pauseNotice = if (isPausePlanned) {
                 UiText.Resource(Res.string.feature_challenge_details_pause_planned)

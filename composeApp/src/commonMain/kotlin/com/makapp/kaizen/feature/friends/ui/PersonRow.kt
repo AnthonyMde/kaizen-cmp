@@ -1,5 +1,6 @@
 package com.makapp.kaizen.feature.friends.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -104,6 +106,18 @@ internal fun AcceptButton(
         onClick = onClick,
         modifier = modifier,
         enabled = isEnabled,
+        // Material's own label and border are too pale on a row: the button reads as disabled.
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = MaterialTheme.colorScheme.primary,
+        ),
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (isEnabled) {
+                MaterialTheme.colorScheme.outline
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            },
+        ),
     ) {
         Box(contentAlignment = Alignment.Center) {
             // Kept under the spinner: without its width, the other button would move under the finger.
