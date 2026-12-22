@@ -2,8 +2,13 @@ package com.makapp.kaizen.feature.createchallenge
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.makapp.kaizen.core.designsystem.component.PlaceholderScreen
 import com.makapp.kaizen.core.navigation.Navigator
+import com.makapp.kaizen.feature.createchallenge.ui.commitment.CommitmentScreen
+import com.makapp.kaizen.feature.createchallenge.ui.editinfos.EditInfosScreen
+import com.makapp.kaizen.feature.createchallenge.ui.edittext.EditTextScreen
+import com.makapp.kaizen.feature.createchallenge.ui.edittext.EditedText
+import com.makapp.kaizen.feature.createchallenge.ui.infos.InfosScreen
+import com.makapp.kaizen.feature.createchallenge.ui.motivation.MotivationScreen
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
@@ -35,35 +40,49 @@ fun EntryProviderScope<NavKey>.createChallengeEntries(
 ) {
     entry<CreateChallengeRoute.Infos> { route ->
         if (route.editedChallengeId == null) {
-            PlaceholderScreen(
-                "Infos",
-                "Next" to { navigator.navigateTo(CreateChallengeRoute.Expectations()) },
-                "Back" to { navigator.popBack() },
+            InfosScreen(
+                onNext = { navigator.navigateTo(CreateChallengeRoute.Expectations()) },
+                onLeave = navigator::popBack,
             )
         } else {
-            PlaceholderScreen("Edit infos", "Back" to { navigator.popBack() })
+            EditInfosScreen(
+                challengeId = route.editedChallengeId,
+                onSaved = navigator::popBack,
+                onBack = navigator::popBack,
+            )
         }
     }
     entry<CreateChallengeRoute.Expectations> { route ->
         if (route.editedChallengeId == null) {
-            PlaceholderScreen(
-                "Expectations",
-                "Next" to { navigator.navigateTo(CreateChallengeRoute.Commitment()) },
-                "Back" to { navigator.popBack() },
+            MotivationScreen(
+                onNext = { navigator.navigateTo(CreateChallengeRoute.Commitment()) },
+                onBack = navigator::popBack,
+                onDraftLost = navigator::popBack,
             )
         } else {
-            PlaceholderScreen("Edit expectations", "Back" to { navigator.popBack() })
+            EditTextScreen(
+                challengeId = route.editedChallengeId,
+                editedText = EditedText.Motivation,
+                onSaved = navigator::popBack,
+                onBack = navigator::popBack,
+            )
         }
     }
     entry<CreateChallengeRoute.Commitment> { route ->
         if (route.editedChallengeId == null) {
-            PlaceholderScreen(
-                "Commitment",
-                "Create" to onChallengeCreated,
-                "Back" to { navigator.popBack() },
+            CommitmentScreen(
+                onChallengeCreated = onChallengeCreated,
+                onBack = navigator::popBack,
+                // One at a time, the motivation would flash on the way to the first step.
+                onDraftLost = { repeat(2) { navigator.popBack() } },
             )
         } else {
-            PlaceholderScreen("Edit commitment", "Back" to { navigator.popBack() })
+            EditTextScreen(
+                challengeId = route.editedChallengeId,
+                editedText = EditedText.Commitment,
+                onSaved = navigator::popBack,
+                onBack = navigator::popBack,
+            )
         }
     }
 }
