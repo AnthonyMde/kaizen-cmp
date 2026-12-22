@@ -8,7 +8,7 @@
     <string name="feature_createchallenge_kaizen_with_lives_title">Reto con vidas</string>
     <string name="feature_createchallenge_kaizen_with_lives_text">También 365 días, pero una vida te rescata si te saltas uno.</string>
     <string name="feature_createchallenge_lives_label">Número de vidas</string>
-    <string name="feature_createchallenge_lives_new_info">La cantidad de días que puedes saltarte en todo el kaizen (máx. %1$d). Podrás añadir vidas, pero nunca quitarlas.</string>
+    <string name="feature_createchallenge_lives_new_info">La cantidad de días que puedes saltarte en todo el reto (máx. %1$d). Podrás añadir vidas, pero nunca quitarlas.</string>
     <string name="feature_createchallenge_lives_raise_info">Solo puedes aumentar tu número de vidas (máx. %1$d).</string>
     <string name="feature_createchallenge_lives_add_description">Añadir una vida</string>
     <string name="feature_createchallenge_lives_remove_description">Quitar una vida</string>

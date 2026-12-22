@@ -8,7 +8,7 @@
     <string name="feature_createchallenge_kaizen_with_lives_title">Challenge with lives</string>
     <string name="feature_createchallenge_kaizen_with_lives_text">365 days too, but a life catches you if you miss one.</string>
     <string name="feature_createchallenge_lives_label">Number of lives</string>
-    <string name="feature_createchallenge_lives_new_info">The number of days you can miss in the whole kaizen (max. %1$d). You can add lives later, but never remove any.</string>
+    <string name="feature_createchallenge_lives_new_info">The number of days you can miss in the whole challenge (max. %1$d). You can add lives later, but never remove any.</string>
     <string name="feature_createchallenge_lives_raise_info">You can only increase your number of lives (max. %1$d).</string>
     <string name="feature_createchallenge_lives_add_description">Add a life</string>
     <string name="feature_createchallenge_lives_remove_description">Remove a life</string>
