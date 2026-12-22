@@ -1,38 +1,31 @@
 package com.makapp.kaizen
 
-import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.core.view.WindowCompat
 import com.makapp.kaizen.app.App
-import com.makapp.kaizen.domain.app.initializeUserSession
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        var isFirstScreenShown = false
+
+        installSplashScreen().setKeepOnScreenCondition { !isFirstScreenShown }
+        // `light` keeps the icons dark even when the system is dark: the app has a light theme only.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
 
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-        // TODO: Use this line when lightTheme is not forced anymore.
-        //insetsController.isAppearanceLightStatusBars = isLightTheme()
-        insetsController.isAppearanceLightStatusBars = true
-        window.statusBarColor = Color.TRANSPARENT
-
         setContent {
-            App(userSession = initializeUserSession())
-        }
-    }
-
-    @Suppress("unused")
-    private fun isLightTheme(): Boolean {
-        return when (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
-            Configuration.UI_MODE_NIGHT_NO -> true // Light mode
-            Configuration.UI_MODE_NIGHT_YES -> false // Dark mode
-            else -> true // Default to light
+            App(
+                isDebugBuild = BuildConfig.DEBUG,
+                onFirstScreenShown = { isFirstScreenShown = true },
+            )
         }
     }
 }

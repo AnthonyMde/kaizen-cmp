@@ -44,6 +44,9 @@ android {
         versionCode = 7
         versionName = "1.4.1"
     }
+    buildFeatures {
+        buildConfig = true
+    }
     lint {
         disable.add("NullSafeMutableLiveData")
     }
@@ -94,8 +97,8 @@ android {
     }
 }
 
-// Lets a machine without google-services.json still compile a debug build, which then crashes at
-// launch (no default FirebaseApp). Release is checked below.
+// Lets a machine without google-services.json still compile and run a debug build. Release is
+// checked below.
 googleServices {
     missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
 }

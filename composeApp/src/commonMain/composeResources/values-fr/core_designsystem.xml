@@ -1,0 +1,14 @@
+<resources>
+    <string name="core_designsystem_unknown_error">Oups, une erreur technique est survenue.</string>
+    <string name="core_designsystem_confirmation_modal_cancel_button">Annuler</string>
+    <string name="core_designsystem_back_top_bar_back_description">Revenir en arrière</string>
+    <string name="core_designsystem_avatar_1_description">Un personnage joyeux aux cheveux bouclés foncés entouré d'étincelles.</string>
+    <string name="core_designsystem_avatar_2_description">Un personnage espiègle aux cheveux roses faisant un clin d'œil, sur un fond jaune.</string>
+    <string name="core_designsystem_avatar_3_description">Un personnage lumineux avec des cheveux blonds attachés en queue de cheval, portant de grandes lunettes et sur un fond bleu sarcelle.</string>
+    <string name="core_designsystem_avatar_4_description">Un personnage heureux aux cheveux violets et aux yeux en forme de cœur, entouré d'étincelles.</string>
+    <string name="core_designsystem_avatar_5_description">Un personnage souriant avec des cheveux blond clair et un t-shirt jaune, entouré d'étincelles.</string>
+    <string name="core_designsystem_avatar_6_description">Un personnage joyeux aux cheveux courts foncés et un t-shirt couleur pêche, entouré d'étincelles.</string>
+    <string name="core_designsystem_avatar_7_description">Un personnage amical aux cheveux brun foncé, portant des boucles d'oreilles et affichant un grand sourire.</string>
+    <string name="core_designsystem_avatar_8_description">Un personnage excentrique avec des cheveux verts, des lunettes et un clin d'œil.</string>
+    <string name="core_designsystem_avatar_9_description">Un personnage mignon aux cheveux rose clair, aux joues rosées et entouré d'étincelles.</string>
+</resources>
