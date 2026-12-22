@@ -21,6 +21,8 @@ jetbrains-navigation3 = "1.2.0"
 # The version jetbrains-navigation3 resolves (screens intercepting back): bump the two together.
 jetbrains-navigationevent = "1.1.0"
 kotlin = "2.4.21"
+# Declared to hold this version: Compose and lifecycle alone would resolve 1.9.0.
+kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.12.0"
 kotlinx-collections-immutable = "0.5.2"
 # Forced to 0.7+ by Compose material3 anyway: `Clock`/`Instant` now come from `kotlin.time`.
@@ -50,6 +52,7 @@ navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:nav
 lifecycle-viewmodel-navigation3 = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "androidx-lifecycle" }
 lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 
+coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-date" }
 collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
 serialization-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
