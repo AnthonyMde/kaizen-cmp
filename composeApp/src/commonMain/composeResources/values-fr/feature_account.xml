@@ -4,7 +4,7 @@
     <string name="feature_account_edit_profile_description">Modifier mon profil</string>
     <string name="feature_account_create_challenge_row">Créer un kaizen</string>
     <string name="feature_account_friends_row">Mes amis</string>
-    <string name="feature_account_archives_row">Mes kaizens archivés</string>
+    <string name="feature_account_archives_row">Mes kaizen archivés</string>
     <string name="feature_account_terms_row">Conditions d’utilisation</string>
     <string name="feature_account_privacy_policy_row">Politique de confidentialité</string>
     <string name="feature_account_contact_row">Nous contacter</string>
@@ -15,7 +15,7 @@
     <string name="feature_account_sign_out_dialog_subtitle">Es-tu sûr de vouloir te déconnecter ?</string>
     <string name="feature_account_sign_out_dialog_button">Se déconnecter</string>
     <string name="feature_account_delete_dialog_title">Attention</string>
-    <string name="feature_account_delete_dialog_subtitle">Tu es sur le point de supprimer ton compte. Cette action est irréversible.\n\nTes kaizens, tes amis, tes favoris et les demandes d’ami seront effacés, et ton pseudo sera libéré.</string>
+    <string name="feature_account_delete_dialog_subtitle">Tu es sur le point de supprimer ton compte. Cette action est irréversible.\n\nTes kaizen, tes amis, tes favoris et les demandes d’ami seront effacés, et ton pseudo sera libéré.</string>
     <string name="feature_account_delete_dialog_password_label">Mot de passe</string>
     <string name="feature_account_delete_dialog_password_placeholder">Ton mot de passe</string>
     <string name="feature_account_delete_dialog_password_empty_error">Le champ mot de passe ne doit pas être vide.</string>

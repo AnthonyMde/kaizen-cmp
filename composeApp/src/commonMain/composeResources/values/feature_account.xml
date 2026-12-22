@@ -4,7 +4,7 @@
     <string name="feature_account_edit_profile_description">Edit my profile</string>
     <string name="feature_account_create_challenge_row">Create a kaizen</string>
     <string name="feature_account_friends_row">My friends</string>
-    <string name="feature_account_archives_row">My archived kaizens</string>
+    <string name="feature_account_archives_row">My archived kaizen</string>
     <string name="feature_account_terms_row">Terms of use</string>
     <string name="feature_account_privacy_policy_row">Privacy policy</string>
     <string name="feature_account_contact_row">Contact us</string>
@@ -15,7 +15,7 @@
     <string name="feature_account_sign_out_dialog_subtitle">Are you sure you want to log out?</string>
     <string name="feature_account_sign_out_dialog_button">Log out</string>
     <string name="feature_account_delete_dialog_title">Be careful</string>
-    <string name="feature_account_delete_dialog_subtitle">You are about to delete your account. This cannot be undone.\n\nYour kaizens, friends, favorites and friend requests will be erased, and your username will be freed.</string>
+    <string name="feature_account_delete_dialog_subtitle">You are about to delete your account. This cannot be undone.\n\nYour kaizen, friends, favorites and friend requests will be erased, and your username will be freed.</string>
     <string name="feature_account_delete_dialog_password_label">Password</string>
     <string name="feature_account_delete_dialog_password_placeholder">Your password</string>
     <string name="feature_account_delete_dialog_password_empty_error">Password field should not be empty.</string>
