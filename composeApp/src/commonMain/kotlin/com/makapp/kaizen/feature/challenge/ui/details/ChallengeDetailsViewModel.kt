@@ -234,6 +234,8 @@ internal data class ChallengeDetailsUiState(
 internal sealed interface ChallengeDetailsContentState {
     data object Placeholder : ChallengeDetailsContentState
 
+    data object Unavailable : ChallengeDetailsContentState
+
     data object NotFound : ChallengeDetailsContentState
 
     data class Loaded(

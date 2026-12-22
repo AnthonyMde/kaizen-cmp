@@ -33,7 +33,7 @@ internal fun getSampleChallenges(getToday: (ownerId: String) -> LocalDate): List
         getSampleChallenge("life-lost", anna, "Run 3 km", today, dayNumber = 45, maxLives = 3)
             .copy(usedLives = 1, lastMissedDay = yesterday),
         getSampleChallenge("last-day", anna, "Meditate", today, dayNumber = Challenge.LAST_DAY)
-            .copy(isDoneToday = true, motivation = "Stay calm."),
+            .copy(motivation = "Stay calm."),
         getSampleChallenge("pause-planned", anna, "Practice piano", today, dayNumber = 60, maxLives = 5)
             .copy(isPausePlanned = true),
         getSampleChallenge(

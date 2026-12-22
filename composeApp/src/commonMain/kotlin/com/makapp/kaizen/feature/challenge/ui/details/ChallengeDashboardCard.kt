@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -112,17 +113,7 @@ internal fun ChallengeDashboardCard(
         Button(
             onClick = { onAction(ChallengeDetailsAction.StatusClicked) },
             enabled = state.isStatusClickable,
-            colors = if (state.isStatusMuted) {
-                ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiary,
-                    contentColor = MaterialTheme.colorScheme.onTertiary,
-                )
-            },
+            colors = getStatusButtonColors(isMuted = state.isStatusMuted),
         ) {
             Text(
                 text = state.statusLabel.asString(),
@@ -144,6 +135,28 @@ internal fun ChallengeDashboardCard(
             )
         }
     }
+}
+
+// A chip which opens nothing still says the status: Material's disabled colors would hide it.
+@Composable
+private fun getStatusButtonColors(isMuted: Boolean): ButtonColors {
+    val containerColor = if (isMuted) {
+        MaterialTheme.colorScheme.surfaceVariant
+    } else {
+        MaterialTheme.colorScheme.tertiary
+    }
+    val contentColor = if (isMuted) {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    } else {
+        MaterialTheme.colorScheme.onTertiary
+    }
+
+    return ButtonDefaults.buttonColors(
+        containerColor = containerColor,
+        contentColor = contentColor,
+        disabledContainerColor = containerColor,
+        disabledContentColor = contentColor,
+    )
 }
 
 @Composable

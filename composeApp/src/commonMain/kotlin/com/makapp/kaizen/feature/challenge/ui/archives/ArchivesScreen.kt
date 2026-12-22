@@ -1,11 +1,11 @@
 package com.makapp.kaizen.feature.challenge.ui.archives
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -33,27 +33,34 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.asString
 import com.makapp.kaizen.core.designsystem.component.BackTopBar
 import com.makapp.kaizen.core.designsystem.component.FormErrorText
 import com.makapp.kaizen.core.designsystem.component.OfflineBanner
+import com.makapp.kaizen.core.designsystem.component.SectionMessage
 import com.makapp.kaizen.core.designsystem.component.TrueKaizenMark
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
+import com.makapp.kaizen.core.designsystem.theme.customColors
 import kaizen.composeapp.generated.resources.Res
-import kaizen.composeapp.generated.resources.challenge_failed_stamp
 import kaizen.composeapp.generated.resources.feature_challenge_archives_empty_subtitle
 import kaizen.composeapp.generated.resources.feature_challenge_archives_empty_title
 import kaizen.composeapp.generated.resources.feature_challenge_archives_title
+import kaizen.composeapp.generated.resources.feature_challenge_archives_unavailable
 import kotlinx.collections.immutable.persistentListOf
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -112,6 +119,10 @@ internal fun ArchivesContent(
             }
             when (val content = state.content) {
                 ArchivesContentState.Placeholder -> ArchivesPlaceholder()
+                ArchivesContentState.Unavailable -> SectionMessage(
+                    text = stringResource(Res.string.feature_challenge_archives_unavailable),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp),
+                )
                 ArchivesContentState.Empty -> EmptyArchives(modifier = Modifier.fillMaxSize())
                 is ArchivesContentState.Sections -> ArchiveList(
                     state = content,
@@ -177,7 +188,10 @@ private fun ArchivedChallengeRow(
         ArchivedEnd.Failed -> MaterialTheme.colorScheme.outlineVariant
     }
 
-    Row(
+    // Narrower than this, a name of the longest length no longer shows whole in two lines.
+    val nameMinWidth = 130.dp * LocalDensity.current.fontScale
+
+    FlowRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
@@ -194,10 +208,13 @@ private fun ArchivedChallengeRow(
             .heightIn(min = 64.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Column(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .widthIn(min = nameMinWidth),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
@@ -217,32 +234,56 @@ private fun ArchivedChallengeRow(
                 )
             }
         }
-        Text(
-            text = state.dayReached.asString(),
-            color = textColor,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        if (isFailed) {
-            Image(
-                painter = painterResource(Res.drawable.challenge_failed_stamp),
-                contentDescription = state.endLabel.asString(),
-                modifier = Modifier
-                    .width(72.dp)
-                    .height(22.dp),
-            )
-        } else {
+        // Together, so that both go under a name which needs the whole width.
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
-                text = state.endLabel.asString(),
+                text = state.dayReached.asString(),
                 color = textColor,
+                fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.bodyMedium,
             )
+            if (isFailed) {
+                FailedStamp(label = state.endLabel.asString())
+            } else {
+                Text(
+                    text = state.endLabel.asString(),
+                    color = textColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun FailedStamp(label: String, modifier: Modifier = Modifier) {
+    val color = MaterialTheme.customColors.failedStamp
+
+    Text(
+        text = label,
+        modifier = modifier
+            .drawBehind {
+                val rule = Size(width = size.width, height = 1.5.dp.toPx())
+
+                drawRect(color = color, size = rule)
+                drawRect(color = color, topLeft = Offset(0f, size.height - rule.height), size = rule)
+            }
+            .padding(horizontal = 2.dp, vertical = 2.dp),
+        color = color,
+        fontFamily = FontFamily.Serif,
+        fontWeight = FontWeight.Black,
+        letterSpacing = 1.sp,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        style = MaterialTheme.typography.titleMedium,
+    )
 }
 
 @Composable
@@ -321,7 +362,7 @@ private fun ArchivesContentPreview() {
                                     dayReached = UiText.Raw("Day 12"),
                                     isTrueKaizen = true,
                                     end = ArchivedEnd.Failed,
-                                    endLabel = UiText.Raw("Failed"),
+                                    endLabel = UiText.Raw("FAILED"),
                                 ),
                             ),
                         ),

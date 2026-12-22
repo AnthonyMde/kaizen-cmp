@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,7 +34,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -350,22 +355,34 @@ private fun AccountRows(
             icon = rememberVectorPainter(Icons.Default.Lock),
             onClick = { onAction(AccountAction.PrivacyPolicyClicked) },
         )
-        if (mailAppMissingMessage != null) {
-            // Selectable: the address is to be copied elsewhere. Above the row just tapped: below
-            // it, the message could land out of sight.
-            SelectionContainer {
-                // No `maxLines`: a cut address could not be written to.
-                Text(
-                    text = mailAppMissingMessage.asString(),
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-        }
         AccountRow(
             title = stringResource(Res.string.feature_account_contact_row),
             icon = rememberVectorPainter(Icons.Default.Email),
             onClick = { onAction(AccountAction.ContactClicked) },
+        )
+        if (mailAppMissingMessage != null) {
+            MailAppMissingMessage(text = mailAppMissingMessage.asString())
+        }
+    }
+}
+
+@Composable
+private fun MailAppMissingMessage(text: String, modifier: Modifier = Modifier) {
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    // Below the row just tapped, the message can land out of sight.
+    LaunchedEffect(Unit) {
+        // Not placed before the next frame: there is nothing to scroll to yet.
+        withFrameNanos {}
+        bringIntoViewRequester.bringIntoView()
+    }
+    // Selectable: the address is to be copied elsewhere.
+    SelectionContainer(modifier = modifier.bringIntoViewRequester(bringIntoViewRequester)) {
+        // No `maxLines`: a cut address could not be written to.
+        Text(
+            text = text,
+            modifier = Modifier.padding(horizontal = 16.dp),
+            style = MaterialTheme.typography.bodyMedium,
         )
     }
 }

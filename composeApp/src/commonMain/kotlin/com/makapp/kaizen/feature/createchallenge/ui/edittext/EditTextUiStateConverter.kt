@@ -5,8 +5,11 @@ import com.makapp.kaizen.core.common.Observed
 import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.feature.challenge.domain.Challenge
 import com.makapp.kaizen.feature.createchallenge.ui.EditFormStatus
+import com.makapp.kaizen.feature.createchallenge.ui.LeaveStep
 import com.makapp.kaizen.feature.createchallenge.ui.getEditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.getEditNotice
+import com.makapp.kaizen.feature.createchallenge.ui.hasUnsavedText
+import com.makapp.kaizen.feature.createchallenge.ui.shouldHandleBack
 import com.makapp.kaizen.feature.createchallenge.ui.toEditErrorText
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_createchallenge_commitment_info
@@ -23,6 +26,8 @@ internal class EditTextUiStateConverter {
         viewModelState: EditTextViewModelState,
         challenge: Observed<Challenge>,
         isFormFilled: Boolean,
+        text: String,
+        initialText: String,
     ): EditTextUiState {
         val status = getEditFormStatus(challenge, isFormFilled)
 
@@ -49,6 +54,11 @@ internal class EditTextUiStateConverter {
             notice = getEditNotice(challenge),
             isFormEnabled = status == EditFormStatus.Editable && !viewModelState.isSubmitting,
             isSubmitting = viewModelState.isSubmitting,
+            shouldHandleBack = shouldHandleBack(
+                isSubmitting = viewModelState.isSubmitting,
+                hasChanges = hasUnsavedText(status, text, initialText),
+            ),
+            isDiscardDialogShown = viewModelState.leaveStep == LeaveStep.ConfirmationAsked,
         )
     }
 
