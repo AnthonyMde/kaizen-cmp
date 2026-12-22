@@ -45,7 +45,6 @@ internal class EditInfosUiStateConverter {
             },
             shouldHandleBack = shouldHandleBack(
                 isSubmitting = viewModelState.isSubmitting,
-                leaveStep = viewModelState.leaveStep,
                 hasChanges = hasUnsavedInfos(
                     status = status,
                     name = name,

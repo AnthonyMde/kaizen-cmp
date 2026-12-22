@@ -202,6 +202,8 @@ internal class EditInfosViewModel(
     private fun leave() {
         // A failure would be lost with the screen.
         if (viewModelState.value.isSubmitting) return
+        // Changes just discarded are still in the fields: asking again would pop a second screen.
+        if (viewModelState.value.leaveStep == LeaveStep.Leaving) return
 
         if (hasChanges) {
             viewModelState.update { it.copy(leaveStep = LeaveStep.ConfirmationAsked) }

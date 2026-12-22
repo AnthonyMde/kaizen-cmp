@@ -49,9 +49,9 @@ internal fun StepTextForm(
             maxLength = Challenge.MAX_TEXT_LENGTH,
             placeholder = placeholder,
             isEnabled = isEnabled,
-            // Taller, the field and its counter no longer fit above the keyboard of a small screen at
-            // a large font scale. Past that, the text scrolls inside.
-            lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 5),
+            // Taller, the field and its counter no longer fit between the offline banner and the
+            // keyboard of a small screen at a large font scale. Past that, the text scrolls inside.
+            lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 4),
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
             ),

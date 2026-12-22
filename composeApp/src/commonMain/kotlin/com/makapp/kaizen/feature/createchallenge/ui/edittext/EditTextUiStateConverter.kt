@@ -6,10 +6,10 @@ import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.feature.challenge.domain.Challenge
 import com.makapp.kaizen.feature.createchallenge.ui.EditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.LeaveStep
-import com.makapp.kaizen.feature.createchallenge.ui.hasUnsavedText
-import com.makapp.kaizen.feature.createchallenge.ui.shouldHandleBack
 import com.makapp.kaizen.feature.createchallenge.ui.getEditFormStatus
 import com.makapp.kaizen.feature.createchallenge.ui.getEditNotice
+import com.makapp.kaizen.feature.createchallenge.ui.hasUnsavedText
+import com.makapp.kaizen.feature.createchallenge.ui.shouldHandleBack
 import com.makapp.kaizen.feature.createchallenge.ui.toEditErrorText
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_createchallenge_commitment_info
@@ -56,7 +56,6 @@ internal class EditTextUiStateConverter {
             isSubmitting = viewModelState.isSubmitting,
             shouldHandleBack = shouldHandleBack(
                 isSubmitting = viewModelState.isSubmitting,
-                leaveStep = viewModelState.leaveStep,
                 hasChanges = hasUnsavedText(status, text, initialText),
             ),
             isDiscardDialogShown = viewModelState.leaveStep == LeaveStep.ConfirmationAsked,

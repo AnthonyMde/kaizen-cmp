@@ -94,7 +94,12 @@ fun MessageHost(
                     MessageSnackbar(
                         message = visuals.message,
                         type = visuals.type,
-                        modifier = Modifier.clickable(onClick = data::dismiss),
+                        // No ripple: it would draw a rectangle past the rounded corners.
+                        modifier = Modifier.clickable(
+                            interactionSource = null,
+                            indication = null,
+                            onClick = data::dismiss,
+                        ),
                     )
                 }
             }

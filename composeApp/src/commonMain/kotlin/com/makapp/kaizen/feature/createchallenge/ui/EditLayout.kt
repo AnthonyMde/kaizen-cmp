@@ -74,15 +74,9 @@ internal fun hasUnsavedText(
     initialText: String,
 ): Boolean = status == EditFormStatus.Editable && text.trim() != initialText.trim()
 
-internal fun shouldHandleBack(
-    isSubmitting: Boolean,
-    leaveStep: LeaveStep,
-    hasChanges: Boolean,
-): Boolean = when {
+internal fun shouldHandleBack(isSubmitting: Boolean, hasChanges: Boolean): Boolean = when {
     // A failure would be lost with the screen.
     isSubmitting -> true
-    // A back during the exit transition would be caught by the leaving screen.
-    leaveStep == LeaveStep.Leaving -> false
     else -> hasChanges
 }
 
@@ -111,6 +105,14 @@ internal fun DiscardEditDialog(
         onConfirmClick = onConfirmClick,
         onDismiss = onDismiss,
     )
+}
+
+@Preview
+@Composable
+private fun DiscardEditDialogPreview() {
+    PreviewTheme {
+        DiscardEditDialog(onConfirmClick = {}, onDismiss = {})
+    }
 }
 
 /** One step of the creation, on a challenge that exists: [form] shows once it is loaded. */

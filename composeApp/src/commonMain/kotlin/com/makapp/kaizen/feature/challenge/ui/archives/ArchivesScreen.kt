@@ -188,8 +188,8 @@ private fun ArchivedChallengeRow(
         ArchivedEnd.Failed -> MaterialTheme.colorScheme.outlineVariant
     }
 
-    // Narrower than this, the name no longer shows whole in two lines.
-    val nameMinWidth = 110.dp * LocalDensity.current.fontScale
+    // Narrower than this, a name of the longest length no longer shows whole in two lines.
+    val nameMinWidth = 130.dp * LocalDensity.current.fontScale
 
     FlowRow(
         modifier = Modifier
