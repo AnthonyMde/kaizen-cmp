@@ -49,6 +49,9 @@ interface ChallengesRepository {
     /**
      * [day] is the [ChallengeStatus.Ongoing.today] the screen showed, so that a tap at 04:00 never
      * checks the wrong day: it fails with [ChallengeError.DayClosed].
+     *
+     * Checking [Challenge.LAST_DAY] completes the challenge at once and can't be undone: ask for a
+     * confirmation before.
      */
     suspend fun setDone(id: String, day: LocalDate, isDone: Boolean): KResult<Unit>
 

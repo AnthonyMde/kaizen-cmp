@@ -136,6 +136,8 @@ internal data class StoredChallenge(
         // Before the status: at 04:00 the challenge may also have paused or ended.
         day != today -> KResult.Failure(ChallengeError.DayClosed)
         status != StoredStatus.Ongoing -> KResult.Failure(ChallengeError.WrongStatus)
+        isDone && dayNumber == Challenge.LAST_DAY ->
+            KResult.Success(copy(isDoneToday = true, status = StoredStatus.Completed, lastDay = today))
         else -> KResult.Success(copy(isDoneToday = isDone))
     }
 
