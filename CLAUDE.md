@@ -100,7 +100,8 @@ Few tests, on purpose: a green run says nothing about a screen. Before calling a
 
 **A test exists only to pin a trap**: an edge case hard to understand that would otherwise need
 the same comment at every site. Run them after any change to the challenge rules
-(`ChallengeRulesTest`), and never edit one to make it pass: ask first. Test doubles are hand-written fakes, never a mocking library.
+(`ChallengeRulesTest`), and never edit one to make it pass: ask first. Test doubles are hand-written
+fakes, never a mocking library.
 
 ## Architecture (cross-cutting)
 
