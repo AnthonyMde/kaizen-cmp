@@ -11,7 +11,6 @@ import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.component.ConfirmationModalType
 import com.makapp.kaizen.feature.challenge.domain.ChallengesRepository
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -23,7 +22,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 
 internal class ChallengeDetailsViewModel(
@@ -114,10 +112,7 @@ internal class ChallengeDetailsViewModel(
 
         viewModelState.update { it.copy(isSavingToday = true) }
         viewModelScope.launch {
-            // Leaving the screen right after the tap must not drop the check: it would cost a life.
-            val result = withContext(NonCancellable) {
-                challengesRepository.setDone(challengeId, action.day, action.isDone)
-            }
+            val result = challengesRepository.setDone(challengeId, action.day, action.isDone)
 
             viewModelState.update { it.copy(isSavingToday = false) }
             if (result is KResult.Failure) showError(result.error)
@@ -135,11 +130,7 @@ internal class ChallengeDetailsViewModel(
 
         viewModelState.update { it.copy(isForgetting = true) }
         viewModelScope.launch {
-            // As for the check of today, leaving the screen must not drop it.
-            val result = withContext(NonCancellable) {
-                challengesRepository.forgetMissedDay(challengeId)
-            }
-            when (result) {
+            when (val result = challengesRepository.forgetMissedDay(challengeId)) {
                 is KResult.Success -> showForgetSuccess(wasFailed = false)
                 is KResult.Failure -> showError(result.error)
             }
