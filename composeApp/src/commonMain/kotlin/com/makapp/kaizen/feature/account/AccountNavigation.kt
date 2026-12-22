@@ -2,9 +2,9 @@ package com.makapp.kaizen.feature.account
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.makapp.kaizen.core.designsystem.component.PlaceholderScreen
 import com.makapp.kaizen.core.navigation.Navigator
 import com.makapp.kaizen.feature.account.ui.account.AccountScreen
+import com.makapp.kaizen.feature.account.ui.profile.ProfileScreen
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
@@ -40,6 +40,6 @@ fun EntryProviderScope<NavKey>.accountEntries(
         )
     }
     entry<AccountRoute.Profile> {
-        PlaceholderScreen("Profile", "Back" to { navigator.popBack() })
+        ProfileScreen(onBack = navigator::popBack)
     }
 }

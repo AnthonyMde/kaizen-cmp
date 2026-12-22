@@ -14,6 +14,8 @@ import kotlinx.collections.immutable.persistentListOf
 
 internal class AccountUiStateConverter {
 
+    private val versionText = UiText.Raw(appVersion)
+
     val openLinkFailedEvent: AccountEvent =
         AccountEvent.ShowError(UiText.Resource(Res.string.feature_account_link_error))
 
@@ -25,7 +27,6 @@ internal class AccountUiStateConverter {
         profile = profile.value?.toAccountProfile(),
         isOffline = profile.error == CommonError.NetworkUnreachable,
         profileError = when (val error = profile.error) {
-            // The banner says it.
             null, CommonError.NetworkUnreachable -> null
             else -> error.toUiText()
         },
@@ -38,7 +39,7 @@ internal class AccountUiStateConverter {
             null
         },
         dialog = viewModelState.dialog?.toState(password),
-        appVersion = UiText.Raw(appVersion),
+        appVersion = versionText,
     )
 
     private fun Profile.toAccountProfile() = AccountProfile(

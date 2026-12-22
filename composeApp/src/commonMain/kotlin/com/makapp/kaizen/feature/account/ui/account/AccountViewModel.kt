@@ -160,7 +160,6 @@ internal sealed interface AccountDialog {
 
 // region UiState, Action, Event
 
-/** @property profile `null` until the first answer. */
 @Immutable
 internal data class AccountUiState(
     val profile: AccountProfile?,
