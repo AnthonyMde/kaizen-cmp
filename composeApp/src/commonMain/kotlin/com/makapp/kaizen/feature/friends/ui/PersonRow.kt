@@ -1,0 +1,124 @@
+package com.makapp.kaizen.feature.friends.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.makapp.kaizen.core.designsystem.component.avatars
+import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
+import kaizen.composeapp.generated.resources.Res
+import kaizen.composeapp.generated.resources.feature_friends_request_accept_button
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+
+internal val PersonRowShape = RoundedCornerShape(16.dp)
+internal val PersonRowMinHeight = 76.dp
+
+/** Someone, with what can be done about them at the [end] of the row. */
+@Composable
+internal fun PersonRow(
+    label: String,
+    avatarIndex: Int,
+    modifier: Modifier = Modifier,
+    containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
+    contentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+    end: @Composable RowScope.() -> Unit,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(color = containerColor, shape = PersonRowShape)
+            .heightIn(min = PersonRowMinHeight)
+            .padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(
+            painter = painterResource(avatars[avatarIndex].image),
+            contentDescription = null,
+            modifier = Modifier.size(44.dp),
+        )
+        Text(
+            text = label,
+            modifier = Modifier.weight(1f),
+            color = contentColor,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        end()
+    }
+}
+
+@Composable
+internal fun AcceptButton(
+    isLoading: Boolean,
+    isEnabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = isEnabled,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            // Kept under the spinner: without its width, the other button would move under the finger.
+            Text(
+                text = stringResource(Res.string.feature_friends_request_accept_button),
+                modifier = Modifier.alpha(if (isLoading) 0f else 1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (isLoading) RowSpinner()
+        }
+    }
+}
+
+@Composable
+internal fun RowSpinner(modifier: Modifier = Modifier) {
+    CircularProgressIndicator(
+        modifier = modifier.size(20.dp),
+        strokeWidth = 2.dp,
+    )
+}
+
+@Preview
+@Composable
+private fun PersonRowPreview() {
+    PreviewTheme {
+        PersonRow(label = "Hugo", avatarIndex = 4) {
+            AcceptButton(isLoading = false, isEnabled = true, onClick = {})
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun PersonRowLoadingPreview() {
+    PreviewTheme {
+        PersonRow(label = "Hugo", avatarIndex = 4) {
+            AcceptButton(isLoading = true, isEnabled = false, onClick = {})
+        }
+    }
+}
