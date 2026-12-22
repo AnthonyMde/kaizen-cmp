@@ -1,2 +1,35 @@
 <resources>
+    <string name="feature_account_title">My account</string>
+    <string name="feature_account_sign_out_description">Log out</string>
+    <string name="feature_account_edit_profile_description">Edit my profile</string>
+    <string name="feature_account_create_challenge_row">Create a kaizen</string>
+    <string name="feature_account_friends_row">My friends</string>
+    <string name="feature_account_archives_row">My archived kaizens</string>
+    <string name="feature_account_terms_row">Terms of use</string>
+    <string name="feature_account_privacy_policy_row">Privacy policy</string>
+    <string name="feature_account_contact_row">Contact us</string>
+    <string name="feature_account_no_mail_app_message">There is no email app on this device. Write to us at %1$s.</string>
+    <string name="feature_account_link_error">This page could not be opened.</string>
+    <string name="feature_account_delete_button">Delete my account</string>
+    <string name="feature_account_sign_out_dialog_title">Log out</string>
+    <string name="feature_account_sign_out_dialog_subtitle">Are you sure you want to log out?</string>
+    <string name="feature_account_sign_out_dialog_button">Log out</string>
+    <string name="feature_account_delete_dialog_title">Be careful</string>
+    <string name="feature_account_delete_dialog_subtitle">You are about to delete your account. This cannot be undone.\n\nYour kaizens, friends, favorites and friend requests will be erased, and your username will be freed.</string>
+    <string name="feature_account_delete_dialog_password_label">Password</string>
+    <string name="feature_account_delete_dialog_password_placeholder">Your password</string>
+    <string name="feature_account_delete_dialog_password_empty_error">Password field should not be empty.</string>
+    <string name="feature_account_delete_dialog_wrong_password_error">Wrong password.</string>
+    <string name="feature_account_delete_dialog_error">Something went wrong during deletion. Please, retry or contact support.</string>
+    <string name="feature_account_delete_dialog_button">Delete (permanent)</string>
+    <string name="feature_account_profile_title">My profile</string>
+    <string name="feature_account_profile_username_fixed">Your username cannot be changed.</string>
+    <string name="feature_account_profile_display_name_label">Display name</string>
+    <string name="feature_account_profile_display_name_support">What others will see (optional).</string>
+    <string name="feature_account_profile_display_name_too_long_error">Display name must not exceed %1$d characters.</string>
+    <string name="feature_account_profile_save_button">Save</string>
+    <string name="feature_account_profile_saved_message">Your profile has been updated.</string>
+    <string name="feature_account_profile_discard_dialog_title">Leave without saving?</string>
+    <string name="feature_account_profile_discard_dialog_subtitle">Your changes will be lost.</string>
+    <string name="feature_account_profile_discard_dialog_button">Leave without saving</string>
 </resources>
