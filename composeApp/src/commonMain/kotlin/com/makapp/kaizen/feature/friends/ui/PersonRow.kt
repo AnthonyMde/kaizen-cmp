@@ -34,7 +34,6 @@ import org.jetbrains.compose.resources.stringResource
 internal val PersonRowShape = RoundedCornerShape(16.dp)
 internal val PersonRowMinHeight = 76.dp
 
-/** Someone, with what can be done about them at the [end] of the row. */
 @Composable
 internal fun PersonRow(
     label: String,

@@ -25,7 +25,7 @@
     <string name="feature_friends_options_description">Mostrar las opciones</string>
     <string name="feature_friends_remove_button">Eliminar de mis amigos</string>
     <string name="feature_friends_remove_dialog_title">¿Eliminar a este amigo?</string>
-    <string name="feature_friends_remove_dialog_subtitle">%1$s y tú ya no verán sus kaizen. No recibirá ningún mensaje y podrán volver a invitarse.</string>
+    <string name="feature_friends_remove_dialog_subtitle">Ya no verás los kaizen de %1$s, y %1$s ya no verá los tuyos. No recibirá ningún mensaje y podrán volver a invitarse.</string>
     <string name="feature_friends_remove_dialog_button">Eliminar</string>
     <string name="feature_friends_already_friends_error">Ya son amigos.</string>
     <string name="feature_friends_request_not_found_error">Esta solicitud ya no existe.</string>

@@ -34,7 +34,6 @@ internal class FriendsViewModel(
 
     val searchField = TextFieldState()
 
-    // As the backend stores it: "@" and capitals are only a way to type it.
     private val typedUsername: String
         get() = searchField.text
             .trim()
@@ -122,7 +121,10 @@ internal class FriendsViewModel(
             viewModelState.update { it.copy(search = FriendSearch.Refused(username, error)) }
         } else {
             viewModelState.update { it.copy(search = null) }
-            _events.send(uiStateConverter.toSearchErrorEvent(error))
+            // Another username may have been typed since: nobody waits for this answer.
+            if (typedUsername == username) {
+                _events.send(uiStateConverter.toSearchErrorEvent(error))
+            }
         }
     }
 
@@ -138,12 +140,11 @@ internal class FriendsViewModel(
     }
 
     private suspend fun showRequestSent(outcome: SendRequestOutcome, username: String) {
-        // Another username may have been typed since.
+        // Never a username typed since.
         if (typedUsername == username) searchField.clearText()
         _events.send(uiStateConverter.toRequestSentEvent(outcome))
     }
 
-    /** One change at a time per person: the others wait for their buttons to come back. */
     private fun change(
         accountId: String,
         change: FriendChange,
@@ -268,10 +269,10 @@ internal data class ReceivedRequestRow(
     val accountId: String,
     val name: String,
     val avatarIndex: Int,
-    val isAccepting: Boolean,
-    val isDeclining: Boolean,
-    val areButtonsEnabled: Boolean,
+    val answerInProgress: RequestAnswer?,
 )
+
+internal enum class RequestAnswer { Accept, Decline }
 
 @Immutable
 internal data class SentRequestRow(

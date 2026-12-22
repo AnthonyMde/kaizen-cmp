@@ -1,5 +1,6 @@
 package com.makapp.kaizen.feature.friends.ui
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -44,7 +45,11 @@ internal fun FriendSearchSection(
     modifier: Modifier = Modifier,
     fieldModifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .animateContentSize(),
+    ) {
         SearchTextField(
             state = state,
             searchField = searchField,

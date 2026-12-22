@@ -138,15 +138,15 @@ internal class FriendsUiStateConverter {
             ),
             received = received
                 .map { profile ->
-                    val change = changes[profile.id]
-
                     ReceivedRequestRow(
                         accountId = profile.id,
                         name = profile.getShownName(),
                         avatarIndex = profile.avatarIndex,
-                        isAccepting = change == FriendChange.Accept,
-                        isDeclining = change == FriendChange.Decline,
-                        areButtonsEnabled = change == null,
+                        answerInProgress = when (changes[profile.id]) {
+                            FriendChange.Accept -> RequestAnswer.Accept
+                            FriendChange.Decline -> RequestAnswer.Decline
+                            else -> null
+                        },
                     )
                 }
                 .toImmutableList(),

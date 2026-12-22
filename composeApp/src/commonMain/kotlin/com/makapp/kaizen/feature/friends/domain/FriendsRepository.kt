@@ -9,9 +9,10 @@ import kotlinx.coroutines.flow.Flow
  * accounts have at most one request between them: the other person's account id, their [Profile.id],
  * is enough to name either.
  *
- * What is observed follows every change, the other person's included. Each list is sorted by the name
- * shown, the username when there is no display name, ignoring case. It is complete, however long. A
- * deleted account leaves every list.
+ * What is observed follows every change, the other person's included. A failure does not end it: the
+ * list comes back by itself once the cause is gone. Each list is complete, however long, and sorted by
+ * the name shown, the username when there is no display name, ignoring case and accents. A deleted
+ * account leaves every list.
  */
 interface FriendsRepository {
     fun observeFriends(): Flow<KResult<List<Friend>>>

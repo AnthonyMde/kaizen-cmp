@@ -182,5 +182,6 @@ internal class InMemoryFriendsRepository(
             KResult.Failure(FriendsError.RequestNotFound)
         }
 
+    // Short of the contract: common Kotlin can't ignore accents, so a name starting with one comes last.
     private fun Profile.getSortKey(): String = (displayName ?: username).lowercase()
 }

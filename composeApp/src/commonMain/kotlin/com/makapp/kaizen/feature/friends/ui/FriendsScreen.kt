@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -292,15 +293,15 @@ private fun ReceivedRequestItem(
 ) {
     PersonRow(label = row.name, avatarIndex = row.avatarIndex, modifier = modifier) {
         AcceptButton(
-            isLoading = row.isAccepting,
-            isEnabled = row.areButtonsEnabled,
+            isLoading = row.answerInProgress == RequestAnswer.Accept,
+            isEnabled = row.answerInProgress == null,
             onClick = { onAction(FriendsAction.AcceptClicked(row.accountId)) },
         )
         IconButton(
             onClick = { onAction(FriendsAction.DeclineClicked(row.accountId)) },
-            enabled = row.areButtonsEnabled,
+            enabled = row.answerInProgress == null,
         ) {
-            if (row.isDeclining) {
+            if (row.answerInProgress == RequestAnswer.Decline) {
                 RowSpinner()
             } else {
                 Icon(
@@ -352,6 +353,7 @@ private fun FriendItem(
     onAction: (FriendsAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val focusManager = LocalFocusManager.current
     var isMenuOpen by remember { mutableStateOf(false) }
 
     Box(modifier = modifier) {
@@ -362,7 +364,10 @@ private fun FriendItem(
                 .clip(PersonRowShape)
                 .clickable(
                     onClickLabel = stringResource(Res.string.feature_friends_options_description),
-                    onClick = { isMenuOpen = true },
+                    onClick = {
+                        focusManager.clearFocus()
+                        isMenuOpen = true
+                    },
                 ),
         ) {
             FavoriteButton(row = row, onAction = onAction)
@@ -443,9 +448,7 @@ private fun FriendsContentPreview() {
                             accountId = "hugo",
                             name = "Hugo",
                             avatarIndex = 4,
-                            isAccepting = false,
-                            isDeclining = false,
-                            areButtonsEnabled = true,
+                            answerInProgress = null,
                         ),
                     ),
                     sent = persistentListOf(
