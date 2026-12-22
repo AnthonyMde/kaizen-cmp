@@ -95,6 +95,11 @@ private fun DebugMenuSettings(
             selectedOption = state.session,
             onOptionClick = { onAction(DebugMenuAction.SessionClicked(it)) },
         )
+        DebugMenuSwitch(
+            label = "Email verified (after a refresh)",
+            isOn = state.isEmailVerified,
+            onToggle = { onAction(DebugMenuAction.EmailVerifiedToggled(it)) },
+        )
         DebugMenuChoice(
             title = "Latency",
             options = FakeLatency.entries,
@@ -183,6 +188,7 @@ private fun DebugMenuSwitch(
 
 private val PreviewSettings = DebugMenuSettingsState(
     session = DebugSession.SignedIn,
+    isEmailVerified = true,
     isOffline = true,
     hasServerError = false,
     hasEmptyLists = false,

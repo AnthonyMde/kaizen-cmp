@@ -7,7 +7,7 @@ import com.makapp.kaizen.core.common.stateInWhileSubscribed
 import com.makapp.kaizen.core.fakebackend.FakeBackend
 import com.makapp.kaizen.core.fakebackend.FakeLatency
 import com.makapp.kaizen.core.fakebackend.SampleAccounts
-import com.makapp.kaizen.feature.auth.data.InMemorySessionRepository
+import com.makapp.kaizen.feature.auth.data.InMemoryAccounts
 import com.makapp.kaizen.feature.auth.domain.Session
 import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,8 +17,8 @@ import kotlinx.coroutines.flow.update
 
 internal class DebugMenuViewModel(
     private val fakeBackend: FakeBackend,
-    // The implementation, not `SessionRepository`: only the in-memory one lets a session be forced.
-    private val inMemorySessionRepository: InMemorySessionRepository,
+    // Not `SessionRepository`: only the in-memory accounts let a session be forced.
+    private val inMemoryAccounts: InMemoryAccounts,
     private val uiStateConverter: DebugMenuUiStateConverter,
 ) : ViewModel() {
 
@@ -26,14 +26,14 @@ internal class DebugMenuViewModel(
 
     val uiState: StateFlow<DebugMenuUiState> = combine(
         viewModelState,
-        inMemorySessionRepository.session,
+        inMemoryAccounts.state,
         fakeBackend.conditions,
         uiStateConverter::toUiState,
     ).stateInWhileSubscribed(
         scope = viewModelScope,
         initialValue = uiStateConverter.toUiState(
             viewModelState = viewModelState.value,
-            session = inMemorySessionRepository.session.value,
+            accountsState = inMemoryAccounts.state.value,
             conditions = fakeBackend.conditions.value,
         ),
     )
@@ -43,7 +43,7 @@ internal class DebugMenuViewModel(
             DebugMenuAction.OpenClicked -> viewModelState.update { it.copy(isOpen = true) }
             DebugMenuAction.Dismissed -> viewModelState.update { it.copy(isOpen = false) }
             is DebugMenuAction.SessionClicked ->
-                inMemorySessionRepository.updateSession(
+                inMemoryAccounts.updateSession(
                     when (action.session) {
                         DebugSession.SignedOut -> Session.SignedOut()
                         DebugSession.AccountDeleted -> Session.SignedOut(isAccountDeleted = true)
@@ -52,6 +52,8 @@ internal class DebugMenuViewModel(
                         DebugSession.SignedIn -> Session.SignedIn(SampleAccounts.main.id)
                     },
                 )
+            is DebugMenuAction.EmailVerifiedToggled ->
+                inMemoryAccounts.updateEmailVerified(action.isOn)
             is DebugMenuAction.OfflineToggled ->
                 fakeBackend.updateConditions { it.copy(isOffline = action.isOn) }
             is DebugMenuAction.ServerErrorToggled ->
@@ -78,6 +80,7 @@ internal data class DebugMenuUiState(
 @Immutable
 internal data class DebugMenuSettingsState(
     val session: DebugSession,
+    val isEmailVerified: Boolean,
     val isOffline: Boolean,
     val hasServerError: Boolean,
     val hasEmptyLists: Boolean,
@@ -91,6 +94,7 @@ internal sealed interface DebugMenuAction {
     data object OpenClicked : DebugMenuAction
     data object Dismissed : DebugMenuAction
     data class SessionClicked(val session: DebugSession) : DebugMenuAction
+    data class EmailVerifiedToggled(val isOn: Boolean) : DebugMenuAction
     data class OfflineToggled(val isOn: Boolean) : DebugMenuAction
     data class ServerErrorToggled(val isOn: Boolean) : DebugMenuAction
     data class EmptyListsToggled(val isOn: Boolean) : DebugMenuAction

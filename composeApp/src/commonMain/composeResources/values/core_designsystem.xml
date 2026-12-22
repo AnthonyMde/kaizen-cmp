@@ -3,6 +3,12 @@
     <string name="core_designsystem_unknown_error">Oops, a technical issue occurred.</string>
     <string name="core_designsystem_confirmation_modal_cancel_button">Cancel</string>
     <string name="core_designsystem_back_top_bar_back_description">Go back</string>
+    <string name="core_designsystem_password_text_field_show_description">Show</string>
+    <string name="core_designsystem_password_text_field_hide_description">Hide</string>
+    <string name="core_designsystem_avatar_grid_title">avatars</string>
+    <string name="core_designsystem_avatar_grid_author">by %1$s</string>
+    <string name="core_designsystem_terms_url">https://github.com/AnthonyMde/kaizen-cmp/blob/main/privacy/terms-of-use.md</string>
+    <string name="core_designsystem_privacy_policy_url">https://github.com/AnthonyMde/kaizen-cmp/blob/main/privacy/privacy-policy.md</string>
     <string name="core_designsystem_avatar_1_description">A cheerful character with dark curly hair surrounded by sparkles</string>
     <string name="core_designsystem_avatar_2_description">A playful character with pink hair winking, set against a yellow background.</string>
     <string name="core_designsystem_avatar_3_description">A bright character with blonde hair in a ponytail, wearing large glasses and a teal background.</string>
