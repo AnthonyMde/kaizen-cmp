@@ -40,7 +40,7 @@
     <string name="feature_home_friend_unavailable">Their kaizen could not be loaded.</string>
     <string name="feature_home_friend_ended">%1$s has no ongoing kaizen any more</string>
     <string name="feature_home_friend_completed">%1$s completed their kaizen!</string>
-    <string name="feature_home_friend_failed">%1$s’s challenge stopped on day %2$d</string>
+    <string name="feature_home_friend_failed">Stopped on day %1$d</string>
     <string name="feature_home_friend_done_description">Done today</string>
     <string name="feature_home_friend_not_done_description">Not done yet today</string>
     <string name="feature_home_friends_unavailable">Your friends’ kaizen could not be loaded.</string>

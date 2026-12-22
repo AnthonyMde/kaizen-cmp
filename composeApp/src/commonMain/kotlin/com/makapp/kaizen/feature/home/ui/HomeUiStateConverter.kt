@@ -345,11 +345,7 @@ internal class HomeUiStateConverter(private val clock: Clock) {
                 progress = FriendProgress.Failed,
                 // The note already says it.
                 dayLabel = null,
-                note = toText(
-                    Res.string.feature_home_friend_failed,
-                    friendName,
-                    challenge.dayNumber,
-                ),
+                note = toText(Res.string.feature_home_friend_failed, challenge.dayNumber),
             )
             // Never shown to a friend.
             ChallengeStatus.GivenUp -> null

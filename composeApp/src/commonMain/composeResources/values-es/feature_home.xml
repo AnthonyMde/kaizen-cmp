@@ -40,7 +40,7 @@
     <string name="feature_home_friend_unavailable">No se han podido cargar sus kaizen.</string>
     <string name="feature_home_friend_ended">%1$s ya no tiene ningún kaizen en curso</string>
     <string name="feature_home_friend_completed">¡%1$s ha terminado su kaizen!</string>
-    <string name="feature_home_friend_failed">El desafío de %1$s se detuvo en el día %2$d</string>
+    <string name="feature_home_friend_failed">Se detuvo en el día %1$d</string>
     <string name="feature_home_friend_done_description">Hecho hoy</string>
     <string name="feature_home_friend_not_done_description">Aún no hecho hoy</string>
     <string name="feature_home_friends_unavailable">No se han podido cargar los kaizen de tus amigos.</string>

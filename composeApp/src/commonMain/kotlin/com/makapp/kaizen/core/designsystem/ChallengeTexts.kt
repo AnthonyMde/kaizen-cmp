@@ -11,12 +11,12 @@ import kotlinx.collections.immutable.persistentListOf
 /** The deadline of today shows from the evening: 20:00 for a day that ends at 04:00. */
 private val DeadlineShownWithin = 8.hours
 
-/** "h" and "min" read the same in the three languages of the app. */
+/** "h" and "min" read the same in the three languages of the app. A line never breaks before them. */
 fun getTimeLeftText(timeLeft: Duration): String =
     if (timeLeft >= 1.hours) {
-        "${timeLeft.inWholeHours} h"
+        "${timeLeft.inWholeHours}\u00A0h"
     } else {
-        "${timeLeft.inWholeMinutes.coerceAtLeast(1)} min"
+        "${timeLeft.inWholeMinutes.coerceAtLeast(1)}\u00A0min"
     }
 
 /** For a day not checked yet: `null` as long as it is too early to be useful. */
