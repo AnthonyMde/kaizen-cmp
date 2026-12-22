@@ -20,19 +20,15 @@ sensible default already answer.
 
 Kaizen: one-year daily challenges shared with friends. Compose Multiplatform app (Android, iOS):
 shared code in `composeApp/` (a KMP library), Android entry point in `androidApp/`, iOS entry
-point in `iosApp/`. Firebase backend (Auth, Firestore, Cloud Functions in TypeScript in
-`functions/`).
+point in `iosApp/`.
 
-- **The front is being rewritten in one go.** These guides describe the target, not the current
-  code: today's code (`Resource`, `*Service` classes, Navigation 2, layer-first packages, logic in
-  screens) is legacy and **never a model** — new code follows the guides even when the file next
-  to it does not. The new app lives in `app/`, `core/` and `feature/`. The legacy one is every
-  other package, plus `app/feedback/`: it still compiles but nothing launches it, and it stays
-  read-only until the end, as the reference for behavior. Never import it.
-- **No Firebase in new code**: the backend will be replaced after the front. Until then each
-  repository interface is implemented by an in-memory fake (`InMemoryXRepository`, in the
-  feature's `data/`), and `functions/` is frozen. A domain model or `KError` never mirrors a
-  Firebase shape: these contracts are the specification of the next backend.
+- **The app runs on an in-memory backend**: each repository interface is implemented by a fake
+  (`InMemoryXRepository`, in the feature's `data/`), so `develop` can't be published until the next
+  backend exists. `main` holds the published app, on Firebase; the tag `legacy-firebase` is the last
+  Firebase state of `develop`, after the toolchain upgrade.
+- **`functions/` is frozen**: these Cloud Functions, with `firebase.json`, are the backend of the
+  published app, not of this one. A domain model or `KError` never mirrors a Firebase shape: these
+  contracts are the specification of the next backend.
 - **No users yet**: no backward compatibility, no data migration. Delete this bullet at the first
   public release.
 
@@ -74,11 +70,8 @@ npm --prefix functions test
 ```
 
 - **Never run two Gradle builds at once on one machine** (lock contention).
-- **Firebase configs are git-ignored**, and still needed to build although the app no longer
-  needs Firebase to launch: without `androidApp/google-services.json` a debug build only warns but a
-  release build refuses to start, and Xcode's resources phase copies
-  `iosApp/iosApp/GoogleService-Info.plist`. `keystore.properties` (root, `storeFile` relative to
-  the root) is needed for release only.
+- **A release build needs the git-ignored `keystore.properties`** (root, `storeFile` relative to
+  the root).
 - **AGP 9 forbids `com.android.application` on a multiplatform module**: `composeApp` declares
   Android through `kotlin { android { … } }`, never `androidTarget {}`; anything needing the app
   (manifest, launcher resources, `Application`, signing) goes in `androidApp`. A KMP library has
@@ -86,8 +79,8 @@ npm --prefix functions test
 - **A green iOS build is not enough after a Compose or Kotlin bump**: Kotlin/Native only warns on a
   symbol a library expects and a newer version removed, then throws at runtime — read the link logs
   for partial-linkage warnings.
-- **One Firebase project (`kaizen-cmp`)**: `firebase deploy` goes straight to the only
-  environment.
+- **`firebase deploy` goes straight to the only environment** (project `kaizen-cmp`), the one the
+  published app uses.
 - **Every version and plugin goes through `gradle/libs.versions.toml`**, with the reason of any pin
   in a comment there.
 
@@ -96,18 +89,19 @@ npm --prefix functions test
 Few tests, on purpose: a green run says nothing about a screen. Before calling a change done:
 
 1. **Before editing, inventory every use of what changes** — the symbol, its implementations, its
-   Koin bindings, string resources, and for a backend contract the field names on both sides.
-   The inventory is the checklist of the change.
+   Koin bindings, its string resources in every language. The inventory is the checklist of the
+   change.
 2. **Compile both platforms**: Android and the iOS framework. A green Android build says nothing
    about `iosMain`.
 3. **Have the diff reviewed by an agent that did not write it**, against the inventory: a missed
-   site, a changed signature, a business rule moved, a field renamed on one side only.
+   site, a changed signature, a business rule moved.
 4. **When the diff touches UI or navigation, run the affected screens** on a simulator or
    emulator: main path, loading and error states.
 
 **A test exists only to pin a trap**: an edge case hard to understand that would otherwise need
 the same comment at every site. Run them after any change to the challenge rules
-(`ChallengeRulesTest`), and never edit one to make it pass: ask first. Test doubles are hand-written fakes, never a mocking library.
+(`ChallengeRulesTest`), and never edit one to make it pass: ask first. Test doubles are hand-written
+fakes, never a mocking library.
 
 ## Architecture (cross-cutting)
 
@@ -146,9 +140,9 @@ hand.
   user can travel while the app is alive.
 - **`null` signals a failure only when it has a single cause, and the name ends in `OrNull`**.
   Several possible failures take `KResult` or a sealed type.
-- **No personal data in logs or Crashlytics** — email, username, challenge content.
+- **No personal data in logs or crash reports** — email, username, challenge content.
 - **A data source wraps one backend or SDK; only repositories consume it**, since one operation
-  often keeps several sources in step (remote and Room cache). A repository answers questions with
+  often keeps several sources in step (remote and local cache). A repository answers questions with
   `KResult`, independent of the UI.
 - **A use case is a verb phrase + `UseCase` with a single `operator fun invoke`**; it lives in the
   consuming feature's `domain/`. No `*Service` class grouping several operations.
@@ -166,8 +160,7 @@ hand.
 
 - **One file per feature and per language, named after its key prefix**: `feature_friends.xml`
   holds only `feature_friends_…` keys (likewise `core_designsystem.xml`, `app.xml`). All files
-  share one `Res`, and a key present in two files builds, then crashes where it is displayed. The
-  legacy `Strings.xml` holds the bare prefixes (`friends_`, `account_`…): never use its keys.
+  share one `Res`, and a key present in two files builds, then crashes where it is displayed.
 
 ### Conventions
 

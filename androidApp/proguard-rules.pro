@@ -11,6 +11,5 @@
     static **$$serializer SERIALIZER;
 }
 
-# Crashlytics
--keepattributes SourceFile,LineNumberTable        # Keep file names and line numbers.
--keep public class * extends java.lang.Exception  # Keep custom exceptions.
+# Keep file names and line numbers in stack traces
+-keepattributes SourceFile,LineNumberTable

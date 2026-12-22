@@ -21,28 +21,14 @@ jetbrains-navigation3 = "1.2.0"
 # The version jetbrains-navigation3 resolves (screens intercepting back): bump the two together.
 jetbrains-navigationevent = "1.1.0"
 kotlin = "2.4.21"
+# Declared to hold this version: Compose and lifecycle alone would resolve 1.9.0.
+kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.12.0"
 kotlinx-collections-immutable = "0.5.2"
 # Forced to 0.7+ by Compose material3 anyway: `Clock`/`Instant` now come from `kotlin.time`.
 kotlinx-date = "0.8.0"
-kotlin-atomicfu = "0.33.0"
-# Floor 4.4.0: `missingGoogleServicesStrategy`, which lets a build run without google-services.json.
-google-play-services = "4.5.0"
-# Not 2.8+/3.x: 2.7.0 is the line known to work against the Firebase iOS SDK below.
-gitlive = "2.7.0"
-# The Firebase iOS SDK GitLive 2.7.0 is cinteroped against, EXACTLY: a 12.x throws at runtime
-# (GitLive issue #835). The Xcode project pins the same version over SPM: bump the two together.
-firebase-ios = "11.8.0"
 core-splascreen = "1.2.0"
 koin = "4.2.2"
-datastore = "1.3.0"
-ktor = "3.5.1"
-room = "2.8.5"
-# KSP2 versions no longer follow Kotlin's.
-ksp = "2.3.16"
-# The version Room 2.8.5 depends on.
-sqlite = "2.6.2"
-craslytics-plugin = "3.0.8"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -66,34 +52,17 @@ navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:nav
 lifecycle-viewmodel-navigation3 = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "androidx-lifecycle" }
 lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 
+coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-date" }
 collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
 serialization-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
 core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "core-splascreen" }
-datastore-core = { group = "androidx.datastore", name = "datastore-core", version.ref = "datastore" }
-datastore-preferences-core = { group = "androidx.datastore", name = "datastore-preferences-core", version.ref = "datastore" }
-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
-sqlite = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqlite" }
-
-gitlive-firebase-app = { group = "dev.gitlive", name = "firebase-app", version.ref = "gitlive" }
-gitlive-firebase-firestore = { group = "dev.gitlive", name = "firebase-firestore", version.ref = "gitlive" }
-gitlive-firebase-auth = { group = "dev.gitlive", name = "firebase-auth", version.ref = "gitlive" }
-gitlive-firebase-functions = { group = "dev.gitlive", name = "firebase-functions", version.ref = "gitlive" }
-gitlive-firebase-crashlytics = { group = "dev.gitlive", name = "firebase-crashlytics", version.ref = "gitlive"}
 
 koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
 koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
 koin-compose = { group = "io.insert-koin", name = "koin-compose", version.ref = "koin" }
 koin-compose-viewmodel = { group = "io.insert-koin", name = "koin-compose-viewmodel", version.ref = "koin" }
-
-ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
-ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
-ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
-
-atomicfu = { group = "org.jetbrains.kotlinx", name = "atomicfu", version.ref = "kotlin-atomicfu" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -102,7 +71,3 @@ compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-m
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-google-playServices = { id = "com.google.gms.google-services", version.ref = "google-play-services" }
-firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "craslytics-plugin"}
-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-room = { id = "androidx.room", version.ref = "room" }

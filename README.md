@@ -13,11 +13,15 @@ This project is both a tool to put a deep change in your life and a great way to
 
 ## ✨ Features
 
-- **Account creation**: Choose a unique avatar and start your journey.
-- **Add friends**: Add as much friends as you want to support you in this difficult challenge.
-- **Create yearly challenges**: Set up a challenge for 365 days
-- **Real-time tracking**: Check if your friends have completed their tasks for the day.
-- **Notifications** (TODO): Receive reminders for your ongoing challenges and be notified when your friends are about to fail!.
+- **Account creation**: choose a unique username and an avatar, and start your journey.
+- **Friends**: send and accept friend requests, and follow your favorites' challenges from the home
+  screen.
+- **Yearly challenges**: set up a challenge for 365 days, without missing a day or with up to 12
+  lives, and pause it when you need to.
+- **Daily tracking**: check your day, and see whether your friends checked theirs. A day you only
+  forgot to check can still be caught up the next day.
+- **Archives**: keep the history of the challenges you finished, failed or gave up.
+- **Notifications** (TODO): reminders for your ongoing challenges and news from your friends.
 
 <br>
 
@@ -31,26 +35,23 @@ This project is both a tool to put a deep change in your life and a great way to
 
 ## 🛠️ Technologies and Architecture
 
-Kaizen is built with modern tools and proven concepts to ensure maintainability, performance, and scalability.
-
-### Framework and Language
-
-- **Compose Multiplatform** with Kotlin: A powerful cross-platform framework used here for both Android (stable) and iOS (bêta).
-
-### Libraries and Tools
-
-- **Firebase Firestore + Functions**: Act as a SAAS back-end. Everything is going through functions to ensure a sufficient level of security.
-- **Firebase authentication**: For email sign-in and sign-up.
-- **Room**: To ensure an offline-first mobile experience.
-- **Koin**: For dependency injection.
+- **Compose Multiplatform** with Kotlin, for Android and iOS.
+- **Navigation 3** for navigation, **Koin** for dependency injection, **kotlinx** coroutines,
+  datetime, serialization and immutable collections.
+- **Backend**: the app on `develop` runs on an in-memory backend, so nothing is kept after it
+  closes. The published version (branch `main`) runs on Firebase, whose Cloud Functions are in
+  `functions/`; the next backend is not chosen yet.
 
 ### Architecture
 
-The project follows **Clean Architecture** principles for clear separation of concerns:
+One shared module, `composeApp/`, organized by feature:
 
-- **Presentation Layer**: Compose UI with ViewModel using MVI pattern.
-- **Domain Layer**: Use cases / services for business rules.
-- **Data Layer**: Repositories and data sources.
+- `feature/<name>/`: `domain/` (models, repository interfaces), `data/`
+  (implementations), `ui/` (Compose screens and ViewModels, unidirectional data flow) and `di/`.
+- `core/`: what features share (result and error types, design system, navigation, fake backend).
+- `app/`: the entry point that assembles the features.
+
+The choices behind it are in [`docs/decisions.md`](docs/decisions.md).
 
 <br>
 
