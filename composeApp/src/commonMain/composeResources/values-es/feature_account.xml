@@ -1,2 +1,34 @@
 <resources>
+    <string name="feature_account_title">Mi cuenta</string>
+    <string name="feature_account_sign_out_description">Cerrar sesión</string>
+    <string name="feature_account_edit_profile_description">Editar mi perfil</string>
+    <string name="feature_account_create_challenge_row">Crear un kaizen</string>
+    <string name="feature_account_friends_row">Mis amigos</string>
+    <string name="feature_account_archives_row">Mis kaizens archivados</string>
+    <string name="feature_account_terms_row">Condiciones de uso</string>
+    <string name="feature_account_privacy_policy_row">Política de privacidad</string>
+    <string name="feature_account_contact_row">Contáctanos</string>
+    <string name="feature_account_no_mail_app_message">No hay ninguna aplicación de correo en este dispositivo. Escríbenos a %1$s.</string>
+    <string name="feature_account_link_error">No se pudo abrir esta página.</string>
+    <string name="feature_account_delete_button">Eliminar mi cuenta</string>
+    <string name="feature_account_sign_out_dialog_title">Cerrar sesión</string>
+    <string name="feature_account_sign_out_dialog_subtitle">¿Seguro que quieres cerrar sesión?</string>
+    <string name="feature_account_sign_out_dialog_button">Cerrar sesión</string>
+    <string name="feature_account_delete_dialog_title">Atención</string>
+    <string name="feature_account_delete_dialog_subtitle">Estás a punto de eliminar tu cuenta. Esta acción es irreversible.\n\nTus kaizens, amigos, favoritos y solicitudes de amistad se borrarán, y tu nombre de usuario quedará libre.</string>
+    <string name="feature_account_delete_dialog_password_label">Contraseña</string>
+    <string name="feature_account_delete_dialog_password_placeholder">Tu contraseña</string>
+    <string name="feature_account_delete_dialog_password_empty_error">El campo de contraseña no puede estar vacío.</string>
+    <string name="feature_account_delete_dialog_wrong_password_error">Contraseña incorrecta.</string>
+    <string name="feature_account_delete_dialog_button">Eliminar (irreversible)</string>
+    <string name="feature_account_profile_title">Mi perfil</string>
+    <string name="feature_account_profile_username_fixed">Tu nombre de usuario no se puede cambiar.</string>
+    <string name="feature_account_profile_display_name_label">Nombre visible</string>
+    <string name="feature_account_profile_display_name_support">Lo que los demás verán (opcional).</string>
+    <string name="feature_account_profile_display_name_too_long_error">El nombre visible no debe superar los %1$d caracteres.</string>
+    <string name="feature_account_profile_save_button">Guardar</string>
+    <string name="feature_account_profile_saved_message">Tu perfil se ha actualizado.</string>
+    <string name="feature_account_profile_discard_dialog_title">¿Salir sin guardar?</string>
+    <string name="feature_account_profile_discard_dialog_subtitle">Se perderán tus cambios.</string>
+    <string name="feature_account_profile_discard_dialog_button">Salir sin guardar</string>
 </resources>

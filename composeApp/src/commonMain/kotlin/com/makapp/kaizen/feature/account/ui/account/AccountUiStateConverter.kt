@@ -1,0 +1,69 @@
+package com.makapp.kaizen.feature.account.ui.account
+
+import com.makapp.kaizen.core.common.CommonError
+import com.makapp.kaizen.core.common.Observed
+import com.makapp.kaizen.core.designsystem.UiText
+import com.makapp.kaizen.core.designsystem.toUiText
+import com.makapp.kaizen.feature.auth.domain.Profile
+import kaizen.composeapp.generated.resources.Res
+import kaizen.composeapp.generated.resources.feature_account_delete_dialog_password_empty_error
+import kaizen.composeapp.generated.resources.feature_account_delete_dialog_wrong_password_error
+import kaizen.composeapp.generated.resources.feature_account_link_error
+import kaizen.composeapp.generated.resources.feature_account_no_mail_app_message
+import kotlinx.collections.immutable.persistentListOf
+
+internal class AccountUiStateConverter {
+
+    val openLinkFailedEvent: AccountEvent =
+        AccountEvent.ShowError(UiText.Resource(Res.string.feature_account_link_error))
+
+    fun toUiState(
+        viewModelState: AccountViewModelState,
+        profile: Observed<Profile>,
+        password: String,
+    ): AccountUiState = AccountUiState(
+        profile = profile.value?.toAccountProfile(),
+        isOffline = profile.error == CommonError.NetworkUnreachable,
+        profileError = when (val error = profile.error) {
+            // The banner says it.
+            null, CommonError.NetworkUnreachable -> null
+            else -> error.toUiText()
+        },
+        mailAppMissingMessage = if (viewModelState.isMailAppMissing) {
+            UiText.Resource(
+                res = Res.string.feature_account_no_mail_app_message,
+                args = persistentListOf(CONTACT_EMAIL),
+            )
+        } else {
+            null
+        },
+        dialog = viewModelState.dialog?.toState(password),
+        appVersion = UiText.Raw(appVersion),
+    )
+
+    private fun Profile.toAccountProfile() = AccountProfile(
+        avatarIndex = avatarIndex,
+        name = UiText.Raw(displayName ?: username),
+        username = UiText.Raw("@$username"),
+    )
+
+    private fun AccountDialog.toState(password: String): AccountDialogState = when (this) {
+        is AccountDialog.SignOut -> AccountDialogState.SignOut(isSigningOut)
+        is AccountDialog.DeleteAccount -> AccountDialogState.DeleteAccount(
+            passwordError = getPasswordErrorOrNull(this, password),
+            error = error?.toUiText(),
+            isDeleting = isDeleting,
+        )
+    }
+
+    private fun getPasswordErrorOrNull(
+        dialog: AccountDialog.DeleteAccount,
+        password: String,
+    ): UiText? = when {
+        dialog.areFormErrorsShown && password.isEmpty() ->
+            UiText.Resource(Res.string.feature_account_delete_dialog_password_empty_error)
+        dialog.refusedPassword == password ->
+            UiText.Resource(Res.string.feature_account_delete_dialog_wrong_password_error)
+        else -> null
+    }
+}
