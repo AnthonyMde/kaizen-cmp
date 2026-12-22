@@ -1,14 +1,8 @@
 package com.makapp.kaizen.feature.friends.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -22,10 +16,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
@@ -35,14 +27,12 @@ import com.makapp.kaizen.core.designsystem.UiText
 import com.makapp.kaizen.core.designsystem.asString
 import com.makapp.kaizen.core.designsystem.component.FormErrorText
 import com.makapp.kaizen.core.designsystem.component.PlaceholderText
-import com.makapp.kaizen.core.designsystem.component.avatars
 import com.makapp.kaizen.core.designsystem.theme.PreviewTheme
 import kaizen.composeapp.generated.resources.Res
 import kaizen.composeapp.generated.resources.feature_friends_search_button_description
 import kaizen.composeapp.generated.resources.feature_friends_search_label
 import kaizen.composeapp.generated.resources.feature_friends_search_placeholder
 import kaizen.composeapp.generated.resources.feature_friends_search_send_request_description
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /** @param fieldModifier on the text field alone, for its focus. */
@@ -124,42 +114,14 @@ private fun FoundPerson(
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp)
-            .background(
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
-                shape = PersonRowShape,
-            )
-            .heightIn(min = PersonRowMinHeight)
-            .padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    PersonRow(
+        label = person.name,
+        avatarIndex = person.avatarIndex,
+        modifier = modifier.padding(top = 8.dp),
+        detail = person.relation?.asString(),
+        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Image(
-            painter = painterResource(avatars[person.avatarIndex].image),
-            contentDescription = null,
-            modifier = Modifier.size(44.dp),
-        )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = person.name,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            if (person.relation != null) {
-                Text(
-                    text = person.relation.asString(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-        }
         when (val button = person.button) {
             is FoundPersonButton.SendRequest -> SendRequestButton(
                 isLoading = button.isLoading,
