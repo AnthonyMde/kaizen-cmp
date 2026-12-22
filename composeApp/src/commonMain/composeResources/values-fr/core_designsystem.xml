@@ -3,6 +3,12 @@
     <string name="core_designsystem_unknown_error">Oups, une erreur technique est survenue.</string>
     <string name="core_designsystem_confirmation_modal_cancel_button">Annuler</string>
     <string name="core_designsystem_back_top_bar_back_description">Revenir en arrière</string>
+    <string name="core_designsystem_password_text_field_show_description">Montrer</string>
+    <string name="core_designsystem_password_text_field_hide_description">Cacher</string>
+    <string name="core_designsystem_avatar_grid_title">avatars</string>
+    <string name="core_designsystem_avatar_grid_author">par %1$s</string>
+    <string name="core_designsystem_terms_url">https://github.com/AnthonyMde/kaizen-cmp/blob/main/privacy/terms-of-use-fr.md</string>
+    <string name="core_designsystem_privacy_policy_url">https://github.com/AnthonyMde/kaizen-cmp/blob/main/privacy/privacy-policy-fr.md</string>
     <string name="core_designsystem_avatar_1_description">Un personnage joyeux aux cheveux bouclés foncés entouré d'étincelles.</string>
     <string name="core_designsystem_avatar_2_description">Un personnage espiègle aux cheveux roses faisant un clin d'œil, sur un fond jaune.</string>
     <string name="core_designsystem_avatar_3_description">Un personnage lumineux avec des cheveux blonds attachés en queue de cheval, portant de grandes lunettes et sur un fond bleu sarcelle.</string>

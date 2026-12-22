@@ -3,6 +3,12 @@
     <string name="core_designsystem_unknown_error">Ups, ocurrió un error técnico.</string>
     <string name="core_designsystem_confirmation_modal_cancel_button">Cancelar</string>
     <string name="core_designsystem_back_top_bar_back_description">Volver atrás</string>
+    <string name="core_designsystem_password_text_field_show_description">Mostrar</string>
+    <string name="core_designsystem_password_text_field_hide_description">Ocultar</string>
+    <string name="core_designsystem_avatar_grid_title">avatares</string>
+    <string name="core_designsystem_avatar_grid_author">por %1$s</string>
+    <string name="core_designsystem_terms_url">https://github.com/AnthonyMde/kaizen-cmp/blob/main/privacy/terms-of-use.md</string>
+    <string name="core_designsystem_privacy_policy_url">https://github.com/AnthonyMde/kaizen-cmp/blob/main/privacy/privacy-policy.md</string>
     <string name="core_designsystem_avatar_1_description">Un personaje alegre con cabello rizado oscuro rodeado de chispas.</string>
     <string name="core_designsystem_avatar_2_description">Un personaje travieso con cabello rosa guiñando un ojo, sobre un fondo amarillo.</string>
     <string name="core_designsystem_avatar_3_description">Un personaje radiante con cabello rubio en coleta, usando gafas grandes y sobre un fondo azul verdoso.</string>
