@@ -1,6 +1,6 @@
 <resources>
     <string name="feature_auth_email_label">Correo electrónico</string>
-    <string name="feature_auth_email_placeholder">kaizen@innerchange.com</string>
+    <string name="feature_auth_email_placeholder">tu@example.com</string>
     <string name="feature_auth_email_empty_error">El campo de correo no debe estar vacío.</string>
     <string name="feature_auth_email_malformed_error">Esta dirección de correo no es válida.</string>
     <string name="feature_auth_password_label">Contraseña</string>
