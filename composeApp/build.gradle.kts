@@ -5,8 +5,6 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.room)
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -93,11 +91,4 @@ kotlin {
 dependencies {
     // No `debugImplementation`: the KMP library plugin has no build types.
     add("androidRuntimeClasspath", libs.compose.uiTooling)
-    add("kspAndroid", libs.room.compiler)
-    add("kspIosSimulatorArm64", libs.room.compiler)
-    add("kspIosArm64", libs.room.compiler)
-}
-
-room {
-    schemaDirectory("$projectDir/schemas/") // Used by automatic database migrations.
 }
